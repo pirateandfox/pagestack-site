@@ -1,0 +1,48 @@
+{
+  "name": "PageStack",
+  "tagline": "A block editor for Astro. Your content stays in your repo.",
+  "announcement": "",
+  "nav": [
+    {
+      "label": "How it works",
+      "href": "/#how"
+    },
+    {
+      "label": "Built with",
+      "href": "/#built-with"
+    },
+    {
+      "label": "Docs",
+      "href": "/docs/"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/pirateandfox/pagestack"
+    }
+  ],
+  "ctaLabel": "Get started",
+  "ctaHref": "/#start",
+  "address": "",
+  "phone": "",
+  "email": "",
+  "timeZone": "America/New_York",
+  "footerLinks": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/pirateandfox/pagestack"
+    },
+    {
+      "label": "npm",
+      "href": "https://www.npmjs.com/package/@pirateandfox/pagestack"
+    },
+    {
+      "label": "Made by Pirate and Fox",
+      "href": "https://pirateandfox.com"
+    }
+  ],
+  "journalTitle": "Journal",
+  "journalIntro": "Projects, notes and news from the studio.",
+  "eventsTitle": "Events",
+  "eventsIntro": "Talks, open evenings and workshops. Everyone welcome.",
+  "turnstileSiteKey": ""
+}

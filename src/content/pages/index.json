@@ -1,0 +1,109 @@
+{
+  "title": "Home",
+  "description": "PageStack adds a visual block editor to your Astro site. Saves are git commits, the public site stays static, and there's no CMS to run. Free and open source.",
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Free and open source \u00b7 MIT \u00b7 for Astro",
+        "title": "Let them edit the site.<br><em>Keep it in your repo.</em>",
+        "text": "<p>PageStack adds a visual editor to your Astro site. People click the real page and type. Every save is a git commit, the public site stays fully static, and there's no CMS to pay for or babysit.</p>",
+        "layout": "minimal",
+        "align": "center",
+        "image": {
+          "src": "",
+          "alt": ""
+        },
+        "background": "default",
+        "padding": "compact",
+        "anchor": ""
+      },
+      "blocks": [
+        {
+          "id": "hb1",
+          "type": "button",
+          "settings": {
+            "label": "Get started",
+            "href": "/#start",
+            "style": "solid"
+          }
+        },
+        {
+          "id": "hb2",
+          "type": "button",
+          "settings": {
+            "label": "See how it works",
+            "href": "/#how",
+            "style": "outline"
+          }
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "type": "story",
+      "settings": {
+        "title": "",
+        "eyebrow": "",
+        "intro": "",
+        "background": "default",
+        "padding": "none",
+        "anchor": "how"
+      },
+      "blocks": [
+        {
+          "id": "st1",
+          "type": "story-step",
+          "settings": {
+            "eyebrow": "Edit on the page",
+            "title": "Click it. Type. That's the whole lesson.",
+            "text": "<p>The editor's preview <em>is</em> your site, drawn by your own Astro components. Click a heading and type over it. Click a picture to swap it. No forms that look nothing like the page, and no guessing what it will look like when it's live.</p>",
+            "scene": "edit-text"
+          }
+        },
+        {
+          "id": "st2",
+          "type": "story-step",
+          "settings": {
+            "eyebrow": "Build with blocks",
+            "title": "Add a section. Drag it where it belongs.",
+            "text": "<p>Press <kbd>+</kbd> or type <kbd>/</kbd> and choose from your own block library: the sections you designed, with only the options you chose to offer. Rearrange in List View. If you've used the WordPress block editor, you already know how.</p>",
+            "scene": "add-section"
+          }
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "type": "cta",
+      "settings": {
+        "title": "Two minutes to a site people can edit.",
+        "text": "<p>Add PageStack to an Astro site, or start from the free starter with more than thirty blocks and three themes.</p>",
+        "background": "inverse",
+        "padding": "normal",
+        "anchor": "start"
+      },
+      "blocks": [
+        {
+          "id": "cb1",
+          "type": "button",
+          "settings": {
+            "label": "Read the docs",
+            "href": "/docs/",
+            "style": "solid"
+          }
+        },
+        {
+          "id": "cb2",
+          "type": "button",
+          "settings": {
+            "label": "Star it on GitHub",
+            "href": "https://github.com/pirateandfox/pagestack",
+            "style": "outline"
+          }
+        }
+      ]
+    }
+  ]
+}

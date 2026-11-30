@@ -1,0 +1,96 @@
+---
+// A miniature of the PageStack editor, drawn in HTML at a fixed design size (1000 × 620) and
+// scaled to fit. src/scripts/story.ts acts scenes out on it. It is decoration: the story's text
+// carries the meaning, so screen readers skip it.
+---
+<div class="rep" data-rep aria-hidden="true">
+  <div class="rep__scaler" data-rep-scaler>
+    <div class="rep__frame" data-rep-frame>
+      <header class="rep__bar">
+        <span class="rep__ic rep__ic--back">‹</span>
+        <span class="rep__ic rep__ic--add" data-rep="add">+</span>
+        <span class="rep__ic rep__ic--list">☰</span>
+        <span class="rep__ic">↶</span>
+        <span class="rep__ic rep__ic--dim">↷</span>
+        <span class="rep__doc"><b>Home</b><small>/</small></span>
+        <span class="rep__grow"></span>
+        <span class="rep__devices"><i class="on"></i><i></i><i></i></span>
+        <span class="rep__status" data-rep="status">Saved</span>
+        <span class="rep__link">Preview</span>
+        <span class="rep__link">View on site</span>
+        <span class="rep__toggle"><i></i>Published</span>
+        <span class="rep__save" data-rep="save">Save</span>
+      </header>
+
+      <div class="rep__body">
+        <aside class="rep__list">
+          <p class="rep__paneltitle">List View</p>
+          <ol data-rep="list">
+            <li data-row="hero"><span class="grip">⠿</span><span class="lbl">Hero: <span data-rep="hero-label">The ones people come back for</span></span></li>
+            <li data-row="products"><span class="grip">⠿</span><span class="lbl">Product grid: Country sourdough</span></li>
+            <li data-row="visit"><span class="grip">⠿</span><span class="lbl">Hours and location: Find us</span></li>
+          </ol>
+        </aside>
+
+        <div class="rep__canvas" data-rep="canvas">
+          <div class="mini" data-rep="page">
+            <nav class="mini__nav"><b>Crumb <i>&amp;</i> Co.</b><span>Menu</span><span>Our story</span><span>Visit</span><em>Order ahead</em></nav>
+
+            <section class="mini__sec mini__hero" data-sec="hero">
+              <div class="rep__tools" data-rep="tools"><span>⠿</span><b>Hero</b><span>⌃</span><span>⌄</span><span>⋮</span></div>
+              <p class="mini__eyebrow">From the oven</p>
+              <h3 class="mini__h1" data-rep="h1"><span data-rep="h1-text">The ones people come back for</span><i class="rep__caret" data-rep="caret"></i></h3>
+              <p class="mini__p">Six things we bake every single day. The rest of the menu changes with the weather.</p>
+            </section>
+
+            <section class="mini__sec mini__products" data-sec="products">
+              <div class="mini__card"><img src="/images/demo/sourdough.svg" alt="" /><b>Country sourdough</b><small>$8.50</small></div>
+              <div class="mini__card"><img src="/images/demo/croissant.svg" alt="" /><b>Butter croissant</b><small>$4.25</small></div>
+              <div class="mini__card"><img src="/images/demo/rye.svg" alt="" /><b>Seeded rye</b><small>$10</small></div>
+            </section>
+
+            <div class="rep__inserter" data-rep="inserter"><span>+</span></div>
+
+            <section class="mini__sec mini__visit" data-sec="visit">
+              <div><p class="mini__eyebrow">Find us</p><b>14 Quay Street</b><small>Tue–Sun, 7am until we sell out</small></div>
+              <div class="mini__map"></div>
+            </section>
+          </div>
+        </div>
+
+        <aside class="rep__side">
+          <div class="rep__tabs"><span>Page</span><span class="on">Block</span></div>
+          <div class="rep__sidebody" data-rep="side">
+            <p class="rep__crumbs">Page</p>
+            <p class="rep__blockname" data-rep="side-name">Home</p>
+            <div class="rep__field"><label>Title</label><div class="rep__input" data-rep="side-title">Home</div></div>
+            <div class="rep__field"><label>Description</label><div class="rep__input rep__input--tall">Fresh bread, every morning.</div></div>
+            <div class="rep__field"><label>Background</label><div class="rep__input rep__select">Default</div></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="rep__pop" data-rep="pop">
+        <div class="rep__search"><span>⌕</span><span data-rep="search"></span><i class="rep__caret on"></i></div>
+        <ul data-rep="pop-list">
+          <li data-pick="testimonials"><b>“</b><span>Testimonials</span><small>Proof</small></li>
+          <li data-pick="gallery"><b>▦</b><span>Gallery</span><small>Media</small></li>
+          <li data-pick="faq"><b>?</b><span>FAQ</span><small>Explain</small></li>
+          <li data-pick="cta"><b>→</b><span>Call to action</span><small>Close</small></li>
+        </ul>
+      </div>
+
+      <div class="rep__cursor" data-rep="cursor"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 2.5v17.2l4.6-4.3 3.1 6.9 3-1.3-3.1-6.8 6.3-.4z" fill="#141416" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+</div>
+
+<template data-rep-quote>
+  <section class="mini__sec mini__quote" data-sec="quote">
+    <p>“Best croissant on the coast. I'd queue in the rain for it, and I have.”</p>
+    <small>Sam, a regular since 2019</small>
+  </section>
+</template>
+<template data-rep-quote-row>
+  <li data-row="quote"><span class="grip">⠿</span><span class="lbl">Testimonials: Best croissant on the coast</span></li>
+</template>

@@ -1,0 +1,295 @@
+// The scroll story's engine. Each step names a scene; when the step reaches the middle of the
+// screen, the replica (src/components/Replica.astro) acts that scene out.
+//
+// Scenes build on each other, so playing step N first restores the replica, applies scenes
+// 0..N-1 instantly, then animates scene N. That way any step looks right however you got there:
+// scrolling down, scrolling back up, or landing on #how from a link.
+// With reduced motion, every scene is applied instantly: the replica shows the result, no movement.
+
+type Ctx = { fast: boolean; signal: AbortSignal };
+type Scene = (s: Stage, c: Ctx) => Promise<void>;
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+class Aborted extends Error {}
+
+function sleep(c: Ctx, ms: number) {
+  if (c.signal.aborted) return Promise.reject(new Aborted());
+  if (c.fast) return Promise.resolve();
+  return new Promise<void>((res, rej) => {
+    const t = setTimeout(res, ms);
+    c.signal.addEventListener('abort', () => { clearTimeout(t); rej(new Aborted()); }, { once: true });
+  });
+}
+const jitter = (ms: number) => ms * (0.7 + Math.random() * 0.6);
+const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r(null)));
+
+class Stage {
+  rep: HTMLElement;
+  frame: HTMLElement;
+  pin: HTMLElement;
+  base: string;
+  ctrl?: AbortController;
+  constructor(pin: HTMLElement) {
+    this.pin = pin;
+    this.rep = pin.querySelector('[data-rep-scaler]')!.parentElement as HTMLElement;
+    this.frame = pin.querySelector('[data-rep-frame]') as HTMLElement;
+    this.base = this.frame.innerHTML;
+    new ResizeObserver(() => this.fit()).observe(this.rep);
+    this.fit();
+  }
+  fit() {
+    const compact = this.rep.clientWidth < 560;
+    this.rep.classList.toggle('rep--compact', compact);
+    const scale = this.rep.clientWidth / (compact ? 620 : 1000);
+    this.rep.style.setProperty('--rep-scale', String(scale));
+    this.pin.style.setProperty('--pin-h', `${this.pin.offsetHeight}px`);
+  }
+  q<T extends HTMLElement = HTMLElement>(name: string) { return this.frame.querySelector<T>(`[data-rep="${name}"]`)!; }
+  sec(name: string) { return this.frame.querySelector<HTMLElement>(`[data-sec="${name}"]`)!; }
+  row(name: string) { return this.frame.querySelector<HTMLElement>(`[data-row="${name}"]`)!; }
+  tpl(name: string) {
+    const t = this.pin.querySelector<HTMLTemplateElement>(`template[data-rep-${name}]`)!;
+    return t.content.firstElementChild!.cloneNode(true) as HTMLElement;
+  }
+  /** Where an element is, in the replica's own (unscaled) coordinates. */
+  box(el: Element) {
+    const f = this.frame.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    const k = f.width / this.frame.offsetWidth || 1;
+    return { x: (r.left - f.left) / k, y: (r.top - f.top) / k, w: r.width / k, h: r.height / k };
+  }
+  reset() {
+    this.frame.innerHTML = this.base;
+  }
+}
+
+/* ---------- Gestures ---------- */
+async function moveTo(s: Stage, c: Ctx, el: Element, fx = 0.5, fy = 0.5, ms = 700) {
+  const b = s.box(el);
+  const cur = s.q('cursor');
+  cur.style.setProperty('--cmove', `${ms}ms`);
+  cur.style.setProperty('--cx', `${b.x + b.w * fx}px`);
+  cur.style.setProperty('--cy', `${b.y + b.h * fy}px`);
+  await sleep(c, ms + 60);
+}
+async function click(s: Stage, c: Ctx) {
+  const cur = s.q('cursor');
+  cur.classList.remove('is-click');
+  void cur.offsetWidth;
+  cur.classList.add('is-click');
+  await sleep(c, 180);
+}
+async function typeInto(c: Ctx, text: string, put: (v: string) => void, from = '') {
+  let v = from;
+  for (const ch of text) {
+    v += ch;
+    put(v);
+    await sleep(c, jitter(ch === ' ' ? 90 : 62));
+  }
+}
+function dirty(s: Stage) {
+  const st = s.q('status');
+  st.textContent = 'Unsaved changes';
+  st.classList.add('is-dirty');
+  s.q('save').classList.add('is-ready');
+}
+function select(s: Stage, sec: string | null, row: string | null) {
+  s.frame.querySelectorAll('.is-selected').forEach((e) => e.classList.remove('is-selected'));
+  if (sec) s.sec(sec)?.classList.add('is-selected');
+  if (row) s.row(row)?.classList.add('is-selected');
+}
+async function sidePanel(s: Stage, c: Ctx, html: string) {
+  const side = s.q('side');
+  side.classList.add('is-swapping');
+  await sleep(c, 160);
+  side.innerHTML = html;
+  side.classList.remove('is-swapping');
+}
+const field = (label: string, value: string, attr = '', cls = '') =>
+  `<div class="rep__field"><label>${label}</label><div class="rep__input ${cls}" ${attr}>${value}</div></div>`;
+
+/* ---------- Scenes ---------- */
+const NEW_TITLE = 'Bread worth getting up for';
+
+const editText: Scene = async (s, c) => {
+  const h1 = s.q('h1');
+  const txt = s.q('h1-text');
+  const hero = s.sec('hero');
+  await sleep(c, 250);
+  hero.classList.add('is-hover');
+  await moveTo(s, c, h1, 0.45, 0.6, 900);
+  await click(s, c);
+  hero.classList.remove('is-hover');
+  select(s, 'hero', 'hero');
+  s.q('tools').classList.add('on');
+  h1.classList.add('is-editing');
+  await sidePanel(s, c,
+    `<p class="rep__crumbs">Page › Hero</p><p class="rep__blockname">Hero</p>` +
+    field('Title', txt.textContent ?? '', 'data-rep="side-title"') +
+    field('Eyebrow', 'From the oven') +
+    field('Text', 'Six things we bake every single day…', '', 'rep__input--tall') +
+    field('Layout', 'Split: text and image', '', 'rep__select'));
+  await sleep(c, 300);
+  txt.classList.add('is-selected-text');
+  await sleep(c, 650);
+  txt.classList.remove('is-selected-text');
+  const sideTitle = s.q('side-title');
+  const label = s.q('hero-label');
+  const put = (v: string) => { txt.textContent = v; sideTitle.textContent = v; label.textContent = v; };
+  put('');
+  s.q('caret').classList.add('on');
+  dirty(s);
+  await sleep(c, 200);
+  await typeInto(c, NEW_TITLE, put);
+  await sleep(c, 700);
+  s.q('caret').classList.remove('on');
+};
+
+/** Lift a List View row and carry it up to `target`'s place; the drop happens after. */
+async function dragRow(s: Stage, c: Ctx, row: HTMLElement, target: HTMLElement) {
+  await moveTo(s, c, row.querySelector('.grip')!, 0.5, 0.5, 650);
+  row.classList.add('is-lifted');
+  await sleep(c, 200);
+  const dy = s.box(target).y - s.box(row).y;
+  row.style.transform = `translateY(${dy}px)`;
+  target.style.transform = `translateY(${s.box(target).h + 2}px)`;
+  const cur = s.q('cursor');
+  const cy = parseFloat(cur.style.getPropertyValue('--cy'));
+  cur.style.setProperty('--cmove', '420ms');
+  cur.style.setProperty('--cy', `${cy + dy}px`);
+  await sleep(c, 520);
+}
+
+const addSection: Scene = async (s, c) => {
+  // Leave the heading.
+  s.q('h1').classList.remove('is-editing');
+  s.q('tools').classList.remove('on');
+  s.q('caret').classList.remove('on');
+  select(s, null, null);
+  await sidePanel(s, c, `<p class="rep__crumbs">Page</p><p class="rep__blockname">Home</p>` + field('Title', 'Home') + field('Background', 'Default', '', 'rep__select'));
+
+  // Hover between two sections, press +.
+  const ins = s.q('inserter');
+  await moveTo(s, c, s.sec('products'), 0.5, 0.92, 900);
+  ins.classList.add('on');
+  await moveTo(s, c, ins.firstElementChild!, 0.5, 0.5, 380);
+  await click(s, c);
+  ins.classList.add('is-pressed');
+
+  // The inserter opens under it; search, pick Testimonials.
+  const pop = s.q('pop');
+  const at = s.box(ins);
+  pop.style.top = `${at.y + 20}px`;
+  pop.style.left = `${at.x + at.w / 2}px`;
+  pop.classList.add('on');
+  await sleep(c, 350);
+  const search = s.q('search');
+  const items = [...s.q('pop-list').children] as HTMLElement[];
+  await typeInto(c, 'testi', (v) => {
+    search.textContent = v;
+    items.forEach((li) => li.classList.toggle('is-hidden', !li.textContent!.toLowerCase().includes(v)));
+  });
+  const pick = items.find((li) => li.dataset.pick === 'testimonials')!;
+  pick.classList.add('is-focus');
+  await sleep(c, 250);
+  await moveTo(s, c, pick, 0.35, 0.5, 450);
+  await click(s, c);
+  pop.classList.remove('on');
+  ins.classList.remove('on', 'is-pressed');
+
+  // The new section arrives, filled in, and shows in List View.
+  const quote = s.tpl('quote');
+  s.sec('visit').before(quote);
+  if (!c.fast) quote.classList.add('is-entering');
+  const row = s.tpl('quote-row');
+  s.row('visit').before(row);
+  if (!c.fast) row.classList.add('is-new');
+  select(s, 'quote', 'quote');
+  dirty(s);
+  await sidePanel(s, c,
+    `<p class="rep__crumbs">Page › Testimonials</p><p class="rep__blockname">Testimonials</p>` +
+    field('Quote', '“Best croissant on the coast…', '', 'rep__input--tall') +
+    field('Name', 'Sam, a regular since 2019') +
+    field('Layout', 'One large quote', '', 'rep__select'));
+  await sleep(c, 900);
+
+  // Drag it in List View to sit under the hero. On narrow screens List View is hidden, so the
+  // page just reorders.
+  const products = s.row('products');
+  if (row.offsetParent) await dragRow(s, c, row, products);
+
+
+  // Drop: the order changes in the list and the page, which slides into place.
+  const secs = ['hero', 'quote', 'products', 'visit'].map((n) => s.sec(n));
+  const before = new Map(secs.map((e) => [e, e.getBoundingClientRect().top]));
+  [row, products].forEach((e) => { e.style.transition = 'none'; e.style.transform = ''; });
+  products.before(row);
+  void row.offsetWidth;
+  [row, products].forEach((e) => (e.style.transition = ''));
+  row.classList.remove('is-lifted', 'is-new');
+  s.sec('products').before(s.sec('quote'));
+  if (!c.fast) {
+    const k = s.box(s.frame).w / s.frame.getBoundingClientRect().width || 1;
+    for (const e of secs) {
+      const d = (before.get(e)! - e.getBoundingClientRect().top) * k;
+      if (!d) continue;
+      e.style.transition = 'none';
+      e.style.transform = `translateY(${d}px)`;
+    }
+    await nextFrame();
+    for (const e of secs) {
+      e.style.transition = 'transform 0.6s cubic-bezier(.2,.8,.2,1)';
+      e.style.transform = '';
+    }
+  }
+  await sleep(c, 900);
+  for (const e of secs) e.style.transition = '';
+};
+
+const scenes: Record<string, Scene> = { 'edit-text': editText, 'add-section': addSection };
+
+/* ---------- Wiring ---------- */
+function setup(grid: HTMLElement) {
+  const pin = grid.querySelector<HTMLElement>('.story__pin')!;
+  const stage = new Stage(pin);
+  const steps = [...grid.querySelectorAll<HTMLElement>('.story__step')];
+  const dots = [...pin.querySelectorAll<HTMLElement>('[data-dot]')];
+  const replay = pin.querySelector<HTMLButtonElement>('[data-replay]')!;
+  let current = -1;
+
+  async function play(i: number) {
+    stage.ctrl?.abort();
+    const ctrl = (stage.ctrl = new AbortController());
+    const fast: Ctx = { fast: true, signal: ctrl.signal };
+    const slow: Ctx = { fast: reduced.matches, signal: ctrl.signal };
+    replay.hidden = true;
+    stage.reset();
+    stage.frame.classList.add('rep--instant');
+    try {
+      for (let k = 0; k < i; k++) await scenes[steps[k].dataset.scene!]?.(stage, fast);
+      void stage.frame.offsetWidth;
+      if (!reduced.matches) stage.frame.classList.remove('rep--instant');
+      await scenes[steps[i].dataset.scene!]?.(stage, slow);
+      if (!reduced.matches) replay.hidden = false;
+    } catch (e) {
+      if (!(e instanceof Aborted)) throw e;
+    }
+  }
+
+  function activate(i: number) {
+    if (i === current) return;
+    current = i;
+    steps.forEach((el, k) => el.classList.toggle('is-active', k === i));
+    dots.forEach((el, k) => el.classList.toggle('on', k === i));
+    play(i);
+  }
+
+  // A step is active while it crosses the middle band of the screen.
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) activate(steps.indexOf(e.target as HTMLElement));
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach((el) => io.observe(el));
+  replay.addEventListener('click', () => { const i = current; current = -1; activate(i); });
+}
+
+document.querySelectorAll<HTMLElement>('[data-story]').forEach(setup);

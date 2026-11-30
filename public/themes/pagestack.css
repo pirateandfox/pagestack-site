@@ -1,0 +1,24 @@
+/* Theme: PageStack. Warm paper, near-black ink, PageStack blue. Variables only; every block reads them. */
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=JetBrains+Mono:wght@400;500&display=swap");
+:root {
+  --color-bg: #f6f5f1;
+  --color-surface: #ecebe5;
+  --color-ink: #1e1e1e;
+  --color-muted: #5c5c57;
+  --color-line: #dedcd4;
+  --color-accent: #2563eb;
+  --color-accent-ink: #ffffff;
+  --color-inverse-bg: #141416;
+  --color-inverse-ink: #ececea;
+
+  --font-display: "Inter Tight", system-ui, sans-serif;
+  --font-body: "Inter Tight", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --weight-display: 800;
+  --tracking-display: -0.035em;
+  --leading-display: 1.02;
+  --case-display: none;
+
+  --radius: 14px;
+  --radius-button: 10px;
+}
