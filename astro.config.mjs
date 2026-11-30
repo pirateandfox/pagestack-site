@@ -62,7 +62,7 @@ export default defineConfig({
             sections: "./src/sections/index.ts",
             siteName: site.name,
             // Local development: no login, saves write straight to the working tree.
-            // For a deployed editor see the PageStack README (auth: "passkey", storage: "github").
+            // For a deployed editor see https://pagestack.dev/docs/deploy/overview/.
             auth: "none",
             storage: "local",
             // Articles and events open on their real page in the editor.
