@@ -4,3 +4,6 @@ dist
 .DS_Store
 .env
 .dev.vars
+
+# The PageStack docs, copied in by scripts/sync-docs.mjs
+src/content/docs/docs/

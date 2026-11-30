@@ -12,9 +12,14 @@
     "astro": "astro",
     "check:contrast": "node scripts/check-contrast.ts",
     "start-fresh": "node scripts/start-fresh.ts",
-    "test": "node --no-warnings --test test/*.test.ts"
+    "test": "node --no-warnings --test test/*.test.ts",
+    "docs": "node scripts/sync-docs.mjs",
+    "predev": "npm run docs",
+    "predev:editor": "npm run docs",
+    "prebuild": "npm run docs"
   },
   "dependencies": {
+    "@astrojs/starlight": "0.43.2",
     "@pirateandfox/pagestack": "0.1.0-beta.22",
     "astro": "^7.4.7"
   },

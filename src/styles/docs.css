@@ -1,0 +1,42 @@
+/* The docs (Starlight) in PageStack's colours and type, light and dark. */
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --sl-font: "Inter Tight", system-ui, sans-serif;
+  --sl-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sl-text-h1: 2.4rem;
+}
+
+/* Dark (Starlight's default) */
+:root {
+  --sl-color-accent-low: #14244a;
+  --sl-color-accent: #4f84f5;
+  --sl-color-accent-high: #c9d9fd;
+  --sl-color-black: #141416;
+  --sl-color-gray-6: #1d1d21;
+}
+
+/* Light */
+:root[data-theme="light"] {
+  --sl-color-accent-low: #dbe6fd;
+  --sl-color-accent: #2563eb;
+  --sl-color-accent-high: #173d91;
+  --sl-color-white: #1e1e1e;
+  --sl-color-black: #f6f5f1;
+  --sl-color-gray-7: #ecebe5;
+  --sl-color-gray-6: #ecebe5;
+}
+
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3,
+h1#_top {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.site-title { font-weight: 800; letter-spacing: -0.02em; gap: 0.55rem; }
+.site-title img { height: 1.75rem; width: auto; }
+
+/* Tables of options are the heart of the reference pages: keep them readable. */
+.sl-markdown-content table { font-size: 0.92rem; }
+.sl-markdown-content td:first-child code { white-space: nowrap; }

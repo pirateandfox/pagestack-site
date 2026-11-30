@@ -219,7 +219,7 @@
         "eyebrow": "Get started",
         "title": "Up and running in two minutes.",
         "intro": "",
-        "note": "<p>Already have an Astro site? Run <code>npm install @pirateandfox/pagestack@beta --save-exact</code> and follow the <a href=\"/docs/\">install guide</a>. PageStack is in beta, so pin the exact version.</p>",
+        "note": "<p>Already have an Astro site? Run <code>npm install @pirateandfox/pagestack@beta --save-exact</code> and follow the <a href=\"/docs/start/install/\">install guide</a>. PageStack is in beta, so pin the exact version.</p>",
         "background": "default",
         "padding": "normal",
         "anchor": "start"
@@ -248,7 +248,7 @@
           "type": "quick-step",
           "settings": {
             "title": "Put it online",
-            "text": "<p>The site deploys like any static Astro site. The editor is a small Cloudflare Worker or Node app that signs people in with passkeys and commits to GitHub. <a href=\"/docs/\">The docs</a> walk you through it.</p>",
+            "text": "<p>The site deploys like any static Astro site. The editor is a small Cloudflare Worker or Node app that signs people in with passkeys and commits to GitHub. <a href=\"/docs/deploy/overview/\">The deploy guide</a> walks you through it.</p>",
             "code": ""
           }
         }

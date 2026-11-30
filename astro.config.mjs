@@ -1,4 +1,5 @@
 import { defineConfig } from "astro/config";
+import starlight from "@astrojs/starlight";
 import site from "./src/data/site.json" with { type: "json" };
 
 // The editor (PageStack) loads only when asked for: `EDITOR=dev astro dev` (npm run dev:editor).
@@ -33,6 +34,27 @@ export default defineConfig({
   trailingSlash: "ignore",
   integrations: [
     allBlocksPage(),
+    // The docs at /docs/: Markdown from the PageStack repo, copied in by scripts/sync-docs.mjs.
+    starlight({
+      title: "PageStack",
+      description: "How PageStack works, how to build a site with it, how to deploy the editor, and every option.",
+      logo: { light: "./src/assets/logo.svg", dark: "./src/assets/logo-on-dark.svg" },
+      favicon: "/favicon.svg",
+      social: [{ icon: "github", label: "GitHub", href: "https://github.com/pirateandfox/pagestack" }],
+      editLink: { baseUrl: "https://github.com/pirateandfox/pagestack/edit/main/" },
+      customCss: ["./src/styles/docs.css"],
+      // The site has its own pages; Starlight's 404 would replace the site's.
+      disable404Route: true,
+      lastUpdated: false,
+      sidebar: [
+        { label: "Introduction", link: "/docs/" },
+        { label: "Start here", items: [{ autogenerate: { directory: "docs/start" } }] },
+        { label: "Build a site", items: [{ autogenerate: { directory: "docs/build" } }] },
+        { label: "Using the editor", items: [{ autogenerate: { directory: "docs/editor" } }] },
+        { label: "Deploy", items: [{ autogenerate: { directory: "docs/deploy" } }] },
+        { label: "Reference", items: [{ autogenerate: { directory: "docs/reference" } }] },
+      ],
+    }),
     ...(editor
       ? [
           pagestack({
@@ -47,6 +69,8 @@ export default defineConfig({
             previews: { articles: "./src/editor/previews/Article.astro", events: "./src/editor/previews/Event.astro" },
             // List pages that show saved changes in a deployed editor without a redeploy.
             liveRoutes: ["/"],
+            // Starlight's pages, which aren't files in src/pages.
+            reservedSlugs: ["docs"],
           }),
         ]
       : []),
