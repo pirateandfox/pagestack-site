@@ -1,0 +1,31 @@
+---
+// Sites built with PageStack: screenshot, name, a line, and a label (Live site / Example / This site).
+import type { Node, EditCtx } from '@pirateandfox/pagestack/runtime';
+import { child, fieldAttrs, nodeAttrs } from '@pirateandfox/pagestack/runtime';
+import Sec from './Sec.astro';
+import SecHead from './SecHead.astro';
+import '../styles/site.css';
+interface Props { node: Node; edit?: EditCtx }
+const { node, edit } = Astro.props;
+const s = node.settings;
+const tags: Record<string, string> = { live: 'Live site', example: 'Example', meta: 'This site' };
+const host = (u: string) => { try { return new URL(u).host.replace(/^www\./, ''); } catch { return u; } };
+---
+<Sec node={node} edit={edit} class="showcase">
+  <SecHead s={s} edit={edit} />
+  <div class="showcase__grid">
+    {(node.blocks ?? []).map((it, i) => { const ie = child(edit, i); const t = it.settings; const img = t.image ?? {}; return (
+      <article class="site-card" {...nodeAttrs(ie, it)}>
+        <a class="site-card__shot" href={t.url || undefined} target={t.url?.startsWith('http') ? '_blank' : undefined} rel="noopener">
+          <span class="site-card__bar" aria-hidden="true"><i></i><i></i><i></i><span>{t.url ? host(t.url) : ''}</span></span>
+          {img.src ? <img src={img.src} alt={img.alt ?? ''} loading="lazy" {...fieldAttrs(ie, 'image', 'image')} /> : <span class="site-card__empty" {...fieldAttrs(ie, 'image', 'image')}>Add a screenshot</span>}
+        </a>
+        <div class="site-card__body">
+          <p class="site-card__tag" data-tag={t.tag || 'live'}>{tags[t.tag || 'live']}</p>
+          <h3><a href={t.url || undefined} target={t.url?.startsWith('http') ? '_blank' : undefined} rel="noopener" {...fieldAttrs(ie, 'name', 'text')} set:html={t.name ?? ''} /></h3>
+          <div class="rich muted" {...fieldAttrs(ie, 'text', 'richtext')} set:html={t.text ?? ''} />
+        </div>
+      </article>
+    ); })}
+  </div>
+</Sec>

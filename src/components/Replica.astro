@@ -2,6 +2,27 @@
 // A miniature of the PageStack editor, drawn in HTML at a fixed design size (1000 × 620) and
 // scaled to fit. src/scripts/story.ts acts scenes out on it. It is decoration: the story's text
 // carries the meaning, so screen readers skip it.
+
+// The page's file, as the "files" scene shows it. Spans mark the values that change.
+const json = `{
+  "title": "Home",
+  "sections": [
+    {
+      "type": "hero",
+      "settings": {
+        "eyebrow": <span class="j-str" data-rep="json-eyebrow">"From the oven"</span>,
+        "title": <span class="j-str" data-rep="json-title">"Bread worth getting up for"</span>,
+        "layout": "split"
+      }
+    },
+    {
+      "type": "testimonials",
+      "settings": { "quote": "Best croissant on…" }
+    },
+    { "type": "products", "blocks": [ … ] },
+    { "type": "visit", "settings": { … } }
+  ]
+}`;
 ---
 <div class="rep" data-rep aria-hidden="true">
   <div class="rep__scaler" data-rep-scaler>
@@ -18,7 +39,8 @@
         <span class="rep__status" data-rep="status">Saved</span>
         <span class="rep__link">Preview</span>
         <span class="rep__link">View on site</span>
-        <span class="rep__toggle"><i></i>Published</span>
+        <span class="rep__toggle"><i></i>Ready to publish</span>
+        <span class="rep__publish" data-rep="publish">Publish changes</span>
         <span class="rep__save" data-rep="save">Save</span>
       </header>
 
@@ -38,7 +60,7 @@
 
             <section class="mini__sec mini__hero" data-sec="hero">
               <div class="rep__tools" data-rep="tools"><span>⠿</span><b>Hero</b><span>⌃</span><span>⌄</span><span>⋮</span></div>
-              <p class="mini__eyebrow">From the oven</p>
+              <p class="mini__eyebrow" data-rep="eyebrow"><span data-rep="eyebrow-text">From the oven</span><i class="rep__caret" data-rep="caret2"></i></p>
               <h3 class="mini__h1" data-rep="h1"><span data-rep="h1-text">The ones people come back for</span><i class="rep__caret" data-rep="caret"></i></h3>
               <p class="mini__p">Six things we bake every single day. The rest of the menu changes with the weather.</p>
             </section>
@@ -78,6 +100,69 @@
           <li data-pick="faq"><b>?</b><span>FAQ</span><small>Explain</small></li>
           <li data-pick="cta"><b>→</b><span>Call to action</span><small>Close</small></li>
         </ul>
+      </div>
+
+
+      <div class="rep__code" data-rep="code">
+        <p class="rep__codetab"><span>src/content/pages/<b>index.json</b></span><small>in your repo</small></p>
+<pre set:html={json} />
+      </div>
+
+      <div class="rep__toast" data-rep="toast"></div>
+
+      <div class="rep__git" data-rep="git">
+        <p class="rep__term"><i></i><i></i><i></i><span>~/crumb-and-co — git log</span></p>
+        <ol data-rep="git-log">
+          <li><b>9c1e4f0</b> Edit Menu via site editor <small>Ana · 2 hours ago</small></li>
+          <li><b>5d22ab7</b> Edit event harvest-supper via site editor <small>Sam · yesterday</small></li>
+          <li><b>1a0be93</b> New block: opening hours <small>Jo (developer) · 3 days ago</small></li>
+        </ol>
+      </div>
+
+      <div class="rep__dialog" data-rep="dialog">
+        <p class="rep__dtitle">Publish changes?</p>
+        <p>3 saved changes go on the public site:</p>
+        <ul>
+          <li>Edit home page via site editor<small>Sam · just now</small></li>
+          <li>Edit Menu via site editor<small>Ana · 2 hours ago</small></li>
+          <li>Edit event harvest-supper via site editor<small>Sam · yesterday</small></li>
+        </ul>
+        <p><a>See them on the staging site first ↗</a></p>
+        <div class="rep__dbtns"><span>Cancel</span><span class="go" data-rep="dialog-go">Publish changes</span></div>
+      </div>
+
+      <div class="rep__deploy" data-rep="deploy">
+        <div class="rep__pipe">
+          <span data-step="0"><i></i>develop<small>staging</small></span><b></b>
+          <span data-step="1"><i></i>main<small>merged</small></span><b></b>
+          <span data-step="2"><i></i>astro build<small>static</small></span><b></b>
+          <span data-step="3"><i></i>Live<small>crumbandco.com</small></span>
+        </div>
+        <ol class="rep__log" data-rep="deploy-log"></ol>
+      </div>
+
+      <div class="rep__site" data-rep="site">
+        <div class="rep__chrome"><i></i><i></i><i></i><span class="rep__url">🔒 crumbandco.com</span></div>
+        <div class="rep__sitebody" data-rep="site-page"></div>
+        <div class="rep__net">
+          <p class="rep__nethead"><span>Network</span><span>Name</span><span>Type</span><span>Size</span></p>
+          <ol data-rep="net"></ol>
+          <p class="rep__netfoot" data-rep="net-foot"></p>
+        </div>
+      </div>
+
+      <div class="rep__login" data-rep="login">
+        <div class="rep__lcard">
+          <img src="/images/logo.svg" alt="" width="40" height="40" />
+          <p class="rep__ltitle">Crumb &amp; Co. editor</p>
+          <p class="rep__lmuted">Sign in with the passkey you set up for this site.</p>
+          <span class="rep__lbtn" data-rep="login-go">Sign in with passkey</span>
+          <p class="rep__lmuted rep__lsmall">No password. Nothing to forget, nothing to leak.</p>
+        </div>
+        <div class="rep__sheet" data-rep="sheet">
+          <div class="rep__touch" data-rep="touch"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M24 8a14 14 0 0 1 14 14v4M10 26v-4A14 14 0 0 1 17 9.9"/><path d="M16 38c2-4 3-8 3-12a5 5 0 0 1 10 0c0 5-1 9-3 13"/><path d="M22 40c1.5-4 2-8 2-12M33 36c1-3 1.5-6 1.5-10M13 33c1-2 1.6-4.5 1.6-7"/></svg></div>
+          <p data-rep="sheet-text">Touch ID to sign in to<br /><b>edit.crumbandco.com</b></p>
+        </div>
       </div>
 
       <div class="rep__cursor" data-rep="cursor"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 2.5v17.2l4.6-4.3 3.1 6.9 3-1.3-3.1-6.8 6.3-.4z" fill="#141416" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></div>

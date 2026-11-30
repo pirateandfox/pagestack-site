@@ -48,7 +48,7 @@ const pageTitle = title === 'Home' ? `${site.name} — ${site.tagline}` : `${pla
     {announcement && site.announcement && <p class="announce" set:html={site.announcement} />}
     <header class="header">
       <div class="wrap header__inner">
-        <a class="brand" href="/"><img src="/images/logo.svg" width="28" height="28" alt="" />{site.name}</a>
+        <a class="brand" href="/"><img src="/images/logo.svg" width="32" height="32" alt="" />{site.name}</a>
         <nav class="nav" aria-label="Main">
           {site.nav.map((l) => <a href={l.href} aria-current={here === l.href ? 'page' : undefined}>{l.label}</a>)}
         </nav>

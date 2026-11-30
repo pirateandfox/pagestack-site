@@ -32,6 +32,8 @@ import EventsFeed from './EventsFeed.astro';
 import Form from './Form.astro';
 import Newsletter from './Newsletter.astro';
 import Story from './Story.astro';
+import Quickstart from './Quickstart.astro';
+import Showcase from './Showcase.astro';
 import Heading from './blocks/Heading.astro';
 import Paragraph from './blocks/Paragraph.astro';
 import Image from './blocks/Image.astro';
@@ -41,7 +43,7 @@ import Divider from './blocks/Divider.astro';
 
 export const components: Record<string, any> = {
   hero: Hero, 'page-header': PageHeader, content: Content, 'image-text': ImageText, features: Features, stats: Stats,
-  faq: Faq, story: Story, testimonials: Testimonials, logos: Logos, cta: Cta,
+  faq: Faq, story: Story, quickstart: Quickstart, showcase: Showcase, testimonials: Testimonials, logos: Logos, cta: Cta,
   embed: Embed, gallery: Gallery, slideshow: Slideshow, cards: Cards, compare: Compare, tabs: Tabs, timeline: Timeline,
   pricing: Pricing, menu: Menu, services: Services, products: Products, donate: Donate, timetable: Timetable,
   'case-study': CaseStudy, team: Team, profile: Profile, map: MapHours,

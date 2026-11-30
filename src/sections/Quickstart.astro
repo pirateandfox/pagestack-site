@@ -1,0 +1,32 @@
+---
+// Numbered steps, each with a command in a terminal box and a Copy button (src/scripts/site-extra.ts).
+import type { Node, EditCtx } from '@pirateandfox/pagestack/runtime';
+import { child, fieldAttrs, nodeAttrs } from '@pirateandfox/pagestack/runtime';
+import Sec from './Sec.astro';
+import SecHead from './SecHead.astro';
+import '../styles/site.css';
+interface Props { node: Node; edit?: EditCtx }
+const { node, edit } = Astro.props;
+const s = node.settings;
+const has = (v: unknown) => typeof v === 'string' && v.replace(/<[^>]*>/g, '').trim() !== '';
+---
+<Sec node={node} edit={edit} class="quick">
+  <SecHead s={s} edit={edit} center />
+  <ol class="quick__steps">
+    {(node.blocks ?? []).map((it, i) => { const ie = child(edit, i); const t = it.settings; return (
+      <li class="quick__step" {...nodeAttrs(ie, it)}>
+        <span class="quick__n" aria-hidden="true">{i + 1}</span>
+        <h3 {...fieldAttrs(ie, 'title', 'text')} set:html={t.title ?? ''} />
+        {(has(t.text) || ie) && <div class="rich muted" {...fieldAttrs(ie, 'text', 'richtext')} set:html={t.text ?? ''} />}
+        {t.code && (
+          <div class="term">
+            <pre><code>{t.code}</code></pre>
+            <button type="button" class="term__copy" data-copy>Copy</button>
+          </div>
+        )}
+      </li>
+    ); })}
+  </ol>
+  {(has(s.note) || edit) && <div class="quick__note rich muted" {...fieldAttrs(edit, 'note', 'richtext')} set:html={s.note ?? ''} />}
+</Sec>
+<script>import '../scripts/site-extra.ts';</script>

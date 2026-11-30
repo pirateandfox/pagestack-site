@@ -136,6 +136,23 @@ export const schemas: SchemaRegistry = {
     fields: { ...head('', ''), ...section() },
   },
 
+  quickstart: {
+    label: 'Quickstart',
+    description: 'Numbered steps, each with a command people can copy.',
+    category: 'Explain',
+    keywords: ['install', 'code', 'commands', 'getting started', 'terminal'],
+    blocks: ['quick-step'],
+    fields: { ...head('Up and running in two minutes', ''), note: rich('Note under the steps', ''), ...section() },
+  },
+  showcase: {
+    label: 'Built with',
+    description: 'Sites made with it: a screenshot, a name and a line each, with a label like Example or Live.',
+    category: 'Proof',
+    keywords: ['portfolio', 'showcase', 'built with', 'sites', 'examples', 'work'],
+    blocks: ['showcase-site'],
+    fields: { ...head('Built with PageStack', ''), ...section() },
+  },
+
   /* ---------- Proof ---------- */
   testimonials: {
     label: 'Testimonials',
@@ -525,7 +542,24 @@ export const schemas: SchemaRegistry = {
     scene: select('Scene', 'edit-text', [
       ['edit-text', 'Edit text on the page'],
       ['add-section', 'Add a section and drag it into place'],
+      ['files', 'The page is a file: edit it, the JSON changes'],
+      ['save-commit', 'Save makes a git commit'],
+      ['publish', 'Publish changes: staging to live'],
+      ['static', 'The public site: no editor code'],
+      ['passkey', 'Sign in with a passkey'],
     ], { group: 'content', help: 'What the editor replica acts out while this step is on screen.' }),
+  }),
+  'quick-step': item('Step', {
+    title: heading('Title', 'Install it'),
+    text: rich('Text', ''),
+    code: { type: 'textarea', label: 'Command', default: 'npm install', help: 'Shown in a terminal box with a Copy button. One command per line.' },
+  }),
+  'showcase-site': item('Site', {
+    name: text('Name', 'Site name'),
+    url: link('Address'),
+    image: image('Screenshot'),
+    text: rich('Line about it', ''),
+    tag: select('Label', 'live', [['live', 'Live site'], ['example', 'Example'], ['meta', 'This site']], { group: 'content' }),
   }),
   'faq-item': item('Question', { question: text('Question', 'A question people ask?'), answer: rich('Answer', '<p>A short, direct answer.</p>') }),
   testimonial: item('Testimonial', { quote: rich('Quote', '<p>What the client said, in their words.</p>'), name: text('Name', 'Name'), role: text('Role or company', ''), image: image('Photo') }),

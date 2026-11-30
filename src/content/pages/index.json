@@ -71,6 +71,412 @@
             "text": "<p>Press <kbd>+</kbd> or type <kbd>/</kbd> and choose from your own block library: the sections you designed, with only the options you chose to offer. Rearrange in List View. If you've used the WordPress block editor, you already know how.</p>",
             "scene": "add-section"
           }
+        },
+        {
+          "id": "st3",
+          "type": "story-step",
+          "settings": {
+            "eyebrow": "Content is just files",
+            "title": "Every page is a file in your repo.",
+            "text": "<p>Pages are JSON, posts are Markdown, images are images. Nothing lives in a database you have to host, back up, migrate or pay for. The editor and your code review read the same files.</p>",
+            "scene": "files"
+          }
+        },
+        {
+          "id": "st4",
+          "type": "story-step",
+          "settings": {
+            "eyebrow": "Save is a commit",
+            "title": "Press Save. Get a commit.",
+            "text": "<p>Every save is one git commit with the editor's name on it, right alongside your developers' work. <code>git log</code> is your revision history, <code>git revert</code> is your undo, and nothing changes behind your back.</p>",
+            "scene": "save-commit"
+          }
+        },
+        {
+          "id": "st5",
+          "type": "story-step",
+          "settings": {
+            "eyebrow": "Stage, then publish",
+            "title": "A dozen edits. One build. One button.",
+            "text": "<p>Saves can land on a staging branch, so anyone can check them before they go live. When it's right, <b>Publish changes</b> sends the lot to the public site in one step: one deploy, not one per typo.</p>",
+            "scene": "publish"
+          }
+        },
+        {
+          "id": "st6",
+          "type": "story-step",
+          "settings": {
+            "eyebrow": "Static stays static",
+            "title": "Your visitors download zero editor code.",
+            "text": "<p>The public site is a plain <code>astro build</code>. The editor is a separate small deployment that only exists when you build it with <code>EDITOR=1</code>. Same speed, same hosting, same bill as before you added it.</p>",
+            "scene": "static"
+          }
+        },
+        {
+          "id": "st7",
+          "type": "story-step",
+          "settings": {
+            "eyebrow": "Passkey sign-in",
+            "title": "No passwords. No user database.",
+            "text": "<p>Editors sign in with Touch ID, Face ID, Windows Hello or a security key. You invite someone with a single-use link. There are no passwords to leak and no accounts table to protect.</p>",
+            "scene": "passkey"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "type": "compare",
+      "settings": {
+        "eyebrow": "Why PageStack",
+        "title": "Everything a CMS gives your editors. None of what it costs you.",
+        "intro": "<p>Hosted CMSs vary, so this is the typical case, not any one product.</p>",
+        "col1": "PageStack",
+        "col2": "A typical hosted CMS",
+        "col3": "Editing files by hand",
+        "highlight": "1",
+        "background": "muted",
+        "padding": "normal",
+        "anchor": "why"
+      },
+      "blocks": [
+        {
+          "id": "cr1",
+          "type": "compare-row",
+          "settings": {
+            "label": "Edit on the real page, with your own components",
+            "c1": "yes",
+            "c2": "Sometimes, often a paid extra",
+            "c3": "no"
+          }
+        },
+        {
+          "id": "cr2",
+          "type": "compare-row",
+          "settings": {
+            "label": "Content lives in your repo",
+            "c1": "yes",
+            "c2": "no",
+            "c3": "yes"
+          }
+        },
+        {
+          "id": "cr3",
+          "type": "compare-row",
+          "settings": {
+            "label": "Every change is a git commit you can review or revert",
+            "c1": "yes",
+            "c2": "no",
+            "c3": "yes"
+          }
+        },
+        {
+          "id": "cr4",
+          "type": "compare-row",
+          "settings": {
+            "label": "No extra service, database or monthly fee",
+            "c1": "yes",
+            "c2": "no",
+            "c3": "yes"
+          }
+        },
+        {
+          "id": "cr5",
+          "type": "compare-row",
+          "settings": {
+            "label": "Public site stays fully static",
+            "c1": "yes",
+            "c2": "Depends on the setup",
+            "c3": "yes"
+          }
+        },
+        {
+          "id": "cr6",
+          "type": "compare-row",
+          "settings": {
+            "label": "Non-developers can do it safely",
+            "c1": "yes",
+            "c2": "yes",
+            "c3": "no"
+          }
+        },
+        {
+          "id": "cr7",
+          "type": "compare-row",
+          "settings": {
+            "label": "Sign-in without passwords",
+            "c1": "yes",
+            "c2": "Usually passwords",
+            "c3": "no"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "type": "quickstart",
+      "settings": {
+        "eyebrow": "Get started",
+        "title": "Up and running in two minutes.",
+        "intro": "",
+        "note": "<p>Already have an Astro site? Run <code>npm install @pirateandfox/pagestack@beta --save-exact</code> and follow the <a href=\"/docs/\">install guide</a>. PageStack is in beta, so pin the exact version.</p>",
+        "background": "default",
+        "padding": "normal",
+        "anchor": "start"
+      },
+      "blocks": [
+        {
+          "id": "qs1",
+          "type": "quick-step",
+          "settings": {
+            "title": "Start from the starter",
+            "text": "<p>A small Astro site with more than thirty blocks, three themes, forms, a journal and events, all ready to edit.</p>",
+            "code": "git clone https://github.com/pirateandfox/pagestack-starter my-site\ncd my-site && npm install"
+          }
+        },
+        {
+          "id": "qs2",
+          "type": "quick-step",
+          "settings": {
+            "title": "Open the editor",
+            "text": "<p>Then go to <b>localhost:4321/edit</b>. In development, saves go straight into your files, so <code>git diff</code> shows exactly what changed.</p>",
+            "code": "npm run dev:editor"
+          }
+        },
+        {
+          "id": "qs3",
+          "type": "quick-step",
+          "settings": {
+            "title": "Put it online",
+            "text": "<p>The site deploys like any static Astro site. The editor is a small Cloudflare Worker or Node app that signs people in with passkeys and commits to GitHub. <a href=\"/docs/\">The docs</a> walk you through it.</p>",
+            "code": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "built-with",
+      "type": "showcase",
+      "settings": {
+        "eyebrow": "Built with PageStack",
+        "title": "Brand new, and already running real sites.",
+        "intro": "<p>PageStack is new, so this list is short for now. Built something with it? <a href=\"#submit\">Add your site</a> and be one of the first.</p>",
+        "background": "default",
+        "padding": "normal",
+        "anchor": "built-with"
+      },
+      "blocks": [
+        {
+          "id": "sw1",
+          "type": "showcase-site",
+          "settings": {
+            "name": "Sentiosonics",
+            "url": "https://sentiosonics.com",
+            "image": {
+              "src": "/images/built-with/sentio.jpg",
+              "alt": "The Sentiosonics home page"
+            },
+            "text": "<p>Research on sound and consciousness: articles, graded studies and press checks, written and edited by its team.</p>",
+            "tag": "live"
+          }
+        },
+        {
+          "id": "sw2",
+          "type": "showcase-site",
+          "settings": {
+            "name": "Indivisible Falmouth",
+            "url": "https://indivisiblefalmouth.org",
+            "image": {
+              "src": "/images/built-with/indivisible.jpg",
+              "alt": "The Indivisible Falmouth home page"
+            },
+            "text": "<p>A community group's site, moved off WordPress: events, rallies and sign-ups, kept up to date by volunteers.</p>",
+            "tag": "live"
+          }
+        },
+        {
+          "id": "sw3",
+          "type": "showcase-site",
+          "settings": {
+            "name": "PageStack",
+            "url": "https://pagestack.dev",
+            "image": {
+              "src": "/images/built-with/pagestack.jpg",
+              "alt": "This site's home page"
+            },
+            "text": "<p>This site. Every section on this page is a PageStack block you can edit in the editor, scroll story included.</p>",
+            "tag": "meta"
+          }
+        },
+        {
+          "id": "sw4",
+          "type": "showcase-site",
+          "settings": {
+            "name": "Meridian",
+            "url": "https://pagestack-demo.pages.dev",
+            "image": {
+              "src": "/images/built-with/demo.jpg",
+              "alt": "The Meridian demo site"
+            },
+            "text": "<p>The starter's demo: an invented architecture studio that shows off every block and theme.</p>",
+            "tag": "example"
+          }
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "type": "faq",
+      "settings": {
+        "eyebrow": "",
+        "title": "Questions people ask",
+        "intro": "",
+        "layout": "side",
+        "background": "muted",
+        "padding": "normal",
+        "anchor": "faq"
+      },
+      "blocks": [
+        {
+          "id": "fq1",
+          "type": "faq-item",
+          "settings": {
+            "question": "Is it really free?",
+            "answer": "<p>Yes. PageStack is open source under the MIT licence. There's no paid tier and no hosted service: it runs on your own hosting, against your own repo.</p>"
+          }
+        },
+        {
+          "id": "fq2",
+          "type": "faq-item",
+          "settings": {
+            "question": "Who is it for?",
+            "answer": "<p>Developers who build Astro sites for clients, teams or themselves, and want the people who write the words to be able to change them without filing a ticket.</p>"
+          }
+        },
+        {
+          "id": "fq3",
+          "type": "faq-item",
+          "settings": {
+            "question": "Does it work with my existing Astro site?",
+            "answer": "<p>Yes, if your pages can be drawn from data. You describe your sections with a schema and point PageStack at the component that renders a page, and the editor uses your own components for its preview. Markdown collections, like a blog, are edited in place.</p>"
+          }
+        },
+        {
+          "id": "fq4",
+          "type": "faq-item",
+          "settings": {
+            "question": "Where is my content stored?",
+            "answer": "<p>In your Git repo, as files: pages are JSON, posts are Markdown, images go in <code>public/</code>. There's no database. If you stop using PageStack, your content is already where it needs to be.</p>"
+          }
+        },
+        {
+          "id": "fq5",
+          "type": "faq-item",
+          "settings": {
+            "question": "What does the editor need to run?",
+            "answer": "<p>A Cloudflare Worker or any Node host, plus a GitHub token with <i>Contents: read and write</i> on the one repo. The token never leaves the server.</p>"
+          }
+        },
+        {
+          "id": "fq6",
+          "type": "faq-item",
+          "settings": {
+            "question": "Can the people editing break the site?",
+            "answer": "<p>They can only use the blocks and options you give them, so the design holds. And every save is a commit, so any change can be reviewed and undone.</p>"
+          }
+        },
+        {
+          "id": "fq7",
+          "type": "faq-item",
+          "settings": {
+            "question": "Is it ready for production?",
+            "answer": "<p>It's in beta (<code>0.1.0-beta</code>). It runs real sites today, but the API can still change between betas, so pin an exact version and read the changelog when you upgrade.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "submit",
+      "type": "form",
+      "settings": {
+        "eyebrow": "Show us",
+        "title": "Built something with PageStack?",
+        "intro": "<p>Tell us about it. We'll take a look and, with your OK, add it to the list above.</p>",
+        "formName": "Built with PageStack: a site",
+        "button": "Send it",
+        "success": "<p>Thank you! We'll take a look and get back to you.</p>",
+        "notice": "<p>We only use your details to reply about your site.</p>",
+        "next": "/thanks/",
+        "layout": "side",
+        "background": "default",
+        "padding": "normal",
+        "anchor": "submit"
+      },
+      "blocks": [
+        {
+          "id": "ff1",
+          "type": "form-field",
+          "settings": {
+            "label": "Site address",
+            "kind": "text",
+            "required": true,
+            "options": [],
+            "placeholder": "https://",
+            "help": "",
+            "width": "full"
+          }
+        },
+        {
+          "id": "ff2",
+          "type": "form-field",
+          "settings": {
+            "label": "Your name",
+            "kind": "text",
+            "required": false,
+            "options": [],
+            "placeholder": "",
+            "help": "",
+            "width": "half"
+          }
+        },
+        {
+          "id": "ff3",
+          "type": "form-field",
+          "settings": {
+            "label": "Email",
+            "kind": "email",
+            "required": true,
+            "options": [],
+            "placeholder": "",
+            "help": "",
+            "width": "half"
+          }
+        },
+        {
+          "id": "ff4",
+          "type": "form-field",
+          "settings": {
+            "label": "What is it, and who edits it?",
+            "kind": "textarea",
+            "required": false,
+            "options": [],
+            "placeholder": "",
+            "help": "",
+            "width": "full"
+          }
+        },
+        {
+          "id": "ff5",
+          "type": "form-field",
+          "settings": {
+            "label": "You can show a screenshot of it on this page",
+            "kind": "checkbox",
+            "required": false,
+            "options": [],
+            "placeholder": "",
+            "help": "",
+            "width": "full"
+          }
         }
       ]
     },
@@ -82,7 +488,7 @@
         "text": "<p>Add PageStack to an Astro site, or start from the free starter with more than thirty blocks and three themes.</p>",
         "background": "inverse",
         "padding": "normal",
-        "anchor": "start"
+        "anchor": ""
       },
       "blocks": [
         {

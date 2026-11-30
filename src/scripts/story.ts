@@ -107,6 +107,7 @@ async function sidePanel(s: Stage, c: Ctx, html: string) {
 }
 const field = (label: string, value: string, attr = '', cls = '') =>
   `<div class="rep__field"><label>${label}</label><div class="rep__input ${cls}" ${attr}>${value}</div></div>`;
+const PAGE_PANEL = `<p class="rep__crumbs">Page</p><p class="rep__blockname">Home</p>` + field('Title', 'Home') + field('Background', 'Default', '', 'rep__select');
 
 /* ---------- Scenes ---------- */
 const NEW_TITLE = 'Bread worth getting up for';
@@ -166,7 +167,7 @@ const addSection: Scene = async (s, c) => {
   s.q('tools').classList.remove('on');
   s.q('caret').classList.remove('on');
   select(s, null, null);
-  await sidePanel(s, c, `<p class="rep__crumbs">Page</p><p class="rep__blockname">Home</p>` + field('Title', 'Home') + field('Background', 'Default', '', 'rep__select'));
+  await sidePanel(s, c, PAGE_PANEL);
 
   // Hover between two sections, press +.
   const ins = s.q('inserter');
@@ -246,7 +247,182 @@ const addSection: Scene = async (s, c) => {
   for (const e of secs) e.style.transition = '';
 };
 
-const scenes: Record<string, Scene> = { 'edit-text': editText, 'add-section': addSection };
+function clearSelection(s: Stage) {
+  s.q('h1').classList.remove('is-editing');
+  s.q('tools').classList.remove('on');
+  s.frame.querySelectorAll('.rep__caret').forEach((e) => e.classList.remove('on'));
+  select(s, null, null);
+  s.q('side').innerHTML = PAGE_PANEL;
+}
+async function toast(s: Stage, c: Ctx, text: string, ms = 2600) {
+  const t = s.q('toast');
+  t.textContent = text;
+  t.classList.add('on');
+  await sleep(c, ms);
+  t.classList.remove('on');
+}
+function flash(c: Ctx, el: HTMLElement) {
+  if (c.fast) return;
+  el.classList.remove('is-flash');
+  void el.offsetWidth;
+  el.classList.add('is-flash');
+  setTimeout(() => el.classList.remove('is-flash'), 700);
+}
+
+const files: Scene = async (s, c) => {
+  clearSelection(s);
+  const code = s.q('code');
+  await sleep(c, 200);
+  code.classList.add('on');
+  await sleep(c, 900);
+  flash(c, s.q('json-title'));
+  await sleep(c, 900);
+  // Change the eyebrow on the page; the file changes with it.
+  const eyebrow = s.q('eyebrow');
+  await moveTo(s, c, eyebrow, 0.3, 0.6, 800);
+  await click(s, c);
+  select(s, 'hero', null);
+  const txt = s.q('eyebrow-text');
+  const json = s.q('json-eyebrow');
+  txt.classList.add('is-selected-text');
+  await sleep(c, 450);
+  txt.classList.remove('is-selected-text');
+  s.q('caret2').classList.add('on');
+  const put = (v: string) => { txt.textContent = v; json.textContent = `"${v}"`; };
+  put('');
+  dirty(s);
+  await typeInto(c, 'Fresh this morning', (v) => { put(v); flash(c, json); });
+  await sleep(c, 900);
+  s.q('caret2').classList.remove('on');
+};
+
+const saveCommit: Scene = async (s, c) => {
+  clearSelection(s);
+  s.q('code').classList.remove('on');
+  dirty(s);
+  const save = s.q('save');
+  await moveTo(s, c, save, 0.5, 0.55, 900);
+  await click(s, c);
+  save.classList.add('is-busy');
+  save.textContent = 'Saving…';
+  await sleep(c, 800);
+  save.classList.remove('is-busy', 'is-ready');
+  save.textContent = 'Save';
+  const st = s.q('status');
+  st.textContent = 'Saved';
+  st.classList.remove('is-dirty');
+  s.q('publish').classList.add('on');
+  const git = s.q('git');
+  git.classList.add('on');
+  await sleep(c, 450);
+  const li = document.createElement('li');
+  li.innerHTML = '<b>e4b19a2</b> Edit home page via site editor <small>Edited by Sam · just now</small>';
+  if (!c.fast) li.classList.add('is-new');
+  s.q('git-log').prepend(li);
+  await toast(s, c, 'Saved. Use Publish changes to put it on the site.', 2800);
+};
+
+const publish: Scene = async (s, c) => {
+  clearSelection(s);
+  s.q('git').classList.remove('on');
+  s.q('publish').classList.add('on');
+  const btn = s.q('publish');
+  await moveTo(s, c, btn, 0.5, 0.55, 900);
+  await click(s, c);
+  const dlg = s.q('dialog');
+  dlg.classList.add('on');
+  await sleep(c, 1700);
+  await moveTo(s, c, s.q('dialog-go'), 0.5, 0.55, 650);
+  await click(s, c);
+  dlg.classList.remove('on');
+  btn.classList.remove('on');
+  const deploy = s.q('deploy');
+  deploy.classList.add('on');
+  const steps = [...deploy.querySelectorAll<HTMLElement>('.rep__pipe span')];
+  const bars = [...deploy.querySelectorAll<HTMLElement>('.rep__pipe b')];
+  const log = s.q('deploy-log');
+  const lines = [
+    'develop → main: <b>3 changes</b> merged',
+    '$ astro build',
+    '<b>✓</b> 14 pages built, 0 KB of editor code',
+    '<b>✓</b> Live at crumbandco.com',
+  ];
+  for (let i = 0; i < steps.length; i++) {
+    steps[i].classList.add('done');
+    const li = document.createElement('li');
+    li.innerHTML = lines[i];
+    log.append(li);
+    await sleep(c, 650);
+    if (bars[i]) { bars[i].classList.add('done'); await sleep(c, 450); }
+  }
+  await toast(s, c, 'Published. 3 changes are on the way to the site; it updates in a few minutes.', 3000);
+};
+
+const NET = [
+  ['200', 'crumbandco.com', 'document', '9.8 kB'],
+  ['200', 'Base.css', 'stylesheet', '5.6 kB'],
+  ['200', 'site.js', 'script', '1.9 kB'],
+  ['200', 'sourdough.svg', 'image', '3.4 kB'],
+  ['200', 'croissant.svg', 'image', '2.9 kB'],
+];
+const staticSite: Scene = async (s, c) => {
+  clearSelection(s);
+  ['git', 'deploy', 'dialog', 'code'].forEach((n) => s.q(n).classList.remove('on'));
+  const site = s.q('site');
+  const body = s.q('site-page');
+  const page = s.q('page').cloneNode(true) as HTMLElement;
+  page.removeAttribute('data-rep');
+  page.querySelectorAll('.is-selected, .is-hover').forEach((e) => e.classList.remove('is-selected', 'is-hover'));
+  body.replaceChildren(page);
+  site.classList.add('on');
+  const cur = s.q('cursor');
+  cur.style.setProperty('--cmove', '500ms');
+  cur.style.setProperty('--cx', '1040px');
+  cur.style.setProperty('--cy', '660px');
+  await sleep(c, 700);
+  const net = s.q('net');
+  for (const row of NET) {
+    const li = document.createElement('li');
+    li.innerHTML = row.map((v) => `<span>${v}</span>`).join('');
+    net.append(li);
+    await sleep(c, 260);
+  }
+  await sleep(c, 300);
+  s.q('net-foot').innerHTML = '<span><b>5</b> requests</span><span><b>23.6 kB</b> transferred</span><span class="zero">Editor code: 0 bytes</span>';
+  await sleep(c, 1200);
+};
+
+const passkey: Scene = async (s, c) => {
+  s.q('site').classList.remove('on');
+  const login = s.q('login');
+  login.classList.add('on');
+  await sleep(c, 900);
+  const go = s.q('login-go');
+  await moveTo(s, c, go, 0.5, 0.55, 900);
+  await click(s, c);
+  go.classList.add('is-pressed');
+  await sleep(c, 150);
+  go.classList.remove('is-pressed');
+  const sheet = s.q('sheet');
+  const touch = s.q('touch');
+  sheet.classList.add('on');
+  await sleep(c, 500);
+  touch.classList.add('is-reading');
+  await sleep(c, 1500);
+  touch.classList.remove('is-reading');
+  touch.classList.add('is-ok');
+  s.q('sheet-text').innerHTML = 'Signed in<br /><b>Welcome back, Sam</b>';
+  await sleep(c, 1000);
+  sheet.classList.remove('on');
+  await sleep(c, 250);
+  login.classList.remove('on');
+  await sleep(c, 600);
+};
+
+const scenes: Record<string, Scene> = {
+  'edit-text': editText, 'add-section': addSection, files, 'save-commit': saveCommit,
+  publish, static: staticSite, passkey,
+};
 
 /* ---------- Wiring ---------- */
 function setup(grid: HTMLElement) {
