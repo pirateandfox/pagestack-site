@@ -34,6 +34,7 @@ import Newsletter from './Newsletter.astro';
 import Story from './Story.astro';
 import Quickstart from './Quickstart.astro';
 import Showcase from './Showcase.astro';
+import SiteCheck from './SiteCheck.astro';
 import Heading from './blocks/Heading.astro';
 import Paragraph from './blocks/Paragraph.astro';
 import Image from './blocks/Image.astro';
@@ -47,6 +48,6 @@ export const components: Record<string, any> = {
   embed: Embed, gallery: Gallery, slideshow: Slideshow, cards: Cards, compare: Compare, tabs: Tabs, timeline: Timeline,
   pricing: Pricing, menu: Menu, services: Services, products: Products, donate: Donate, timetable: Timetable,
   'case-study': CaseStudy, team: Team, profile: Profile, map: MapHours,
-  articles: ArticlesFeed, events: EventsFeed, form: Form, newsletter: Newsletter,
+  articles: ArticlesFeed, events: EventsFeed, form: Form, newsletter: Newsletter, 'site-check': SiteCheck,
   heading: Heading, paragraph: Paragraph, image: Image, button: Button, quote: Quote, divider: Divider,
 };

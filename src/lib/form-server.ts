@@ -184,7 +184,7 @@ async function sendEmail(env: FormEnv, formName: string, page: string, fields: R
   }
 }
 
-async function turnstileOk(secret: string, token: string, ip: string | null) {
+export async function turnstileOk(secret: string, token: string, ip: string | null) {
   const body = new FormData();
   body.set('secret', secret);
   body.set('response', token);

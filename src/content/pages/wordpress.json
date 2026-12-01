@@ -1,0 +1,161 @@
+{
+  "title": "Move your WordPress site",
+  "description": "We move small WordPress sites to PageStack for a fixed price: faster, no plugin updates, nothing to hack. Check your site free in ten seconds.",
+  "sections": [
+    {
+      "id": "wp-hero",
+      "type": "hero",
+      "settings": {
+        "eyebrow": "For WordPress site owners",
+        "title": "Your WordPress site, moved to something <em>fast and safe.</em>",
+        "text": "<p>No more plugin updates, no more security scares, no more slow pages. We move your site for a fixed price, you approve it before anything changes, and changes after that are an email away.</p>",
+        "layout": "minimal",
+        "align": "center",
+        "image": { "src": "", "alt": "" },
+        "background": "default",
+        "padding": "normal",
+        "anchor": ""
+      },
+      "blocks": [
+        { "id": "wph1", "type": "button", "settings": { "label": "Check my site, free", "href": "#check", "style": "solid" } },
+        { "id": "wph2", "type": "button", "settings": { "label": "How it works", "href": "#how", "style": "outline" } }
+      ]
+    },
+    {
+      "id": "wp-why",
+      "type": "features",
+      "settings": {
+        "title": "Everything your site does now, without the upkeep.",
+        "eyebrow": "Why move",
+        "intro": "",
+        "columns": "3",
+        "style": "cards",
+        "align": "left",
+        "background": "muted",
+        "padding": "normal",
+        "anchor": "why"
+      },
+      "blocks": [
+        { "id": "wpw1", "type": "feature", "settings": { "title": "No more updates", "text": "<p>No WordPress core, no plugins, no themes to keep patched. There's nothing to update because there's nothing running on a server.</p>", "href": "", "linkLabel": "" } },
+        { "id": "wpw2", "type": "feature", "settings": { "title": "Nothing to hack", "text": "<p>The public site is plain pages served from Cloudflare. No login page, no database and no plugins for anyone to break into.</p>", "href": "", "linkLabel": "" } },
+        { "id": "wpw3", "type": "feature", "settings": { "title": "Fast, everywhere", "text": "<p>Pages load from servers close to your visitors, in a fraction of the time a typical WordPress page takes. Google notices too.</p>", "href": "", "linkLabel": "" } },
+        { "id": "wpw4", "type": "feature", "settings": { "title": "Edit on the page", "text": "<p>Click the text on your own page and type. Swap a photo, add a section, publish. No dashboard to learn.</p>", "href": "", "linkLabel": "" } },
+        { "id": "wpw5", "type": "feature", "settings": { "title": "Or just email us", "text": "<p>On the webmaster plan, email what you want changed and it's done, as often as you like.</p>", "href": "", "linkLabel": "" } },
+        { "id": "wpw6", "type": "feature", "settings": { "title": "Still yours", "text": "<p>You keep your domain and your content. If you ever leave, we hand you the whole site.</p>", "href": "", "linkLabel": "" } }
+      ]
+    },
+    {
+      "id": "wp-how",
+      "type": "features",
+      "settings": {
+        "title": "Five steps, two of them yours.",
+        "eyebrow": "How it works",
+        "intro": "",
+        "columns": "3",
+        "style": "numbered",
+        "align": "left",
+        "background": "default",
+        "padding": "normal",
+        "anchor": "how"
+      },
+      "blocks": [
+        { "id": "wpx1", "type": "feature", "settings": { "title": "Check your site", "text": "<p>Enter your address below. In a few seconds you'll know whether we can move it and the fixed price.</p>", "href": "", "linkLabel": "" } },
+        { "id": "wpx2", "type": "feature", "settings": { "title": "We build it", "text": "<p>Every page and post, your images, your forms, and redirects from your old addresses so shared links keep working.</p>", "href": "", "linkLabel": "" } },
+        { "id": "wpx3", "type": "feature", "settings": { "title": "You approve a preview", "text": "<p>Click around the new site at a private link. Ask for changes. Nothing happens to your live site until you say yes.</p>", "href": "", "linkLabel": "" } },
+        { "id": "wpx4", "type": "feature", "settings": { "title": "You point your domain", "text": "<p>A five-minute change at your domain company. We send step-by-step instructions for yours, and we check your email keeps working.</p>", "href": "", "linkLabel": "" } },
+        { "id": "wpx5", "type": "feature", "settings": { "title": "It's live", "text": "<p>Your new site is up at your own address. Cancel your old WordPress hosting whenever you're ready.</p>", "href": "", "linkLabel": "" } }
+      ]
+    },
+    {
+      "id": "wp-pricing",
+      "type": "pricing",
+      "settings": {
+        "title": "One fixed price. No surprises.",
+        "eyebrow": "Pricing",
+        "intro": "<p>Priced by the number of pages. Blog posts are included, up to ten for every page in your plan.</p>",
+        "yearly": false,
+        "monthlyLabel": "Monthly",
+        "yearlyLabel": "Yearly (2 months free)",
+        "background": "muted",
+        "padding": "normal",
+        "anchor": "pricing"
+      },
+      "blocks": [
+        { "id": "wpp1", "type": "plan", "settings": { "name": "Small site", "price": "$300", "yearlyPrice": "", "period": "one-off", "yearlyPeriod": "/year", "text": "<p>Up to 50 pages.</p>", "features": "<ul><li>Up to 500 blog posts</li><li>Images, forms and redirects</li><li>A preview to approve</li><li>Help pointing your domain</li></ul>", "button": "Check my site", "href": "#check", "featured": false, "badge": "" } },
+        { "id": "wpp2", "type": "plan", "settings": { "name": "Medium site", "price": "$500", "yearlyPrice": "", "period": "one-off", "yearlyPeriod": "/year", "text": "<p>Up to 500 pages.</p>", "features": "<ul><li>Up to 5,000 blog posts</li><li>Images, forms and redirects</li><li>A preview to approve</li><li>Help pointing your domain</li></ul>", "button": "Check my site", "href": "#check", "featured": true, "badge": "Most sites" } },
+        { "id": "wpp3", "type": "plan", "settings": { "name": "Large site", "price": "$750", "yearlyPrice": "", "period": "one-off", "yearlyPeriod": "/year", "text": "<p>Up to 1,000 pages.</p>", "features": "<ul><li>Up to 10,000 blog posts</li><li>Images, forms and redirects</li><li>A preview to approve</li><li>Help pointing your domain</li></ul>", "button": "Check my site", "href": "#check", "featured": false, "badge": "" } },
+        { "id": "wpp4", "type": "plan", "settings": { "name": "Webmaster", "price": "$20", "yearlyPrice": "", "period": "/month", "yearlyPeriod": "/year", "text": "<p>After the move, optional.</p>", "features": "<ul><li>Unlimited changes by email</li><li>Text, photos, posts, events, new pages</li><li>Hosting included</li><li>Cancel any time</li></ul>", "button": "Check my site", "href": "#check", "featured": false, "badge": "" } }
+      ]
+    },
+    {
+      "id": "wp-check",
+      "type": "site-check",
+      "settings": {
+        "title": "Can we move your site? Find out now.",
+        "eyebrow": "Free, in a few seconds",
+        "intro": "<p>We look at what your site publishes: how many pages and posts, and whether it does anything a move wouldn't keep, like a shop. Nothing is changed and we don't need a login.</p>",
+        "button": "Check my site",
+        "notice": "<p>We'll email you the results. No spam, and no calls unless you ask.</p>",
+        "fitText": "<p>That includes every page and post, your images, your forms and redirects from your old addresses, so nothing you've shared breaks. You approve a preview before anything changes.</p>",
+        "webmasterText": "<p>Then, if you like, <strong>$20 a month</strong> for unlimited changes: email us what you want changed and it's done.</p>",
+        "notFitText": "<p>That needs a custom build rather than a move. Our sister studio, Nestled.js, builds exactly this kind of site. We've passed your details on and they'll be in touch within a working day.</p>",
+        "quoteText": "<p>We'll look at it ourselves and email you a fixed price within one working day.</p>",
+        "notWordpressText": "<p>We can still move it. Reply to the email we've sent you with a little about the site, and we'll quote it by hand.</p>",
+        "startLabel": "Start my move",
+        "startHref": "",
+        "background": "default",
+        "padding": "roomy",
+        "anchor": "check"
+      }
+    },
+    {
+      "id": "wp-compare",
+      "type": "compare",
+      "settings": {
+        "title": "What changes, and what doesn't.",
+        "eyebrow": "",
+        "intro": "",
+        "col1": "After the move",
+        "col2": "WordPress today",
+        "col3": "",
+        "highlight": "1",
+        "background": "muted",
+        "padding": "normal",
+        "anchor": ""
+      },
+      "blocks": [
+        { "id": "wpc1", "type": "compare-row", "settings": { "label": "Your pages, posts and images", "c1": "yes", "c2": "yes", "c3": "" } },
+        { "id": "wpc2", "type": "compare-row", "settings": { "label": "Your domain and your email", "c1": "Unchanged", "c2": "yes", "c3": "" } },
+        { "id": "wpc3", "type": "compare-row", "settings": { "label": "Contact forms", "c1": "yes", "c2": "yes", "c3": "" } },
+        { "id": "wpc4", "type": "compare-row", "settings": { "label": "Plugin and core updates", "c1": "None needed", "c2": "Every few weeks", "c3": "" } },
+        { "id": "wpc5", "type": "compare-row", "settings": { "label": "Safe from login and plugin attacks", "c1": "yes", "c2": "no", "c3": "" } },
+        { "id": "wpc6", "type": "compare-row", "settings": { "label": "Hosting bill", "c1": "Included", "c2": "Usually $10–$40 a month", "c3": "" } },
+        { "id": "wpc7", "type": "compare-row", "settings": { "label": "Someone to make changes for you", "c1": "$20 a month, unlimited", "c2": "Hourly, if you can find someone", "c3": "" } }
+      ]
+    },
+    {
+      "id": "wp-faq",
+      "type": "faq",
+      "settings": { "eyebrow": "", "title": "Questions people ask", "intro": "", "layout": "side", "background": "default", "padding": "normal", "anchor": "faq" },
+      "blocks": [
+        { "id": "wpf1", "type": "faq-item", "settings": { "question": "Will my email keep working?", "answer": "<p>Yes. Your email stays with whoever runs it now. Before you change anything, we copy your email settings across and check them, so nothing is lost when your domain switches over.</p>" } },
+        { "id": "wpf2", "type": "faq-item", "settings": { "question": "Do I need to know anything technical?", "answer": "<p>No. You do two things: approve the preview, and change one setting at the company your domain is registered with. We send instructions with screenshots for your company, and we're a reply away if you get stuck.</p>" } },
+        { "id": "wpf3", "type": "faq-item", "settings": { "question": "How long does it take?", "answer": "<p>Most sites have a preview within a few working days. Going live is as soon as you approve and switch your domain.</p>" } },
+        { "id": "wpf4", "type": "faq-item", "settings": { "question": "What can't you move?", "answer": "<p>Anything that needs people to log in or buy: online shops, memberships, courses, bookings and forums. Those need a custom build. The check tells you straight away, and our sister studio, Nestled.js, can quote it.</p>" } },
+        { "id": "wpf5", "type": "faq-item", "settings": { "question": "What counts as a page?", "answer": "<p>The pages of your site: home, about, services, contact and so on. Blog posts are counted separately and are included up to ten per page of your plan, so a Small site covers 50 pages and 500 posts.</p>" } },
+        { "id": "wpf6", "type": "faq-item", "settings": { "question": "Will I lose my Google ranking?", "answer": "<p>Your pages keep their titles and descriptions, and every old address either stays the same or redirects to its new one. Faster pages tend to help, not hurt.</p>" } },
+        { "id": "wpf7", "type": "faq-item", "settings": { "question": "What does unlimited changes mean?", "answer": "<p>Content and small changes, as many as you like: text, photos, posts, events, a new page from the sections your site already has, menu changes. A redesign or a new feature is quoted separately.</p>" } },
+        { "id": "wpf8", "type": "faq-item", "settings": { "question": "Can I still edit it myself?", "answer": "<p>Yes. Your site comes with a visual editor: click the text on the page and type. Use it, email us, or both.</p>" } },
+        { "id": "wpf9", "type": "faq-item", "settings": { "question": "What if I want to leave?", "answer": "<p>We hand you the whole site, its code and content, and you point your domain wherever you like. You own your domain and everything on the site.</p>" } }
+      ]
+    },
+    {
+      "id": "wp-cta",
+      "type": "cta",
+      "settings": { "title": "Find out in ten seconds.", "text": "<p>Free, no login needed, and the price is fixed before you commit to anything.</p>", "background": "inverse", "padding": "normal", "anchor": "" },
+      "blocks": [
+        { "id": "wpk1", "type": "button", "settings": { "label": "Check my site", "href": "#check", "style": "solid" } }
+      ]
+    }
+  ]
+}

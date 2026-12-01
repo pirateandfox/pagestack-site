@@ -6,7 +6,7 @@
       "id": "hero",
       "type": "hero",
       "settings": {
-        "eyebrow": "Free and open source \u00b7 MIT \u00b7 for Astro",
+        "eyebrow": "Free and open source · MIT · for Astro",
         "title": "Let them edit the site.<br><em>Keep it in your repo.</em>",
         "text": "<p>PageStack adds a visual editor to your Astro site. People click the real page and type. Every save is a git commit, the public site stays fully static, and there's no CMS to pay for or babysit.</p>",
         "layout": "minimal",
@@ -507,6 +507,15 @@
             "label": "Star it on GitHub",
             "href": "https://github.com/pirateandfox/pagestack",
             "style": "outline"
+          }
+        },
+        {
+          "id": "cb3",
+          "type": "button",
+          "settings": {
+            "label": "Moving from WordPress? We'll do it for you",
+            "href": "/wordpress/",
+            "style": "text"
           }
         }
       ]

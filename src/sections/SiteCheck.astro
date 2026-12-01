@@ -1,0 +1,61 @@
+---
+// The free WordPress site check: address, name, email → POST /api/site-check
+// (src/lib/site-check-server.ts) → the result drawn in place: fit and price, not a fit and why, or
+// a quote by hand. Everything the visitor reads around the result is editable here; the result
+// itself comes from the check.
+import type { Node, EditCtx } from '@pirateandfox/pagestack/runtime';
+import { fieldAttrs } from '@pirateandfox/pagestack/runtime';
+import Sec from './Sec.astro';
+import SecHead from './SecHead.astro';
+import siteFile from '../data/site.json';
+import { liveGlobal } from '@pirateandfox/pagestack/live';
+const site = await liveGlobal('site', siteFile);
+interface Props { node: Node; edit?: EditCtx }
+const { node, edit } = Astro.props;
+const s = node.settings;
+const id = `check-${node.id}`;
+const turnstile = (site as any).turnstileSiteKey && !edit;
+const texts = {
+  fit: s.fitText || '',
+  notFit: s.notFitText || '',
+  quote: s.quoteText || '',
+  notWp: s.notWordpressText || '',
+  start: s.startLabel || 'Start my move',
+  startHref: s.startHref || '',
+  monthly: s.webmasterText || '',
+};
+---
+<Sec node={node} edit={edit} class="sitecheck" width="narrow">
+  <SecHead s={s} edit={edit} center />
+  <form class="form check__form" id={id} data-site-check novalidate>
+    <div class="form__hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website_url" tabindex="-1" autocomplete="off" /></label></div>
+    <div class="field">
+      <label for={`${id}-url`}>Your WordPress site</label>
+      <input id={`${id}-url`} name="url" required inputmode="url" autocomplete="url" placeholder="yoursite.com" maxlength="300" />
+    </div>
+    <div class="check__row">
+      <div class="field"><label for={`${id}-name`}>Your name</label><input id={`${id}-name`} name="name" autocomplete="name" maxlength="120" /></div>
+      <div class="field"><label for={`${id}-email`}>Email, for your results</label><input id={`${id}-email`} name="email" type="email" required autocomplete="email" maxlength="200" /></div>
+    </div>
+    {turnstile && <div class="cf-turnstile" data-sitekey={(site as any).turnstileSiteKey}></div>}
+    {(s.notice || edit) && <div class="form__notice rich muted" {...fieldAttrs(edit, 'notice', 'richtext')} set:html={s.notice ?? ''} />}
+    <div class="form__foot">
+      <button class="btn" type="submit" {...fieldAttrs(edit, 'button', 'text')}>{s.button || 'Check my site'}</button>
+      <p class="form__status" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+  <div class="check__result" hidden tabindex="-1" aria-live="polite"></div>
+  <script type="application/json" data-check-texts set:html={JSON.stringify(texts).replace(/</g, '\\u003c')} />
+  {edit && (
+    <div class="check__edit">
+      <p class="form__editnote">What people see after the check. The numbers and price are filled in by the check.</p>
+      <h4>It fits</h4><div class="rich" {...fieldAttrs(edit, 'fitText', 'richtext')} set:html={s.fitText ?? ''} />
+      <h4>The webmaster plan line</h4><div class="rich" {...fieldAttrs(edit, 'webmasterText', 'richtext')} set:html={s.webmasterText ?? ''} />
+      <h4>Not a fit</h4><div class="rich" {...fieldAttrs(edit, 'notFitText', 'richtext')} set:html={s.notFitText ?? ''} />
+      <h4>Needs a quote</h4><div class="rich" {...fieldAttrs(edit, 'quoteText', 'richtext')} set:html={s.quoteText ?? ''} />
+      <h4>Not WordPress</h4><div class="rich" {...fieldAttrs(edit, 'notWordpressText', 'richtext')} set:html={s.notWordpressText ?? ''} />
+    </div>
+  )}
+</Sec>
+{turnstile && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+<script>import '../scripts/site-check.ts';</script>
