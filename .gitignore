@@ -7,3 +7,6 @@ dist
 
 # The PageStack docs, copied in by scripts/sync-docs.mjs
 src/content/docs/docs/
+
+# wrangler pages dev state
+.wrangler/
