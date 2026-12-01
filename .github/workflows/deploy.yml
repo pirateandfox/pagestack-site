@@ -1,0 +1,40 @@
+# Builds pagestack.dev and deploys it to Cloudflare Pages on every push to main.
+#
+# The Pages project (pagestack-site) was made by direct upload, which Cloudflare can't switch to a
+# git connection, so this deploys with wrangler instead. The docs come from the installed
+# @pirateandfox/pagestack package (scripts/sync-docs.mjs), so bumping PageStack updates them.
+#
+# Secret CLOUDFLARE_API_TOKEN: a token with only "Pages: Edit" on the Pirate and Fox account
+# (1Password fleet-operator/cloudflare-pages-deploy). The form's settings (RESEND_API_KEY,
+# FORM_TO, FORM_FROM) live on the Pages project, not here.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: d7ef50fa1b324aead2f2d132d78f6afd
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npx wrangler@4 pages deploy dist --project-name pagestack-site --branch main --commit-hash "$GITHUB_SHA" --commit-message "$(git log -1 --format=%s)"
