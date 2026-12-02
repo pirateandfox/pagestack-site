@@ -11,8 +11,11 @@
 //   NEWSLETTER_WEBHOOK_URL  where newsletter sign-ups go (Mailchimp, Kit, Buttondown via Zapier…);
 //                           without it they are emailed like any other form
 //   TURNSTILE_SECRET        check Cloudflare Turnstile; set with turnstileSiteKey in Site details
+//   STACK_API_KEY           course sign-ups (_kind=course) go to Stack with this token (course.ts);
+//                           without it they are emailed like any other form
 // Nothing is stored. With none of the sending settings, a form says it is not set up yet.
 import site from '../data/site.json';
+import { joinCourse } from './course.ts';
 
 export interface FormEnv {
   RESEND_API_KEY?: string;
@@ -21,6 +24,7 @@ export interface FormEnv {
   FORM_WEBHOOK_URL?: string;
   NEWSLETTER_WEBHOOK_URL?: string;
   TURNSTILE_SECRET?: string;
+  STACK_API_KEY?: string;
 }
 
 /** Names the form markup uses for itself; a field whose name would clash gets a suffix (see fieldName). */
@@ -59,8 +63,8 @@ export async function handleForm(request: Request, env: FormEnv, mode: 'send' | 
       if (!token || !(await turnstileOk(env.TURNSTILE_SECRET, token, request.headers.get('cf-connecting-ip')))) throw new FormError('The spam check did not pass. Please try again.');
     }
 
-    const kind = raw._kind === 'newsletter' ? 'newsletter' : 'form';
-    const formName = clean(raw._form, 80) || (kind === 'newsletter' ? 'Newsletter' : 'Contact form');
+    const kind = raw._kind === 'newsletter' || raw._kind === 'course' ? raw._kind : 'form';
+    const formName = clean(raw._form, 80) || (kind === 'newsletter' ? 'Newsletter' : kind === 'course' ? 'PageStack course' : 'Contact form');
     const labels = parseLabels(raw._labels);
     const fields: Record<string, string> = {};
     for (const [k, v] of Object.entries(raw)) {
@@ -74,7 +78,7 @@ export async function handleForm(request: Request, env: FormEnv, mode: 'send' | 
     const emailKey = /^[a-z0-9_]{1,40}$/.test(raw._email ?? '') ? raw._email : Object.keys(fields).find((k) => k === 'email');
     const replyTo = emailKey ? fields[emailKey] : '';
     if (emailKey && replyTo && !EMAIL.test(replyTo)) throw new FormError('Please enter a valid email address.');
-    if (kind === 'newsletter' && !replyTo) throw new FormError('Please enter your email address.');
+    if (kind !== 'form' && !replyTo) throw new FormError('Please enter your email address.');
 
     const page = pageUrl(raw._page, request);
     const submission = { form_name: formName, page_url: page, submitted_at: new Date().toISOString(), ...fields };
@@ -85,7 +89,18 @@ export async function handleForm(request: Request, env: FormEnv, mode: 'send' | 
       return done(wantsJson, raw._next);
     }
 
-    const webhook = kind === 'newsletter' ? env.NEWSLETTER_WEBHOOK_URL || '' : env.FORM_WEBHOOK_URL || '';
+    if (kind === 'course' && env.STACK_API_KEY) {
+      // Stack sends the lessons; the tag starts them. A failure here is the person's to retry.
+      try {
+        await joinCourse(env.STACK_API_KEY, { email: replyTo, firstName: fields.first_name || '', page });
+      } catch (e) {
+        console.error('[form] course sign-up: Stack', e);
+        throw new FormError('We could not sign you up just now. Please try again in a moment.', 502);
+      }
+      return done(wantsJson, raw._next);
+    }
+
+    const webhook = kind === 'newsletter' ? env.NEWSLETTER_WEBHOOK_URL || '' : kind === 'course' ? '' : env.FORM_WEBHOOK_URL || '';
     const canEmail = !!(env.RESEND_API_KEY && env.FORM_TO && env.FORM_FROM) && !(kind === 'newsletter' && webhook);
     if (!webhook && !canEmail) throw new FormError('This form is not connected yet. Please contact us another way for now.', 503);
 

@@ -1,6 +1,7 @@
 ---
 // Email sign-up. Same send function as the form block (_kind=newsletter): it goes to
 // NEWSLETTER_WEBHOOK_URL if set (Mailchimp, Kit, Buttondown via Zapier or Make), else by email.
+// Set to "The PageStack course" (list: course), sign-ups go to Stack instead (src/lib/course.ts).
 import type { Node, EditCtx } from '@pirateandfox/pagestack/runtime';
 import { fieldAttrs } from '@pirateandfox/pagestack/runtime';
 import Sec from './Sec.astro';
@@ -11,6 +12,7 @@ interface Props { node: Node; edit?: EditCtx }
 const { node, edit } = Astro.props;
 const s = node.settings;
 const id = `nl-${node.id}`;
+const course = s.list === 'course';
 const turnstile = (site as any).turnstileSiteKey && !edit;
 ---
 <Sec node={node} edit={edit} class:list={['newsletter', s.layout === 'split' && 'newsletter--split']}>
@@ -21,8 +23,8 @@ const turnstile = (site as any).turnstileSiteKey && !edit;
     </div>
     <div class="newsletter__form">
       <form class="form form--inline" action="/api/form" method="post" data-form>
-        <input type="hidden" name="_kind" value="newsletter" />
-        <input type="hidden" name="_form" value="Newsletter" />
+        <input type="hidden" name="_kind" value={course ? 'course' : 'newsletter'} />
+        <input type="hidden" name="_form" value={course ? 'PageStack course' : 'Newsletter'} />
         <input type="hidden" name="_page" value={Astro.url.pathname} />
         <input type="hidden" name="_next" value="/thanks/" />
         <input type="hidden" name="_email" value="email" />

@@ -433,7 +433,7 @@ a.card:hover .frame img { transform: scale(1.03); }
 .form__status.is-error { color: #c0392b; font-weight: 500; }
 :is(.bg--accent, .bg--inverse) .form__status.is-error { color: inherit; }
 .form [aria-busy="true"] .btn, .form[aria-busy="true"] button[type="submit"] { opacity: 0.6; pointer-events: none; }
-.form__done { padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--radius); background: var(--color-surface); font-size: var(--step-1); }
+.form__done { padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--radius); background: var(--color-surface); color: var(--color-ink); font-size: var(--step-1); }
 .bg--muted .form__done { background: var(--color-bg); }
 .form__editnote { margin-top: 1rem; padding: 0.75rem 1rem; border: 1px dashed var(--color-line); border-radius: var(--radius); font-size: var(--step--1); color: var(--color-muted); }
 
@@ -445,6 +445,7 @@ a.card:hover .frame img { transform: scale(1.03); }
 .form--inline { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .form--inline input:not([type="hidden"]) { flex: 1 1 14rem; width: auto; }
 .form--inline .form__status, .form--inline .cf-turnstile { flex-basis: 100%; }
+.form[hidden], .form--inline[hidden] { display: none; } /* a sent form gives way to its thank-you */
 .newsletter .form__notice { font-size: var(--step--1); }
 .erow--card .erow__when { flex-direction: column; }
 .erow--card .erow__when span::before { display: none; }

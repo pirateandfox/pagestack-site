@@ -15,6 +15,7 @@
 //   TURNSTILE_SECRET, RESEND_API_KEY, FORM_TO, FORM_FROM   as for forms (form-server.ts)
 import { checkSite, normalizeUrl, PRICES, type CheckResult } from './site-check.ts';
 import { STACK } from './stack-ids.ts';
+import { stack } from './stack-api.ts';
 import { turnstileOk } from './form-server.ts';
 
 export interface SiteCheckEnv {
@@ -83,18 +84,6 @@ async function recordLead(env: SiteCheckEnv, lead: Lead) {
   if (env.RESEND_API_KEY && env.FORM_TO && env.FORM_FROM && lead.result.verdict !== 'unreachable') jobs.push(emailLead(env, lead));
   if (env.PAGESPEED_API_KEY && contactId && env.STACK_API_KEY) jobs.push(speedBefore(env.PAGESPEED_API_KEY, env.STACK_API_KEY, contactId, lead.result.url));
   await Promise.allSettled(jobs);
-}
-
-async function stack(token: string, method: string, path: string, body?: unknown) {
-  const res = await fetch(`https://services.leadconnectorhq.com${path}`, {
-    method,
-    headers: { Authorization: `Bearer ${token}`, Version: '2021-07-28', 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: body ? JSON.stringify(body) : undefined,
-    signal: AbortSignal.timeout(10_000),
-  });
-  const text = await res.text();
-  if (!res.ok) throw new Error(`${method} ${path} → ${res.status} ${text.slice(0, 300)}`);
-  return text ? JSON.parse(text) : {};
 }
 
 /** Contact (upserted by email), tags added, opportunity upserted. Returns the contact id. */
@@ -179,7 +168,7 @@ async function emailLead(env: SiteCheckEnv, { name, email, result: r }: Lead) {
       subject: `${host}: it needs a custom build`,
       text: [hi, counts,
         `${host} has ${r.blockers.join(', ')}, which a straight move to PageStack wouldn't keep working.`,
-        "That calls for a custom build. Our sister studio, Nestled.js, does exactly this kind of site, and we've passed your details on. Expect a note within a working day. If you'd rather not, just reply and say so."],
+        "That calls for a custom build rather than a move. PageStack is made by Pirate & Fox, a web agency, and they build sites like yours on Nestled.js, a framework made for sites that do more than show pages. We've passed your details to them, and they'll be in touch within a working day to understand what you need and send you a custom quote. If you'd rather not, just reply and say so."],
     },
     quote: {
       subject: `${host}: we'll quote it by hand`,

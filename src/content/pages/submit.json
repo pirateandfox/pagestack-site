@@ -1,0 +1,91 @@
+{
+  "title": "Add your site",
+  "description": "Built something with PageStack? Add it to the list of sites built with it.",
+  "sections": [
+    {
+      "id": "submit",
+      "type": "form",
+      "settings": {
+        "eyebrow": "",
+        "title": "Add your site to the list",
+        "intro": "<p>Built something with PageStack? Tell us about it. We'll take a look and, with your OK, add it to the <a href=\"/#built-with\">Built with PageStack</a> list.</p>",
+        "formName": "Built with PageStack: a site",
+        "button": "Send it",
+        "success": "<p>Thank you! We'll take a look and get back to you.</p>",
+        "notice": "<p>We only use your details to reply about your site.</p>",
+        "next": "/thanks/",
+        "layout": "side",
+        "background": "default",
+        "padding": "normal",
+        "anchor": ""
+      },
+      "blocks": [
+        {
+          "id": "ff1",
+          "type": "form-field",
+          "settings": {
+            "label": "Site address",
+            "kind": "text",
+            "required": true,
+            "options": [],
+            "placeholder": "https://",
+            "help": "",
+            "width": "full"
+          }
+        },
+        {
+          "id": "ff2",
+          "type": "form-field",
+          "settings": {
+            "label": "Your name",
+            "kind": "text",
+            "required": false,
+            "options": [],
+            "placeholder": "",
+            "help": "",
+            "width": "half"
+          }
+        },
+        {
+          "id": "ff3",
+          "type": "form-field",
+          "settings": {
+            "label": "Email",
+            "kind": "email",
+            "required": true,
+            "options": [],
+            "placeholder": "",
+            "help": "",
+            "width": "half"
+          }
+        },
+        {
+          "id": "ff4",
+          "type": "form-field",
+          "settings": {
+            "label": "What is it, and who edits it?",
+            "kind": "textarea",
+            "required": false,
+            "options": [],
+            "placeholder": "",
+            "help": "",
+            "width": "full"
+          }
+        },
+        {
+          "id": "ff5",
+          "type": "form-field",
+          "settings": {
+            "label": "You can show a screenshot of it on this page",
+            "kind": "checkbox",
+            "required": false,
+            "options": [],
+            "placeholder": "",
+            "help": "",
+            "width": "full"
+          }
+        }
+      ]
+    }
+  ]
+}
