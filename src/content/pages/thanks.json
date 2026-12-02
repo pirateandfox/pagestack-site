@@ -1,6 +1,6 @@
 {
   "title": "Thank you",
-  "description": "Your message has been sent.",
+  "description": "We've got it.",
   "layout": {
     "announcement": false
   },
@@ -9,9 +9,9 @@
       "id": "thanks-head",
       "type": "page-header",
       "settings": {
-        "title": "Thank you",
-        "eyebrow": "Message sent",
-        "intro": "<p>We have your message and will reply within two working days. If it is urgent, call us on (555) 018-4420.</p>",
+        "title": "Thanks. We've got it.",
+        "eyebrow": "Sent",
+        "intro": "<p>If you signed up for the course, lesson 1 is on its way: check your inbox in a few minutes, and your spam folder if it isn't there. If you sent us a site or a question, we'll reply by email within two working days.</p>",
         "align": "left",
         "background": "muted",
         "padding": "normal",
@@ -33,7 +33,7 @@
           "id": "thanks-p",
           "type": "paragraph",
           "settings": {
-            "text": "<p>While you wait, have a look at <a href=\"/journal/\">the journal</a> or <a href=\"/events/\">what is on at the studio</a>.</p>",
+            "text": "<p>Meanwhile, <a href=\"/docs/\">the docs</a> cover everything from the <a href=\"/docs/start/quick-start/\">two-minute quick start</a> to deploying the editor. Moving off WordPress? <a href=\"/wordpress/\">We can do it for you</a>.</p>",
             "size": "normal"
           }
         },
