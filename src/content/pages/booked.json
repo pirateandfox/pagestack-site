@@ -1,0 +1,117 @@
+{
+  "title": "You're booked in",
+  "description": "Thanks for booking your move to PageStack. Here's what happens next.",
+  "layout": {
+    "announcement": false
+  },
+  "sections": [
+    {
+      "id": "booked-head",
+      "type": "page-header",
+      "settings": {
+        "title": "You're booked in.",
+        "eyebrow": "Payment received",
+        "intro": "<p>Thank you! We've started on your site, and we've emailed you what happens next. You don't need to do anything until your preview arrives.</p>",
+        "align": "left",
+        "background": "muted",
+        "padding": "normal",
+        "anchor": ""
+      }
+    },
+    {
+      "id": "booked-steps",
+      "type": "features",
+      "settings": {
+        "title": "What happens next",
+        "eyebrow": "",
+        "intro": "",
+        "columns": "2",
+        "style": "numbered",
+        "align": "left",
+        "background": "default",
+        "padding": "normal",
+        "anchor": "next"
+      },
+      "blocks": [
+        {
+          "id": "booked-s1",
+          "type": "feature",
+          "settings": {
+            "title": "We build your new site",
+            "text": "<p>Every page and post, your images, your forms and your comments, at the same addresses. Within a week we email you a private preview link.</p>",
+            "href": "",
+            "linkLabel": ""
+          }
+        },
+        {
+          "id": "booked-s2",
+          "type": "feature",
+          "settings": {
+            "title": "You review the preview",
+            "text": "<p>Click around and compare it with your current site. Reply with anything you'd like changed, or just \"approved\". Nothing changes on your live site until you approve.</p>",
+            "href": "",
+            "linkLabel": ""
+          }
+        },
+        {
+          "id": "booked-s3",
+          "type": "feature",
+          "settings": {
+            "title": "We send instructions for your domain",
+            "text": "<p>Written for the company your domain is registered with. Before you change anything, we copy your email settings across and check them, so your email keeps working.</p>",
+            "href": "",
+            "linkLabel": ""
+          }
+        },
+        {
+          "id": "booked-s4",
+          "type": "feature",
+          "settings": {
+            "title": "You're live",
+            "text": "<p>Your site switches over to PageStack. From then on it's yours to edit on the page, or, on the webmaster plan, you email us what you'd like changed.</p>",
+            "href": "",
+            "linkLabel": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "booked-more",
+      "type": "content",
+      "settings": {
+        "width": "narrow",
+        "align": "left",
+        "background": "muted",
+        "padding": "normal",
+        "anchor": ""
+      },
+      "blocks": [
+        {
+          "id": "booked-h",
+          "type": "heading",
+          "settings": {
+            "text": "Anything we should know?",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "booked-p",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>If something on your site is about to change, like new prices, new staff or a page you'd like gone, just reply to the email we've sent you and we'll build it in. Questions are welcome too.</p>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "booked-b",
+          "type": "button",
+          "settings": {
+            "label": "Back to the home page",
+            "href": "/",
+            "style": "outline"
+          }
+        }
+      ]
+    }
+  ]
+}
