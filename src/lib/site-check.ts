@@ -7,6 +7,9 @@
 //   2. /wp-json/wp/v2/pages and /posts report their totals in the X-WP-Total header.
 //   3. When the API is switched off: the sitemaps (WordPress core, Yoast, Rank Math), and the home
 //      page's HTML for signs of WordPress and of the plugins above.
+//   4. /wp-json/wp/v2/comments: how many approved comments, and when the newest was left. Old
+//      comments move as a read-only archive under their posts; a blog still getting comments needs
+//      somewhere for new ones to go, which PageStack doesn't have yet, so it's quoted by hand.
 //
 // fetch is passed in, so tests can answer for a pretend site. Nothing here touches Stack or email;
 // see site-check-server.ts.
@@ -21,6 +24,9 @@ export const PRICES = {
   postsPerPage: 10,
   webmasterMonthly: 20,
 } as const;
+
+/** A comment newer than this means the blog is still in use: quoted by hand. */
+export const ACTIVE_COMMENT_DAYS = 365;
 
 export type Verdict = 'fit' | 'not-a-fit' | 'quote' | 'not-wordpress' | 'unreachable';
 
@@ -38,6 +44,8 @@ export interface CheckResult {
   plugins: string[];
   tier: (typeof PRICES.tiers)[number]['id'] | 'tier-quote' | null;
   price: number | null;
+  /** Approved comments (null when the API is off). `active`: one left in the last ACTIVE_COMMENT_DAYS. */
+  comments: { total: number; latest: string | null; active: boolean } | null;
   /** Plain-language notes for the person, e.g. that we couldn't count posts. */
   notes: string[];
 }
@@ -119,9 +127,9 @@ export function sitemapLocs(xml: string): string[] {
   return [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)].map((m) => m[1].replace(/&amp;/g, '&'));
 }
 
-export async function checkSite(input: string, fetchFn: Fetch = fetch): Promise<CheckResult> {
+export async function checkSite(input: string, fetchFn: Fetch = fetch, now = Date.now()): Promise<CheckResult> {
   const url = normalizeUrl(input);
-  const base: CheckResult = { url: url ?? String(input).slice(0, 300), verdict: 'unreachable', wordpress: false, pages: null, posts: null, countedFrom: 'none', blockers: [], plugins: [], tier: null, price: null, notes: [] };
+  const base: CheckResult = { url: url ?? String(input).slice(0, 300), verdict: 'unreachable', wordpress: false, pages: null, posts: null, countedFrom: 'none', blockers: [], plugins: [], tier: null, price: null, comments: null, notes: [] };
   if (!url) return { ...base, notes: ['That doesn\'t look like a website address.'] };
 
   const get = async (path: string, ms = 8000) => {
@@ -160,7 +168,7 @@ export async function checkSite(input: string, fetchFn: Fetch = fetch): Promise<
     return Number.isFinite(n) ? n : null;
   };
   if (namespaces.includes('wp/v2')) {
-    [result.pages, result.posts] = await Promise.all([total('pages'), total('posts')]);
+    [result.pages, result.posts, result.comments] = await Promise.all([total('pages'), total('posts'), comments(get, now)]);
     if (result.pages !== null || result.posts !== null) result.countedFrom = 'api';
   }
 
@@ -183,9 +191,29 @@ export async function checkSite(input: string, fetchFn: Fetch = fetch): Promise<
   if (result.countedFrom === 'sitemap') result.notes.push('Counted from your sitemap, so the numbers may be a little off. The price won\'t change unless they\'re very different.');
 
   if (blockers.length) { result.verdict = 'not-a-fit'; return result; }
+  const c = result.comments;
+  if (c?.active) {
+    Object.assign(result, { tier: 'tier-quote', price: null, verdict: 'quote' });
+    result.notes.push(`Your blog is still getting comments (${c.total} so far), so we'll quote it by hand: we'll talk through where new comments should go. Your existing comments come with it.`);
+    return result;
+  }
+  if (c && c.total > 0) result.notes.push(`Your ${c.total} existing comment${c.total === 1 ? '' : 's'} move${c.total === 1 ? 's' : ''} with the site, shown under ${c.total === 1 ? 'its post' : 'their posts'}. New comments will be closed, as there haven't been any for over a year.`);
   const { tier, price } = priceFor(result.pages ?? 0, result.posts ?? 0);
   Object.assign(result, { tier, price, verdict: price === null ? 'quote' : 'fit' });
   return result;
+}
+
+/** Approved comments: the total, and the date of the newest (the API lists newest first). */
+async function comments(get: (p: string) => Promise<Response | null>, now: number): Promise<CheckResult['comments']> {
+  const res = await get('/wp-json/wp/v2/comments?per_page=1&_fields=date_gmt');
+  const total = Number(res?.ok ? res.headers.get('x-wp-total') : NaN);
+  if (!res || !Number.isFinite(total)) return null;
+  let latest: string | null = null;
+  if (total > 0) {
+    try { const d = ((await res.json()) as { date_gmt?: string }[])[0]?.date_gmt; if (d && !Number.isNaN(Date.parse(d + 'Z'))) latest = d.slice(0, 10); } catch { /* no body */ }
+  }
+  const active = latest !== null && now - Date.parse(latest + 'T00:00:00Z') < ACTIVE_COMMENT_DAYS * 86_400_000;
+  return { total, latest, active };
 }
 
 /**

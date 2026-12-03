@@ -12,7 +12,7 @@
     "astro": "astro",
     "check:contrast": "node scripts/check-contrast.ts",
     "start-fresh": "node scripts/start-fresh.ts",
-    "test": "node --no-warnings --test test/*.test.ts",
+    "test": "node --no-warnings --experimental-strip-types --test test/*.test.ts",
     "docs": "node scripts/sync-docs.mjs",
     "predev": "npm run docs",
     "predev:editor": "npm run docs",

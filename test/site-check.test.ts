@@ -94,3 +94,24 @@ test('not WordPress, unreachable, and a hidden count each say so', async () => {
   assert.deepEqual([hidden.verdict, hidden.tier], ['quote', 'tier-quote']);
   assert.equal((await checkSite('not a url', fetch)).verdict, 'unreachable');
 });
+
+test('comments: none, old ones kept read-only, active ones quoted by hand', async () => {
+  const now = Date.parse('2026-12-02T12:00:00Z');
+  const comments = (n: number, date?: string) => [200, JSON.stringify(date ? [{ date_gmt: date }] : []), { 'x-wp-total': String(n), ...json }] as [number, string, Record<string, string>];
+  const blog = (c?: [number, string, Record<string, string>]) => site({ '/': wpHome, '/wp-json/': api(['wp/v2']), '/wp-json/wp/v2/pages': total(10), '/wp-json/wp/v2/posts': total(40), ...(c ? { '/wp-json/wp/v2/comments': c } : {}) }).fetchFn;
+
+  const none = await checkSite('a.com', blog(comments(0)), now);
+  assert.deepEqual([none.verdict, none.comments], ['fit', { total: 0, latest: null, active: false }]);
+  assert.equal(none.notes.length, 0);
+
+  const old = await checkSite('a.com', blog(comments(37, '2023-05-14T09:12:00')), now);
+  assert.deepEqual([old.verdict, old.price, old.comments], ['fit', 300, { total: 37, latest: '2023-05-14', active: false }]);
+  assert.match(old.notes[0], /37 existing comments move with the site/);
+
+  const active = await checkSite('a.com', blog(comments(212, '2026-11-20T18:00:00')), now);
+  assert.deepEqual([active.verdict, active.tier, active.price, active.comments?.active], ['quote', 'tier-quote', null, true]);
+  assert.match(active.notes[0], /still getting comments \(212 so far\)/);
+
+  const closed = await checkSite('a.com', blog(), now); // comments endpoint off: unknown, not a blocker
+  assert.deepEqual([closed.verdict, closed.comments], ['fit', null]);
+});
