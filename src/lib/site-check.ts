@@ -194,10 +194,10 @@ export async function checkSite(input: string, fetchFn: Fetch = fetch, now = Dat
   const c = result.comments;
   if (c?.active) {
     Object.assign(result, { tier: 'tier-quote', price: null, verdict: 'quote' });
-    result.notes.push(`Your blog is still getting comments (${c.total} so far), so we'll quote it by hand: we'll talk through where new comments should go. Your existing comments come with it.`);
+    result.notes.push(`Your blog is still getting comments (${c.total.toLocaleString('en-US')} so far), so we'll quote it by hand: we'll talk through where new comments should go. Your existing comments come with it.`);
     return result;
   }
-  if (c && c.total > 0) result.notes.push(`Your ${c.total} existing comment${c.total === 1 ? '' : 's'} move${c.total === 1 ? 's' : ''} with the site, shown under ${c.total === 1 ? 'its post' : 'their posts'}. New comments will be closed, as there haven't been any for over a year.`);
+  if (c && c.total > 0) result.notes.push(`Your ${c.total.toLocaleString('en-US')} existing comment${c.total === 1 ? '' : 's'} move${c.total === 1 ? 's' : ''} with the site, shown under ${c.total === 1 ? 'its post' : 'their posts'}. New comments will be closed, as there haven't been any for over a year.`);
   const { tier, price } = priceFor(result.pages ?? 0, result.posts ?? 0);
   Object.assign(result, { tier, price, verdict: price === null ? 'quote' : 'fit' });
   return result;
