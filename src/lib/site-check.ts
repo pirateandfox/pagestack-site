@@ -7,9 +7,9 @@
 //   2. /wp-json/wp/v2/pages and /posts report their totals in the X-WP-Total header.
 //   3. When the API is switched off: the sitemaps (WordPress core, Yoast, Rank Math), and the home
 //      page's HTML for signs of WordPress and of the plugins above.
-//   4. /wp-json/wp/v2/comments: how many approved comments, and when the newest was left. Old
-//      comments move as a read-only archive under their posts; a blog still getting comments needs
-//      somewhere for new ones to go, which PageStack doesn't have yet, so it's quoted by hand.
+//   4. /wp-json/wp/v2/comments: how many approved comments, and when the newest was left. They all
+//      move with the site and comments stay open (PageStack Comments). `active` (one in the last
+//      year) only goes in our own notes and tags.
 //
 // fetch is passed in, so tests can answer for a pretend site. Nothing here touches Stack or email;
 // see site-check-server.ts.
@@ -25,7 +25,7 @@ export const PRICES = {
   webmasterMonthly: 20,
 } as const;
 
-/** A comment newer than this means the blog is still in use: quoted by hand. */
+/** A comment newer than this means the blog is still in use (our notes and the Stack tag). */
 export const ACTIVE_COMMENT_DAYS = 365;
 
 export type Verdict = 'fit' | 'not-a-fit' | 'quote' | 'not-wordpress' | 'unreachable';
@@ -192,12 +192,7 @@ export async function checkSite(input: string, fetchFn: Fetch = fetch, now = Dat
 
   if (blockers.length) { result.verdict = 'not-a-fit'; return result; }
   const c = result.comments;
-  if (c?.active) {
-    Object.assign(result, { tier: 'tier-quote', price: null, verdict: 'quote' });
-    result.notes.push(`Your blog is still getting comments (${c.total.toLocaleString('en-US')} so far), so we'll quote it by hand: we'll talk through where new comments should go. Your existing comments come with it.`);
-    return result;
-  }
-  if (c && c.total > 0) result.notes.push(`Your ${c.total.toLocaleString('en-US')} existing comment${c.total === 1 ? '' : 's'} move${c.total === 1 ? 's' : ''} with the site, shown under ${c.total === 1 ? 'its post' : 'their posts'}. New comments will be closed, as there haven't been any for over a year.`);
+  if (c && c.total > 0) result.notes.push(`Your ${c.total.toLocaleString('en-US')} comment${c.total === 1 ? '' : 's'} come${c.total === 1 ? 's' : ''} with you, with replies and avatars, and people can keep commenting: new comments wait for your approval, as they do in WordPress.`);
   const { tier, price } = priceFor(result.pages ?? 0, result.posts ?? 0);
   Object.assign(result, { tier, price, verdict: price === null ? 'quote' : 'fit' });
   return result;

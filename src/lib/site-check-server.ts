@@ -141,7 +141,7 @@ async function emailUs(env: SiteCheckEnv, { name, email, result: r, utm }: Lead,
     `Pages: ${r.pages ?? '?'} · Posts: ${r.posts ?? '?'} (from ${r.countedFrom})`,
     r.blockers.length ? `Not a fit because: ${r.blockers.join(', ')}` : '',
     r.plugins.length ? `Plugins seen: ${r.plugins.join(', ')}` : '',
-    r.comments ? `Comments: ${r.comments.total}${r.comments.latest ? `, newest ${r.comments.latest}` : ''}${r.comments.active ? ' (still active: needs a plan for new comments)' : ''}` : 'Comments: unknown (API off)',
+    r.comments ? `Comments: ${r.comments.total}${r.comments.latest ? `, newest ${r.comments.latest}` : ''}${r.comments.active ? ' (still active)' : ''}` : 'Comments: unknown (API off)',
     Object.keys(utm).length ? `Came from: ${Object.entries(utm).map(([k, v]) => `${k}=${v}`).join(', ')}` : '',
     contactId ? `Stack contact: https://app.gohighlevel.com/v2/location/${STACK.locationId}/contacts/detail/${contactId}` : 'Not in Stack (STACK_API_KEY not set, or Stack refused it: see the function logs).',
   ].filter(Boolean);
