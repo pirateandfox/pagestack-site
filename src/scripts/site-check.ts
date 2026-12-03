@@ -3,8 +3,10 @@
 // site's own HTML, cleaned when saved.
 interface Result {
   url: string; verdict: 'fit' | 'not-a-fit' | 'quote' | 'not-wordpress' | 'unreachable';
-  pages: number | null; posts: number | null; blockers: string[]; price: number | null; notes: string[];
+  pages: number | null; posts: number | null; blockers: string[]; price: number | null; tier: string | null; notes: string[];
 }
+import { checkoutFor } from '../lib/site-check.ts';
+
 interface Texts { fit: string; notFit: string; quote: string; notWp: string; start: string; startHref: string; monthly: string }
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
@@ -16,7 +18,7 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
 const rich = (html: string) => { const d = el('div', 'rich'); d.innerHTML = html; return d; };
 const n = (v: number | null) => (v === null ? '?' : v.toLocaleString());
 
-function draw(box: HTMLElement, r: Result, t: Texts) {
+function draw(box: HTMLElement, r: Result, t: Texts, email: string) {
   box.replaceChildren();
   const host = (() => { try { return new URL(r.url).host; } catch { return r.url; } })();
   const card = el('div', `check__card check__card--${r.verdict}`);
@@ -37,11 +39,16 @@ function draw(box: HTMLElement, r: Result, t: Texts) {
   if (r.verdict === 'fit') {
     card.append(el('p', 'eyebrow', 'Good news'), el('h3', '', `We can move ${host} for $${r.price}.`), stats, rich(t.fit), rich(t.monthly));
     const foot = el('div', 'check__foot');
-    if (t.startHref) {
-      const a = el('a', 'btn', t.start) as HTMLAnchorElement;
+    // The tier's payment page; the block's own link only for a tier without one.
+    let href = checkoutFor(r.tier, email);
+    if (!href && t.startHref) {
       const u = new URL(t.startHref, location.href);
       u.searchParams.set('site', host);
-      a.href = u.href;
+      href = u.href;
+    }
+    if (href) {
+      const a = el('a', 'btn', t.start) as HTMLAnchorElement;
+      a.href = href;
       foot.append(a);
     }
     foot.append(el('p', 'muted', 'We\'ve emailed you these results too.'));
@@ -79,7 +86,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-site-ch
       const out = await res.json().catch(() => ({ ok: false, error: 'Something went wrong. Please try again.' }));
       if (!out.ok) throw new Error(out.error);
       status.textContent = '';
-      if (out.result) { draw(box, out.result, texts); box.hidden = false; box.focus(); }
+      if (out.result) { draw(box, out.result, texts, data.email); box.hidden = false; box.focus(); }
     } catch (err) {
       status.textContent = (err as Error).message || 'Something went wrong. Please try again.';
       (window as any).turnstile?.reset?.();

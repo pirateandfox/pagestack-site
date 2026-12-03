@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkSite, normalizeUrl, priceFor, sitemapKind, classify, pluginsInHtml } from '../src/lib/site-check.ts';
+import { checkSite, checkoutFor, normalizeUrl, priceFor, sitemapKind, classify, pluginsInHtml } from '../src/lib/site-check.ts';
 
 /** A pretend site: path → [status, body, headers]. Anything else is a 404. */
 function site(routes: Record<string, [number, string, Record<string, string>?]>) {
@@ -33,6 +33,18 @@ test('prices: tiers by pages, and posts beyond 10 per page of the limit move it 
   assert.deepEqual(priceFor(800, 100), { tier: 'tier-1000', price: 750 });
   assert.deepEqual(priceFor(1001, 0), { tier: 'tier-quote', price: null });
   assert.deepEqual(priceFor(10, 20000), { tier: 'tier-quote', price: null });
+});
+
+test('checkout: each price has its own payment page, with the email filled in; quotes have none', () => {
+  const links = ['tier-50', 'tier-500', 'tier-1000'].map((t) => checkoutFor(t, 'ada+test@example.com'));
+  assert.equal(new Set(links).size, 3);
+  for (const l of links) {
+    const u = new URL(l!);
+    assert.match(u.href, /^https:\/\/api\.stackapp\.co\/payment-link\/[0-9a-f]{24}\?/);
+    assert.equal(u.searchParams.get('email'), 'ada+test@example.com');
+  }
+  assert.equal(checkoutFor('tier-quote', 'a@b.co'), null);
+  assert.equal(checkoutFor(null), null);
 });
 
 test('sitemap file names: core, Yoast and Rank Math', () => {

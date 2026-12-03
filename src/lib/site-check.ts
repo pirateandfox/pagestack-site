@@ -16,14 +16,27 @@
 
 export const PRICES = {
   tiers: [
-    { id: 'tier-50', pages: 50, price: 300 },
-    { id: 'tier-500', pages: 500, price: 500 },
-    { id: 'tier-1000', pages: 1000, price: 750 },
+    { id: 'tier-50', pages: 50, price: 300, checkout: 'https://api.stackapp.co/payment-link/6b11b386906a8b62055dc3c6' },
+    { id: 'tier-500', pages: 500, price: 500, checkout: 'https://api.stackapp.co/payment-link/6b11b43721a48a3872d2bc80' },
+    { id: 'tier-1000', pages: 1000, price: 750, checkout: 'https://api.stackapp.co/payment-link/6b11b44f906a8b62055dc3cd' },
   ],
   /** Posts are cheap to import: each tier includes this many posts per page of its limit. */
   postsPerPage: 10,
   webmasterMonthly: 20,
 } as const;
+
+/**
+ * The payment page for a tier (a Stack payment link, so the order lands on the contact and starts
+ * the "Paid" workflow), with the person's email filled in so the payment joins their existing
+ * contact and deal. Null for quotes.
+ */
+export function checkoutFor(tier: string | null, email?: string): string | null {
+  const t = PRICES.tiers.find((x) => x.id === tier);
+  if (!t) return null;
+  const u = new URL(t.checkout);
+  if (email) u.searchParams.set('email', email);
+  return u.href;
+}
 
 /** A comment newer than this means the blog is still in use (our notes and the Stack tag). */
 export const ACTIVE_COMMENT_DAYS = 365;

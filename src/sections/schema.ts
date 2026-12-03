@@ -452,7 +452,7 @@ export const schemas: SchemaRegistry = {
       quoteText: rich('When it needs a quote', '<p>We’ll look at it ourselves and email you a fixed price within one working day.</p>'),
       notWordpressText: rich('When it isn’t WordPress', '<p>We can still move it. Reply to the email we’ve sent you with a little about the site, and we’ll quote it by hand.</p>'),
       startLabel: text('Start button label', 'Start my move'),
-      startHref: { type: 'link', label: 'Start button link', default: '', help: 'Where people go to pay or book, e.g. a Stack order form. The site is added as ?site=. Blank hides the button.' },
+      startHref: { type: 'link', label: 'Start button link', default: '', help: 'Only for a price without its own payment page (each price has one, set in src/lib/site-check.ts). The site is added as ?site=.' },
       ...section(),
     },
   },

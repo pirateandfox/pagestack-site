@@ -13,7 +13,7 @@
 //                         contacts.write and opportunities.write
 //   PAGESPEED_API_KEY     optional, Google PageSpeed Insights
 //   TURNSTILE_SECRET, RESEND_API_KEY, FORM_TO, FORM_FROM   as for forms (form-server.ts)
-import { checkSite, normalizeUrl, PRICES, type CheckResult } from './site-check.ts';
+import { checkSite, checkoutFor, normalizeUrl, PRICES, type CheckResult } from './site-check.ts';
 import { STACK } from './stack-ids.ts';
 import { stack } from './stack-api.ts';
 import { turnstileOk } from './form-server.ts';
@@ -164,7 +164,9 @@ async function emailLead(env: SiteCheckEnv, { name, email, result: r }: Lead) {
       text: [hi, counts,
         `Moving it to PageStack is a fixed $${r.price}. That covers every page and post, your images, your forms, and redirects from your old addresses so links people have shared keep working. You see and approve a preview before anything changes, and your email isn't touched.`,
         `Afterwards, if you'd like, our webmaster plan is $${PRICES.webmasterMonthly} a month for unlimited changes: you email what you want changed, and it's done.`,
-        'To get started, just reply to this email. Any questions, same thing.'],
+        checkoutFor(r.tier, email)
+          ? `To book the move, pay here and we'll start:\n${checkoutFor(r.tier, email)}\n\nAny questions, just reply to this email.`
+          : 'To get started, just reply to this email. Any questions, same thing.'],
     },
     'not-a-fit': {
       subject: `${host}: it needs a custom build`,
