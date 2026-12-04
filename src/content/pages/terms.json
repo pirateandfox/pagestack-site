@@ -1,0 +1,195 @@
+{
+  "title": "Terms of service",
+  "description": "The terms for moving your website to PageStack and for the webmaster plan.",
+  "layout": {
+    "announcement": false
+  },
+  "sections": [
+    {
+      "id": "terms-head",
+      "type": "page-header",
+      "settings": {
+        "title": "Terms of service",
+        "eyebrow": "Last updated 4 December 2026",
+        "intro": "<p>These terms are between you and Pirate &amp; Fox LLC (\"we\"), which runs PageStack. They cover pagestack.dev, moving your website to PageStack (a \"move\") and the webmaster plan. By paying for a move or a plan, you agree to them.</p>",
+        "align": "left",
+        "background": "muted",
+        "padding": "normal",
+        "anchor": ""
+      }
+    },
+    {
+      "id": "terms-body",
+      "type": "content",
+      "settings": {
+        "width": "narrow",
+        "align": "left",
+        "background": "default",
+        "padding": "normal",
+        "anchor": ""
+      },
+      "blocks": [
+        {
+          "id": "terms-h0",
+          "type": "heading",
+          "settings": {
+            "text": "The software",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "terms-p0-0",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>PageStack itself is open-source software. Its own licence, in <a href=\"https://github.com/pirateandfox/pagestack\">its repository</a>, covers its use. These terms cover the work we do for you.</p>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "terms-h1",
+          "type": "heading",
+          "settings": {
+            "text": "A move",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "terms-p1-0",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>For the price you were quoted, we rebuild your existing website on PageStack: its pages and posts, images, forms and, where we offered it, comments, at the same addresses or with redirects from the old ones. We send you a private preview, make reasonable changes you ask for, and give you instructions to switch your domain over when you approve.</p><p>The quote is based on what our site check found. If your site turns out to be very different (much larger, or with features we didn't see, such as a shop or member logins), we'll tell you before going further, and you can choose a new quote or a full refund.</p><p>A move doesn't include a redesign, new content, or features your current site doesn't have, unless we agree them in writing.</p>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "terms-h2",
+          "type": "heading",
+          "settings": {
+            "text": "What we need from you",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "terms-p2-0",
+          "type": "paragraph",
+          "settings": {
+            "text": "<ul><li>Accurate information, and the access we ask for: to your current site, and to your Cloudflare account and the company your domain is registered with when it's time to switch.</li><li>Your review of the preview, and your approval before we switch.</li><li>The right to use everything on your site: its text, images and code.</li></ul>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "terms-h3",
+          "type": "heading",
+          "settings": {
+            "text": "Your site is yours",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "terms-p3-0",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Your content, design, domain and data stay yours. Your new site lives in your own repository and runs on your own Cloudflare account, so you can keep it, change it or move it elsewhere without us. Cloudflare's own terms and any charges from Cloudflare or your domain company are between you and them; most small sites stay within Cloudflare's free plan.</p>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "terms-h4",
+          "type": "heading",
+          "settings": {
+            "text": "Payment and refunds",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "terms-p4-0",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>A move is paid in full when you book it. The webmaster plan is paid monthly, renews automatically, and you can cancel at any time; it stops at the end of the month you've paid for.</p><p>If you're not happy with the preview and we can't put it right, tell us before your site switches over and we'll refund you in full. Once your site has switched over, moves are not refundable. Payments for months of the webmaster plan already begun are not refundable.</p>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "terms-h5",
+          "type": "heading",
+          "settings": {
+            "text": "The webmaster plan",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "terms-p5-0",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>On the webmaster plan, you email us the changes you'd like to your site and we make them, within reason: updates to text, images, pages and posts, not a redesign or new features. We'll tell you if a request is outside the plan, and what it would cost, before doing it.</p>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "terms-h6",
+          "type": "heading",
+          "settings": {
+            "text": "Our promise, and its limits",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "terms-p6-0",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>We do the work with care and fix our own mistakes at no charge. Apart from that, the service is provided \"as is\", without other warranties. We aren't responsible for problems caused by services we don't control, such as Cloudflare, GitHub or your domain company, or by changes made to your site by someone other than us.</p><p>To the extent the law allows, we're not liable for indirect losses, such as lost profits or lost business, and our total liability for any claim is limited to what you paid us in the 12 months before it.</p>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "terms-h7",
+          "type": "heading",
+          "settings": {
+            "text": "Ending",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "terms-p7-0",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>You can cancel the webmaster plan at any time. We may stop working with you if these terms are broken, or if your site's content is illegal or harmful; if we do, we'll refund any part of the work we haven't done. Your site stays yours either way.</p>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "terms-h8",
+          "type": "heading",
+          "settings": {
+            "text": "Changes",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "terms-p8-0",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>We may update these terms; the date at the top shows when. Changes don't affect a move you've already paid for. If we change the terms of the webmaster plan, we'll email you first.</p>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "terms-h9",
+          "type": "heading",
+          "settings": {
+            "text": "Contact",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "terms-p9-0",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Pirate &amp; Fox LLC, <a href=\"mailto:support@pagestack.dev\">support@pagestack.dev</a>. See also our <a href=\"/privacy/\">privacy policy</a>.</p>",
+            "size": "normal"
+          }
+        }
+      ]
+    }
+  ]
+}

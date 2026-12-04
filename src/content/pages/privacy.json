@@ -1,0 +1,211 @@
+{
+  "title": "Privacy policy",
+  "description": "What PageStack collects, why, who else handles it, and how to have it deleted.",
+  "layout": {
+    "announcement": false
+  },
+  "sections": [
+    {
+      "id": "privacy-head",
+      "type": "page-header",
+      "settings": {
+        "title": "Privacy policy",
+        "eyebrow": "Last updated 4 December 2026",
+        "intro": "<p>PageStack is run by Pirate &amp; Fox LLC (\"we\"). This page covers pagestack.dev and the services we sell there: moving a website to PageStack and the webmaster plan. We collect as little as we can and we never sell it.</p>",
+        "align": "left",
+        "background": "muted",
+        "padding": "normal",
+        "anchor": ""
+      }
+    },
+    {
+      "id": "privacy-body",
+      "type": "content",
+      "settings": {
+        "width": "narrow",
+        "align": "left",
+        "background": "default",
+        "padding": "normal",
+        "anchor": ""
+      },
+      "blocks": [
+        {
+          "id": "privacy-h0",
+          "type": "heading",
+          "settings": {
+            "text": "What we collect",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "privacy-p0-0",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Only what you give us, and what we need to do the work:</p><ul><li><strong>The site check:</strong> your name, your email address and your website's address, and the campaign tags in the link you arrived from (such as utm_source), if there were any.</li><li><strong>The free course and other forms:</strong> your email address, and whatever you write in the form.</li><li><strong>When you pay:</strong> your name, email, and billing details. Card payments are handled by Stripe. We never see or store your card number.</li><li><strong>When we move your site:</strong> the content of your website, and the access you give us to it, to your domain's settings and to your Cloudflare account.</li><li><strong>Emails you send us</strong>, and our replies.</li></ul>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "privacy-h1",
+          "type": "heading",
+          "settings": {
+            "text": "What we use it for",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "privacy-p1-0",
+          "type": "paragraph",
+          "settings": {
+            "text": "<ul><li>To send you the results of a site check, and the course lessons you signed up for.</li><li>To quote, carry out and support the work you pay for.</li><li>To send you emails about that work. Course and follow-up emails have an unsubscribe link in every one.</li><li>To see which of our pages and campaigns bring people in, from the campaign tags above.</li></ul><p>We don't sell or rent your information, and we don't use it for advertising.</p>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "privacy-h2",
+          "type": "heading",
+          "settings": {
+            "text": "Who else handles it",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "privacy-p2-0",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>We use a few companies to run PageStack. Each one gets only what it needs:</p><ul><li><strong>HighLevel</strong> (our customer records, emails and checkout): your contact details, what you asked for and what you bought.</li><li><strong>Stripe</strong>: card payments.</li><li><strong>Cloudflare</strong>: hosts pagestack.dev and checks forms for spam (Turnstile).</li><li><strong>Resend</strong>: sends some of our emails.</li><li><strong>Google PageSpeed Insights</strong>: the site check sends it your website's address, to measure its speed.</li><li><strong>GitHub</strong>: holds the code and content of the sites we build.</li></ul><p>We may also share information if the law requires it.</p>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "privacy-h3",
+          "type": "heading",
+          "settings": {
+            "text": "Your website's visitors",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "privacy-p3-0",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>When we move your site, its content may include information about your own visitors, such as comments or form entries. That information is yours. We use it only to move and run your site, as you ask us to. Your new site runs on your own Cloudflare account and its content lives in your own repository.</p>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "privacy-h4",
+          "type": "heading",
+          "settings": {
+            "text": "Cookies",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "privacy-p4-0",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>pagestack.dev sets no cookies for tracking or advertising. The spam check on our forms (Cloudflare Turnstile) may use what it needs to tell people from bots. The payment page is HighLevel and Stripe's, and uses their own cookies to take the payment safely.</p>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "privacy-h5",
+          "type": "heading",
+          "settings": {
+            "text": "How long we keep it",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "privacy-p5-0",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>We keep your details while we're talking or working together, and afterwards for as long as we need them for our records, taxes and any questions about the work. Ask us and we'll delete what we don't have to keep.</p>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "privacy-h6",
+          "type": "heading",
+          "settings": {
+            "text": "Your choices",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "privacy-p6-0",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>You can ask us what we hold about you, ask us to correct it, or ask us to delete it. You can unsubscribe from our emails at any time with the link in each one. Write to <a href=\"mailto:support@pagestack.dev\">support@pagestack.dev</a> and we'll answer within 30 days. Depending on where you live, you may have further rights under laws like the GDPR or the CCPA, and we'll honour them.</p>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "privacy-h7",
+          "type": "heading",
+          "settings": {
+            "text": "Security",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "privacy-p7-0",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>We use well-known providers, keep access to your accounts to the people doing the work, and keep passwords and keys in a password manager. No system is perfectly secure, but we'll tell you promptly if something goes wrong that affects you.</p>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "privacy-h8",
+          "type": "heading",
+          "settings": {
+            "text": "Children",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "privacy-p8-0",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>PageStack is for businesses and adults. We don't knowingly collect information from children under 16.</p>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "privacy-h9",
+          "type": "heading",
+          "settings": {
+            "text": "Changes",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "privacy-p9-0",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>If we change this policy, we'll update this page and the date at the top. If the change is significant, we'll email our customers.</p>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "privacy-h10",
+          "type": "heading",
+          "settings": {
+            "text": "Contact",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "privacy-p10-0",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Pirate &amp; Fox LLC, <a href=\"mailto:support@pagestack.dev\">support@pagestack.dev</a>.</p>",
+            "size": "normal"
+          }
+        }
+      ]
+    }
+  ]
+}

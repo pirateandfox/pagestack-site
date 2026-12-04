@@ -38,6 +38,14 @@
     {
       "label": "Made by Pirate and Fox",
       "href": "https://pirateandfox.com"
+    },
+    {
+      "label": "Privacy",
+      "href": "/privacy/"
+    },
+    {
+      "label": "Terms",
+      "href": "/terms/"
     }
   ],
   "journalTitle": "Journal",
