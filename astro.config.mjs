@@ -52,6 +52,7 @@ export default defineConfig({
         { label: "Build a site", items: [{ autogenerate: { directory: "docs/build" } }] },
         { label: "Using the editor", items: [{ autogenerate: { directory: "docs/editor" } }] },
         { label: "Deploy", items: [{ autogenerate: { directory: "docs/deploy" } }] },
+        { label: "Go live", items: [{ autogenerate: { directory: "docs/live" } }] },
         { label: "Reference", items: [{ autogenerate: { directory: "docs/reference" } }] },
       ],
     }),
