@@ -11,7 +11,7 @@
       "settings": {
         "title": "Terms of service",
         "eyebrow": "Last updated 4 December 2026",
-        "intro": "<p>These terms are between you and Pirate &amp; Fox LLC (\"we\"), which runs PageStack. They cover pagestack.dev, moving your website to PageStack (a \"move\") and the webmaster plan. By paying for a move or a plan, you agree to them.</p>",
+        "intro": "<p>These terms are between you and Pirate &amp; Fox LLC, a Puerto Rico limited liability company (\"we\"), which runs PageStack. They cover pagestack.dev, moving your website to PageStack (a \"move\") and the webmaster plan. By paying for a move or a plan, you agree to them.</p>",
         "align": "left",
         "background": "muted",
         "padding": "normal",
@@ -177,12 +177,28 @@
           "id": "terms-h9",
           "type": "heading",
           "settings": {
-            "text": "Contact",
+            "text": "Governing law",
             "level": "h2"
           }
         },
         {
           "id": "terms-p9-0",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>These terms are governed by the laws of the Commonwealth of Puerto Rico and applicable United States federal law. If we can't settle a disagreement by talking it through, it will be decided by the courts of Puerto Rico, unless the law where you live gives you the right to bring it elsewhere.</p>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "terms-h10",
+          "type": "heading",
+          "settings": {
+            "text": "Contact",
+            "level": "h2"
+          }
+        },
+        {
+          "id": "terms-p10-0",
           "type": "paragraph",
           "settings": {
             "text": "<p>Pirate &amp; Fox LLC, <a href=\"mailto:support@pagestack.dev\">support@pagestack.dev</a>. See also our <a href=\"/privacy/\">privacy policy</a>.</p>",
