@@ -1,0 +1,99 @@
+{
+  "title": "You're on the webmaster plan",
+  "description": "Thanks for subscribing. Here's how to ask for changes to your site.",
+  "layout": {
+    "announcement": false
+  },
+  "sections": [
+    {
+      "id": "sub-head",
+      "type": "page-header",
+      "settings": {
+        "title": "You're on the webmaster plan.",
+        "eyebrow": "Subscribed",
+        "intro": "<p>Thank you! From now on, when you want something changed on your site, just email us.</p>",
+        "align": "left",
+        "background": "muted",
+        "padding": "normal",
+        "anchor": ""
+      }
+    },
+    {
+      "id": "sub-steps",
+      "type": "features",
+      "settings": {
+        "title": "How it works",
+        "eyebrow": "",
+        "intro": "",
+        "columns": "3",
+        "style": "numbered",
+        "align": "left",
+        "background": "default",
+        "padding": "normal",
+        "anchor": "how"
+      },
+      "blocks": [
+        {
+          "id": "sub-s1",
+          "type": "feature",
+          "settings": {
+            "title": "Email us the change",
+            "text": "<p>Write to <a href=\"mailto:support@pagestack.dev\">support@pagestack.dev</a> from the address you subscribed with. New photos, an event, a price, a new page: say what you'd like, in your own words. Attach any pictures or documents.</p>",
+            "href": "",
+            "linkLabel": ""
+          }
+        },
+        {
+          "id": "sub-s2",
+          "type": "feature",
+          "settings": {
+            "title": "We make it",
+            "text": "<p>We make the change and reply with a link so you can see it. Anything bigger, like a redesign or a new feature, we'll quote before doing it.</p>",
+            "href": "",
+            "linkLabel": ""
+          }
+        },
+        {
+          "id": "sub-s3",
+          "type": "feature",
+          "settings": {
+            "title": "Cancel any time",
+            "text": "<p>The plan renews monthly. To stop it, reply to any of our emails and we'll cancel it at the end of the month you've paid for. Your site stays yours either way.</p>",
+            "href": "",
+            "linkLabel": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "sub-more",
+      "type": "content",
+      "settings": {
+        "width": "narrow",
+        "align": "left",
+        "background": "muted",
+        "padding": "normal",
+        "anchor": ""
+      },
+      "blocks": [
+        {
+          "id": "sub-p",
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>The details are in our <a href=\"/terms/\">terms</a>.</p>",
+            "size": "normal"
+          }
+        },
+        {
+          "id": "sub-b",
+          "type": "button",
+          "settings": {
+            "label": "Back to the home page",
+            "href": "/",
+            "style": "outline"
+          }
+        }
+      ]
+    }
+  ]
+}
