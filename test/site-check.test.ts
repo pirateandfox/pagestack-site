@@ -128,10 +128,16 @@ test('comments: counted, always a fit, and they come with the site', async () =>
   assert.deepEqual([closed.verdict, closed.comments], ['fit', null]);
 });
 
-test('plan links: email us with the plan and site until a payment link exists', () => {
-  const href = planHref('hosted', 'yearly', 'example.org');
-  assert.ok(href.startsWith(`mailto:${SALES_EMAIL}?subject=`));
-  assert.equal(decodeURIComponent(href.split('subject=')[1]), 'Move example.org: We look after everything, yearly');
+test('plan links: each plan and period has its own payment page, with the email filled in', () => {
+  const pages = new Set<string>();
+  for (const plan of ['hosted', 'self'] as const) for (const period of ['monthly', 'yearly'] as const) {
+    const href = new URL(planHref(plan, period, 'example.org', 'a@example.org'));
+    assert.equal(href.origin, 'https://api.stackapp.co');
+    assert.equal(href.searchParams.get('email'), 'a@example.org');
+    pages.add(href.pathname);
+  }
+  assert.equal(pages.size, 4);
+  assert.ok(SALES_EMAIL.includes('@'));
 });
 
 test('plans: a year costs ten months', () => {

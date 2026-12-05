@@ -27,19 +27,19 @@ export const PRICES = {
 /**
  * The two monthly plans. With either one, the move itself is free. The tier price above is for a
  * move on its own: the site is then theirs, on their own free GitHub and Cloudflare accounts.
- * `checkout` is a Stack payment link per billing period; empty until it's made in Stack, and then
- * people are asked to email instead (planHref).
+ * `checkout` is a Stack payment link per billing period (an empty one asks people to email
+ * instead, see planHref).
  */
 export const PLANS = {
   hosted: {
     name: 'We look after everything',
     monthly: 39, yearly: 390,
-    checkout: { monthly: '', yearly: '' },
+    checkout: { monthly: 'https://api.stackapp.co/payment-link/6b14912e4f5353fbf32c9c75', yearly: 'https://api.stackapp.co/payment-link/6b14915af1ebd38419e7a971' },
   },
   self: {
     name: 'On your own accounts',
     monthly: 29, yearly: 290,
-    checkout: { monthly: '', yearly: '' },
+    checkout: { monthly: 'https://api.stackapp.co/payment-link/6b14917df1ebd38419e7a972', yearly: 'https://api.stackapp.co/payment-link/6b1491a0f1ebd38419e7a973' },
   },
 } as const;
 export type PlanId = keyof typeof PLANS;

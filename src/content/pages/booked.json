@@ -68,7 +68,7 @@
           "type": "feature",
           "settings": {
             "title": "You're live",
-            "text": "<p>Your site switches over to PageStack. From then on it's yours to edit on the page, or, on the webmaster plan, you email us what you'd like changed.</p>",
+            "text": "<p>Your site switches over to PageStack. From then on it's yours to edit on the page, or, on a plan, you email us what you'd like changed.</p>",
             "href": "",
             "linkLabel": ""
           }
