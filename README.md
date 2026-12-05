@@ -125,7 +125,7 @@ for you to check.
 
 ### 5. Connect the forms and go live
 
-Deploy to Cloudflare Pages (see **Deploy**), then:
+Deploy to Cloudflare (see **Deploy**), then:
 
 - add the form settings (see **Forms**) so messages reach your inbox or CRM;
 - optionally set up the nightly rebuild, so past events drop off on their own.
@@ -157,13 +157,13 @@ Deploy to Cloudflare Pages (see **Deploy**), then:
 
 The **Form** block (fields you add in the editor: text, email, phone, message, dropdown,
 choose-one, tick box, date, number) and the **Newsletter sign-up** block post to one small send
-function, `functions/api/form.ts`, which runs on Cloudflare Pages. It stores nothing.
+function, `/api/form` (`src/edge/form.ts`), which the site's Worker runs. It stores nothing.
 
 **While developing and in the editor, nothing is sent.** Submissions are printed in the terminal,
 so test entries never reach a real inbox or CRM.
 
 On the live site, until it is set up, a form says it isn't connected yet. To set it up (about ten
-minutes), add these in **Cloudflare → your Pages project → Settings → Variables and Secrets**:
+minutes), add these as secrets in **Cloudflare → the `pagestack-site` Worker → Settings → Variables and Secrets**:
 
 | Variable | What it is |
 |---|---|
@@ -197,8 +197,7 @@ appears on its day. "Now" is the time in **Site settings → Site details → Ti
 build runs. Event times are the venue's clock time, shown as written. With a time zone set, calendar
 files give the real moment, and dates that end between rebuilds hide themselves.
 
-1. Cloudflare → your Pages project → **Settings → Builds → Deploy hooks → Add** (the branch your
-   live site builds from). Copy the URL.
+1. Cloudflare → the Worker → **Settings → Build → Deploy Hooks → Add** (branch `main`). Copy the URL.
 2. GitHub → this repo → **Settings → Secrets and variables → Actions → New repository secret**:
    `CF_DEPLOY_HOOK`, with that URL.
 
@@ -207,10 +206,12 @@ nothing.
 
 ## Deploy
 
-Cloudflare Pages, connected to this repo: build command `npm run build`, output `dist`. The
-`functions/` folder is picked up automatically. For an editor your client can use online
-(passkey login, saves to GitHub), see the
-[PageStack README](https://github.com/pirateandfox/pagestack#readme).
+One Cloudflare Worker, `pagestack-site` (see `wrangler.jsonc`), built by Cloudflare from this repo:
+build command `npm test && npm run build`, deploy command `npx wrangler deploy`. It serves the built
+site as static files and runs only the editor at `/edit` and the endpoints in `src/edge/`: the
+forms, the WordPress site check (`/api/site-check`) and the editor's news opt-in (`/api/subscribe`).
+The editor saves to `develop`, which Cloudflare previews; Publish puts changes on `main`, the live
+site. `npm run build:static` builds the plain static site without the editor.
 
 ## Where things are
 

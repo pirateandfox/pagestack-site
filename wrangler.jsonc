@@ -1,0 +1,16 @@
+// pagestack.dev on Cloudflare: one Worker. Cloudflare serves the built site (dist/client) as static
+// files; only the editor (/edit) and the site's endpoints (/api/*) run code.
+{
+  "name": "pagestack-site",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "assets": { "directory": "./dist/client", "binding": "ASSETS", "run_worker_first": ["/api/form", "/api/site-check", "/api/subscribe"] },
+  "workers_dev": true,
+  // Secrets (RESEND_API_KEY, FORM_TO, FORM_FROM, STACK_API_KEY, TURNSTILE_SECRET) are set on the Worker, not here.
+  "keep_vars": true,
+  // The editor's own storage: settings, sign-ins, form submissions. Never the site's content.
+  "d1_databases": [{ "binding": "PAGESTACK_DB", "database_name": "pagestack-site" }],
+  // Previews of other branches get no database, so they have no editor: you edit on the main address.
+  "previews": {}
+}
