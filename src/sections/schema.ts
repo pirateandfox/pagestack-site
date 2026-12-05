@@ -447,7 +447,7 @@ export const schemas: SchemaRegistry = {
       button: text('Button label', 'Check my site'),
       notice: rich('Small print', '<p>We’ll email you the results. No spam, no calls unless you ask.</p>'),
       fitText: rich('When it fits', '<p>That includes every page and post, your images, your forms and redirects from your old addresses, so nothing you’ve shared breaks. You approve a preview before anything changes.</p>'),
-      webmasterText: rich('Webmaster plan line', '<p>Then, if you like, <strong>$20 a month</strong> for unlimited changes: email us what you want changed and it’s done.</p>'),
+      webmasterText: rich('Line under the result', ''),
       notFitText: rich('When it isn’t a fit', '<p>That needs a custom build rather than a move. PageStack is made by Pirate &amp; Fox, a web agency, and they build sites like yours on Nestled.js, a framework made for sites that do more than show pages. We’ve passed your details to them, and they’ll be in touch within a working day with a custom quote.</p>'),
       quoteText: rich('When it needs a quote', '<p>We’ll look at it ourselves and email you a fixed price within one working day.</p>'),
       notWordpressText: rich('When it isn’t WordPress', '<p>We can still move it. Reply to the email we’ve sent you with a little about the site, and we’ll quote it by hand.</p>'),

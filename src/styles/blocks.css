@@ -463,6 +463,13 @@ a.card:hover .frame img { transform: scale(1.03); }
 .check__stats dt { font-size: var(--step--1); color: var(--color-muted); }
 .check__stats dd { margin: 0; font-size: var(--step-2); font-weight: 800; font-variant-numeric: tabular-nums; }
 .check__why { margin: 0; padding-left: 1.2em; }
+.check__options { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.75rem; }
+.check__option { border: 1px solid var(--color-line); border-radius: var(--radius); padding: 1rem 1.1rem; background: var(--color-bg); }
+.check__option--featured { border-color: currentColor; border-width: 2px; }
+.check__option h4 { margin: 0; }
+.check__option p { margin: 0.35rem 0 0; }
+.check__price { font-weight: 600; }
+.check__links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
 .check__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 0.5rem; }
 .check__foot p, .check__note { margin: 0; font-size: var(--step--1); }
 .check__edit { margin-top: 1.5rem; display: grid; gap: 0.5rem; }

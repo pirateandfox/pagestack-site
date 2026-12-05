@@ -265,8 +265,8 @@
           "id": "qs3",
           "type": "quick-step",
           "settings": {
-            "title": "Put it online",
-            "text": "<p>The site deploys like any static Astro site. The editor is a small Cloudflare Worker or Node app that signs people in with passkeys and commits to GitHub. <a href=\"/docs/deploy/overview/\">The deploy guide</a> walks you through it.</p>",
+            "title": "Put it online, free",
+            "text": "<p>Or skip the first two steps: <a href=\"https://deploy.workers.cloudflare.com/?url=https://github.com/pirateandfox/pagestack-starter\"><b>Deploy to Cloudflare</b></a> puts the starter in your own GitHub and Cloudflare accounts, free. Open <b>/edit</b> on the address it gives you and press <b>Connect GitHub</b>. <a href=\"/docs/live/overview/\">The go-live guide</a> walks you through it.</p>",
             "code": ""
           }
         }
@@ -274,10 +274,13 @@
     },
     {
       "id": "wp-band",
-      "type": "cta",
+      "type": "cards",
       "settings": {
-        "title": "On WordPress, and would rather not do it yourself?",
-        "text": "<p>We'll move your site to PageStack for you, at a fixed price you see before you pay. You approve a preview before anything changes. Check your site free: it takes a few seconds.</p>",
+        "eyebrow": "Two ways in",
+        "title": "Start a new site, or move the one you have.",
+        "intro": "",
+        "columns": "2",
+        "style": "bordered",
         "background": "muted",
         "padding": "normal",
         "anchor": "wordpress"
@@ -285,20 +288,22 @@
       "blocks": [
         {
           "id": "wb1",
-          "type": "button",
+          "type": "card",
           "settings": {
-            "label": "Check my site",
-            "href": "/wordpress/#check",
-            "style": "solid"
+            "title": "Start a new site: free",
+            "text": "<p>Deploy to Cloudflare puts the starter in your own free GitHub and Cloudflare accounts in a few minutes. Open <b>/edit</b> on the address it gives you, connect GitHub and start editing. Free for good.</p>",
+            "image": "",
+            "href": "https://deploy.workers.cloudflare.com/?url=https://github.com/pirateandfox/pagestack-starter"
           }
         },
         {
           "id": "wb2",
-          "type": "button",
+          "type": "card",
           "settings": {
-            "label": "How the move works",
-            "href": "/wordpress/",
-            "style": "text"
+            "title": "Move your WordPress site",
+            "text": "<p>We move it for you and you approve a preview first. Then choose: we look after everything for $39 a month, it runs on your own free accounts for $29 a month, or just the move from $300. The move is free with either plan. Check your site free first.</p>",
+            "image": "",
+            "href": "/wordpress/#check"
           }
         }
       ]
@@ -362,7 +367,7 @@
           "type": "showcase-site",
           "settings": {
             "name": "Meridian",
-            "url": "https://pagestack-demo.pages.dev",
+            "url": "https://pagestack-demo.pirate-and-fox.workers.dev",
             "image": {
               "src": "/images/built-with/demo.jpg",
               "alt": "The Meridian demo site"

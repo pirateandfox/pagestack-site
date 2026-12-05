@@ -50,7 +50,7 @@ const texts = {
     <div class="check__edit">
       <p class="form__editnote">What people see after the check. The numbers and price are filled in by the check.</p>
       <h4>It fits</h4><div class="rich" {...fieldAttrs(edit, 'fitText', 'richtext')} set:html={s.fitText ?? ''} />
-      <h4>The webmaster plan line</h4><div class="rich" {...fieldAttrs(edit, 'webmasterText', 'richtext')} set:html={s.webmasterText ?? ''} />
+      <h4>Line under the result</h4><div class="rich" {...fieldAttrs(edit, 'webmasterText', 'richtext')} set:html={s.webmasterText ?? ''} />
       <h4>Not a fit</h4><div class="rich" {...fieldAttrs(edit, 'notFitText', 'richtext')} set:html={s.notFitText ?? ''} />
       <h4>Needs a quote</h4><div class="rich" {...fieldAttrs(edit, 'quoteText', 'richtext')} set:html={s.quoteText ?? ''} />
       <h4>Not WordPress</h4><div class="rich" {...fieldAttrs(edit, 'notWordpressText', 'richtext')} set:html={s.notWordpressText ?? ''} />

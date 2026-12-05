@@ -5,7 +5,7 @@ interface Result {
   url: string; verdict: 'fit' | 'not-a-fit' | 'quote' | 'not-wordpress' | 'unreachable';
   pages: number | null; posts: number | null; blockers: string[]; price: number | null; tier: string | null; notes: string[];
 }
-import { checkoutFor } from '../lib/site-check.ts';
+import { checkoutFor, planHref, PLANS } from '../lib/site-check.ts';
 
 interface Texts { fit: string; notFit: string; quote: string; notWp: string; start: string; startHref: string; monthly: string }
 
@@ -37,21 +37,39 @@ function draw(box: HTMLElement, r: Result, t: Texts, email: string) {
     const d = el('div'); d.append(el('dt', '', k), el('dd', '', v)); stats.append(d);
   }
   if (r.verdict === 'fit') {
-    card.append(el('p', 'eyebrow', 'Good news'), el('h3', '', `We can move ${host} for $${r.price}.`), stats, rich(t.fit), rich(t.monthly));
-    const foot = el('div', 'check__foot');
-    // The tier's payment page; the block's own link only for a tier without one.
-    let href = checkoutFor(r.tier, email);
-    if (!href && t.startHref) {
+    card.append(el('p', 'eyebrow', 'Good news'), el('h3', '', `We can move ${host}.`), stats, rich(t.fit), rich(t.monthly));
+    // Three ways: we host it, their own accounts, or the move alone. Prices come from site-check.ts.
+    const opts = el('ul', 'check__options');
+    const option = (title: string, price: string, text: string, links: [string, string][], featured = false) => {
+      const li = el('li', `check__option${featured ? ' check__option--featured' : ''}`);
+      li.append(el('h4', '', title), el('p', 'check__price', price), el('p', '', text));
+      const row = el('div', 'check__links');
+      links.forEach(([label, href], i) => {
+        const a = el('a', i === 0 && featured ? 'btn' : 'btn btn--outline', label) as HTMLAnchorElement;
+        a.href = href;
+        row.append(a);
+      });
+      li.append(row);
+      opts.append(li);
+    };
+    option(PLANS.hosted.name, `$${PLANS.hosted.monthly} a month · move free`,
+      'We host it for you. Email us whatever you want changed and it\'s done. Nothing to set up or log in to.',
+      [[`$${PLANS.hosted.monthly} a month`, planHref('hosted', 'monthly', host, email)], [`$${PLANS.hosted.yearly} a year`, planHref('hosted', 'yearly', host, email)]], true);
+    option(PLANS.self.name, `$${PLANS.self.monthly} a month · move free`,
+      'The site lives in your own free GitHub and Cloudflare accounts (two sign-ups, about ten minutes, and we walk you through them). You still email us for changes.',
+      [[`$${PLANS.self.monthly} a month`, planHref('self', 'monthly', host, email)], [`$${PLANS.self.yearly} a year`, planHref('self', 'yearly', host, email)]]);
+    let moveHref = checkoutFor(r.tier, email);
+    if (!moveHref && t.startHref) {
       const u = new URL(t.startHref, location.href);
       u.searchParams.set('site', host);
-      href = u.href;
+      moveHref = u.href;
     }
-    if (href) {
-      const a = el('a', 'btn', t.start) as HTMLAnchorElement;
-      a.href = href;
-      foot.append(a);
-    }
-    foot.append(el('p', 'muted', 'We\'ve emailed you these results too.'));
+    option('Just the move', `$${r.price} once`,
+      'We move it to your own free GitHub and Cloudflare accounts and hand it over. Then it\'s yours to run and edit, with nothing more to pay.',
+      moveHref ? [[t.start || 'Book the move', moveHref]] : []);
+    card.append(opts);
+    const foot = el('div', 'check__foot');
+    foot.append(el('p', 'muted', 'We\'ve emailed you these results and options too. Not sure which? Reply to that email.'));
     card.append(foot);
   } else if (r.verdict === 'not-a-fit') {
     card.append(el('h3', '', `${host} needs more than a website move.`), stats);

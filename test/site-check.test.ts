@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkSite, checkoutFor, normalizeUrl, priceFor, sitemapKind, classify, pluginsInHtml } from '../src/lib/site-check.ts';
+import { checkSite, checkoutFor, normalizeUrl, priceFor, sitemapKind, classify, pluginsInHtml, planHref, PLANS, SALES_EMAIL } from '../src/lib/site-check.ts';
 
 /** A pretend site: path → [status, body, headers]. Anything else is a 404. */
 function site(routes: Record<string, [number, string, Record<string, string>?]>) {
@@ -126,4 +126,14 @@ test('comments: counted, always a fit, and they come with the site', async () =>
 
   const closed = await checkSite('a.com', blog(), now); // comments endpoint off: unknown, not a blocker
   assert.deepEqual([closed.verdict, closed.comments], ['fit', null]);
+});
+
+test('plan links: email us with the plan and site until a payment link exists', () => {
+  const href = planHref('hosted', 'yearly', 'example.org');
+  assert.ok(href.startsWith(`mailto:${SALES_EMAIL}?subject=`));
+  assert.equal(decodeURIComponent(href.split('subject=')[1]), 'Move example.org: We look after everything, yearly');
+});
+
+test('plans: a year costs ten months', () => {
+  for (const p of Object.values(PLANS)) assert.equal(p.yearly, p.monthly * 10);
 });

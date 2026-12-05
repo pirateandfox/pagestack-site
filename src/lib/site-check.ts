@@ -22,8 +22,40 @@ export const PRICES = {
   ],
   /** Posts are cheap to import: each tier includes this many posts per page of its limit. */
   postsPerPage: 10,
-  webmasterMonthly: 20,
 } as const;
+
+/**
+ * The two monthly plans. With either one, the move itself is free. The tier price above is for a
+ * move on its own: the site is then theirs, on their own free GitHub and Cloudflare accounts.
+ * `checkout` is a Stack payment link per billing period; empty until it's made in Stack, and then
+ * people are asked to email instead (planHref).
+ */
+export const PLANS = {
+  hosted: {
+    name: 'We look after everything',
+    monthly: 39, yearly: 390,
+    checkout: { monthly: '', yearly: '' },
+  },
+  self: {
+    name: 'On your own accounts',
+    monthly: 29, yearly: 290,
+    checkout: { monthly: '', yearly: '' },
+  },
+} as const;
+export type PlanId = keyof typeof PLANS;
+export const SALES_EMAIL = 'support@pagestack.dev';
+
+/** Where a plan's button goes: its payment page, or an email to us saying which plan and site. */
+export function planHref(plan: PlanId, period: 'monthly' | 'yearly', host: string, email?: string): string {
+  const link = PLANS[plan].checkout[period];
+  if (link) {
+    const u = new URL(link);
+    if (email) u.searchParams.set('email', email);
+    return u.href;
+  }
+  const subject = `Move ${host}: ${PLANS[plan].name}, ${period}`;
+  return `mailto:${SALES_EMAIL}?subject=${encodeURIComponent(subject)}`;
+}
 
 /**
  * The payment page for a tier (a Stack payment link, so the order lands on the contact and starts

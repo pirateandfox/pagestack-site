@@ -13,7 +13,7 @@
 //                         contacts.write and opportunities.write
 //   PAGESPEED_API_KEY     optional, Google PageSpeed Insights
 //   TURNSTILE_SECRET, RESEND_API_KEY, FORM_TO, FORM_FROM   as for forms (form-server.ts)
-import { checkSite, checkoutFor, normalizeUrl, PRICES, type CheckResult } from './site-check.ts';
+import { checkSite, checkoutFor, normalizeUrl, planHref, PLANS, PRICES, type CheckResult } from './site-check.ts';
 import { STACK } from './stack-ids.ts';
 import { stack } from './stack-api.ts';
 import { turnstileOk } from './form-server.ts';
@@ -116,7 +116,7 @@ async function toStack(token: string, { name, email, result, utm }: Lead): Promi
   const host = new URL(r.url).host;
   await stack(token, 'POST', '/opportunities/upsert', {
     locationId: STACK.locationId, pipelineId: STACK.pipelineId, pipelineStageId: stage, contactId,
-    name: `${host} migration`, status: 'open', ...(r.price !== null ? { monetaryValue: r.price } : {}),
+    name: `${host} migration`, status: 'open', ...(r.price !== null ? { monetaryValue: PLANS.hosted.yearly } : {}),
   });
   if (Object.keys(utm).length) {
     await stack(token, 'POST', `/contacts/${contactId}/notes`, { body: `Site check came from: ${Object.entries(utm).map(([k, v]) => `${k}=${v}`).join(', ')}` });
@@ -160,13 +160,19 @@ async function emailLead(env: SiteCheckEnv, { name, email, result: r }: Lead) {
   const counts = `We found ${r.pages ?? 'an unknown number of'} pages and ${r.posts ?? 'an unknown number of'} blog posts on ${host}.`;
   const body: Partial<Record<CheckResult['verdict'], { subject: string; text: string[] }>> = {
     fit: {
-      subject: `${host}: we can move it for $${r.price}`,
+      subject: `${host}: we can move it`,
       text: [hi, counts,
-        `Moving it to PageStack is a fixed $${r.price}. That covers every page and post, your images, your forms, and redirects from your old addresses so links people have shared keep working. You see and approve a preview before anything changes, and your email isn't touched.`,
-        `Afterwards, if you'd like, our webmaster plan is $${PRICES.webmasterMonthly} a month for unlimited changes: you email what you want changed, and it's done.`,
-        checkoutFor(r.tier, email)
-          ? `To book the move, pay here and we'll start:\n${checkoutFor(r.tier, email)}\n\nAny questions, just reply to this email.`
-          : 'To get started, just reply to this email. Any questions, same thing.'],
+        "We can move it to PageStack: every page and post, your images, your forms, and redirects from your old addresses so links people have shared keep working. You see and approve a preview before anything changes, and your email isn't touched.",
+        'There are three ways to do it:',
+        [`1. We look after everything: $${PLANS.hosted.monthly} a month, or $${PLANS.hosted.yearly} a year. The move is free. We host the site for you, and when you want something changed, you email us and it's done, as often as you like. Nothing to set up, nothing to log in to.`,
+          `   Monthly: ${planHref('hosted', 'monthly', host, email)}`,
+          `   Yearly: ${planHref('hosted', 'yearly', host, email)}`].join('\n'),
+        [`2. On your own accounts: $${PLANS.self.monthly} a month, or $${PLANS.self.yearly} a year. The move is free, and you still email us for changes. The site lives in your own free GitHub and Cloudflare accounts: two sign-ups, about ten minutes, and we walk you through them.`,
+          `   Monthly: ${planHref('self', 'monthly', host, email)}`,
+          `   Yearly: ${planHref('self', 'yearly', host, email)}`].join('\n'),
+        [`3. Just the move: $${r.price}, once. We move it to your own free GitHub and Cloudflare accounts and hand it over. After that it's yours to run and edit yourself, with nothing more to pay us.`,
+          checkoutFor(r.tier, email) ? `   Book it: ${checkoutFor(r.tier, email)}` : '   Reply to this email to book it.'].join('\n'),
+        "Not sure? Reply to this email and ask. A person reads it."],
     },
     'not-a-fit': {
       subject: `${host}: it needs a custom build`,
