@@ -24,7 +24,7 @@
   "dependencies": {
     "@astrojs/cloudflare": "14.4.6",
     "@astrojs/starlight": "0.43.2",
-    "@pirateandfox/pagestack": "0.1.0-beta.30",
+    "@pirateandfox/pagestack": "0.1.0-beta.31",
     "astro": "^7.4.7",
     "wrangler": "4.171.0"
   },
