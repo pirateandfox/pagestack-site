@@ -1,0 +1,43 @@
+# Brings commits pushed straight to main (a hotfix, an automation that writes content) into develop,
+# the branch the editor saves to, so the editor shows them and the next Publish doesn't merge around
+# them. After a normal Publish, main is already in develop and this does nothing. A conflict fails
+# the run (GitHub emails the failure): merge main into develop by hand.
+# A push made with this workflow's token doesn't start other workflows, but Cloudflare's builds
+# aren't a workflow, so the develop preview still rebuilds.
+name: Sync main into develop
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-main-into-develop
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: develop
+          fetch-depth: 0
+      - name: Merge main into develop
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          if git merge-base --is-ancestor origin/main HEAD; then
+            echo "develop already has everything on main."
+            exit 0
+          fi
+          if ! git merge --no-edit origin/main -m "Sync main into develop"; then
+            git merge --abort || true
+            echo "::error::main and develop conflict. Merge main into develop by hand."
+            exit 1
+          fi
+          git push origin HEAD:develop
