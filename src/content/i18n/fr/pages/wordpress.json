@@ -1,0 +1,472 @@
+{
+  "strings": {
+    "@title": {
+      "text": "Migrez votre site WordPress",
+      "source": "Move your WordPress site"
+    },
+    "@description": {
+      "text": "Nous migrons les petits sites WordPress vers PageStack : plus rapide, sans mises à jour d’extensions, rien à pirater. Gratuit avec une formule dès $29 par mois. Vérifiez votre site gratuitement en dix secondes.",
+      "source": "We move small WordPress sites to PageStack: faster, no plugin updates, nothing to hack. Free with a plan from $29 a month. Check your site free in ten seconds."
+    },
+    "wp-hero.title": {
+      "text": "Votre site WordPress, en version <em>rapide et sûre.</em>",
+      "source": "Your WordPress site, moved to something <em>fast and safe.</em>"
+    },
+    "wp-hero.eyebrow": {
+      "text": "Pour les propriétaires de sites WordPress",
+      "source": "For WordPress site owners"
+    },
+    "wp-hero.text": {
+      "text": "<p>Finies les mises à jour d’extensions, les alertes de sécurité et les pages lentes. Avec une formule, nous migrons votre site gratuitement, vous validez avant que quoi que ce soit ne change, et ensuite, un e-mail suffit pour chaque modification.</p>",
+      "source": "<p>No more plugin updates, no more security scares, no more slow pages. We move your site free with a plan, you approve it before anything changes, and changes after that are an email away.</p>"
+    },
+    "wph1.label": {
+      "text": "Vérifier mon site, gratuit",
+      "source": "Check my site, free"
+    },
+    "wph2.label": {
+      "text": "Comment ça marche",
+      "source": "How it works"
+    },
+    "wp-why.title": {
+      "text": "Tout ce que votre site fait déjà, l’entretien en moins.",
+      "source": "Everything your site does now, without the upkeep."
+    },
+    "wp-why.eyebrow": {
+      "text": "Pourquoi migrer",
+      "source": "Why move"
+    },
+    "wpw1.title": {
+      "text": "Plus de mises à jour",
+      "source": "No more updates"
+    },
+    "wpw1.text": {
+      "text": "<p>Pas de WordPress, d’extensions ni de thèmes à tenir à jour. Rien à mettre à jour, puisque rien ne tourne sur un serveur.</p>",
+      "source": "<p>No WordPress core, no plugins, no themes to keep patched. There's nothing to update because there's nothing running on a server.</p>"
+    },
+    "wpw2.title": {
+      "text": "Rien à pirater",
+      "source": "Nothing to hack"
+    },
+    "wpw2.text": {
+      "text": "<p>Le site public, ce sont de simples pages servies par Cloudflare. Pas de page de connexion, pas de base de données, pas d’extensions par où s’introduire.</p>",
+      "source": "<p>The public site is plain pages served from Cloudflare. No login page, no database and no plugins for anyone to break into.</p>"
+    },
+    "wpw3.title": {
+      "text": "Rapide, partout",
+      "source": "Fast, everywhere"
+    },
+    "wpw3.text": {
+      "text": "<p>Les pages sont servies depuis des serveurs proches de vos visiteurs, en une fraction du temps que met une page WordPress classique. Google aussi le remarque.</p>",
+      "source": "<p>Pages load from servers close to your visitors, in a fraction of the time a typical WordPress page takes. Google notices too.</p>"
+    },
+    "wpw4.title": {
+      "text": "Modifiez sur la page",
+      "source": "Edit on the page"
+    },
+    "wpw4.text": {
+      "text": "<p>Cliquez sur le texte de votre propre page et écrivez. Changez une photo, ajoutez une section, publiez. Pas de tableau de bord à apprivoiser.</p>",
+      "source": "<p>Click the text on your own page and type. Swap a photo, add a section, publish. No dashboard to learn.</p>"
+    },
+    "wpw5.title": {
+      "text": "Ou écrivez-nous",
+      "source": "Or just email us"
+    },
+    "wpw5.text": {
+      "text": "<p>Avec les deux formules, dites-nous par e-mail ce que vous voulez changer et c’est fait, aussi souvent que vous voulez.</p>",
+      "source": "<p>On either plan, email what you want changed and it's done, as often as you like.</p>"
+    },
+    "wpw6.title": {
+      "text": "Toujours à vous",
+      "source": "Still yours"
+    },
+    "wpw6.text": {
+      "text": "<p>Vous gardez votre nom de domaine et votre contenu. Si vous partez un jour, nous vous remettons le site complet.</p>",
+      "source": "<p>You keep your domain and your content. If you ever leave, we hand you the whole site.</p>"
+    },
+    "wp-how.title": {
+      "text": "Cinq étapes, dont deux pour vous.",
+      "source": "Five steps, two of them yours."
+    },
+    "wp-how.eyebrow": {
+      "text": "Comment ça marche",
+      "source": "How it works"
+    },
+    "wpx1.title": {
+      "text": "Vérifiez votre site",
+      "source": "Check your site"
+    },
+    "wpx1.text": {
+      "text": "<p>Saisissez votre adresse ci-dessous. En quelques secondes, vous saurez si nous pouvons le migrer, et quelles sont vos options.</p>",
+      "source": "<p>Enter your address below. In a few seconds you'll know whether we can move it, and your options.</p>"
+    },
+    "wpx2.title": {
+      "text": "Nous le construisons",
+      "source": "We build it"
+    },
+    "wpx2.text": {
+      "text": "<p>Toutes les pages et tous les articles, vos images, vos formulaires, et des redirections depuis vos anciennes adresses pour que les liens déjà partagés fonctionnent toujours.</p>",
+      "source": "<p>Every page and post, your images, your forms, and redirects from your old addresses so shared links keep working.</p>"
+    },
+    "wpx3.title": {
+      "text": "Vous validez un aperçu",
+      "source": "You approve a preview"
+    },
+    "wpx3.text": {
+      "text": "<p>Parcourez le nouveau site grâce à un lien privé. Demandez des modifications. Votre site en ligne ne bouge pas tant que vous n’avez pas dit oui.</p>",
+      "source": "<p>Click around the new site at a private link. Ask for changes. Nothing happens to your live site until you say yes.</p>"
+    },
+    "wpx4.title": {
+      "text": "Vous faites pointer votre domaine",
+      "source": "You point your domain"
+    },
+    "wpx4.text": {
+      "text": "<p>Cinq minutes chez le prestataire qui gère votre nom de domaine. Nous vous envoyons des instructions pas à pas pour le vôtre, et nous vérifions que vos e-mails continuent de fonctionner.</p>",
+      "source": "<p>A five-minute change at your domain company. We send step-by-step instructions for yours, and we check your email keeps working.</p>"
+    },
+    "wpx5.title": {
+      "text": "C’est en ligne",
+      "source": "It's live"
+    },
+    "wpx5.text": {
+      "text": "<p>Votre nouveau site est en place, à votre propre adresse. Résiliez votre ancien hébergement WordPress quand vous le souhaitez.</p>",
+      "source": "<p>Your new site is up at your own address. Cancel your old WordPress hosting whenever you're ready.</p>"
+    },
+    "wp-pricing.title": {
+      "text": "Choisissez à quel point vous voulez vous en occuper.",
+      "source": "Pick how much you want to think about it."
+    },
+    "wp-pricing.eyebrow": {
+      "text": "Tarifs",
+      "source": "Pricing"
+    },
+    "wp-pricing.intro": {
+      "text": "<p>Chaque option comprend la migration complète : pages, articles, images, formulaires et redirections, avec un aperçu à valider avant tout changement. La seule différence, c’est qui s’occupe du site ensuite.</p>",
+      "source": "<p>Every option includes the whole move: pages, posts, images, forms and redirects, and a preview you approve before anything changes. The only difference is who runs it afterwards.</p>"
+    },
+    "wp-pricing.monthlyLabel": {
+      "text": "Mensuel",
+      "source": "Monthly"
+    },
+    "wp-pricing.yearlyLabel": {
+      "text": "Annuel (2 mois offerts)",
+      "source": "Yearly (2 months free)"
+    },
+    "wpp1.name": {
+      "text": "On s’occupe de tout",
+      "source": "We look after everything"
+    },
+    "wpp1.period": {
+      "text": "/mois",
+      "source": "/month"
+    },
+    "wpp1.yearlyPeriod": {
+      "text": "/an",
+      "source": "/year"
+    },
+    "wpp1.text": {
+      "text": "<p>La migration est gratuite.</p>",
+      "source": "<p>The move is free.</p>"
+    },
+    "wpp1.features": {
+      "text": "<ul><li>Hébergement par nos soins</li><li>Modifications illimitées par e-mail</li><li>Rien à configurer, aucun compte à gérer</li><li>Résiliable à tout moment</li></ul>",
+      "source": "<ul><li>Hosted for you</li><li>Unlimited changes by email</li><li>Nothing to set up or log in to</li><li>Cancel any time</li></ul>"
+    },
+    "wpp1.button": {
+      "text": "Vérifier mon site",
+      "source": "Check my site"
+    },
+    "wpp1.badge": {
+      "text": "Le choix le plus courant",
+      "source": "Most people"
+    },
+    "wpp2.name": {
+      "text": "Sur vos propres comptes",
+      "source": "On your own accounts"
+    },
+    "wpp2.period": {
+      "text": "/mois",
+      "source": "/month"
+    },
+    "wpp2.yearlyPeriod": {
+      "text": "/an",
+      "source": "/year"
+    },
+    "wpp2.text": {
+      "text": "<p>La migration est gratuite.</p>",
+      "source": "<p>The move is free.</p>"
+    },
+    "wpp2.features": {
+      "text": "<ul><li>Vos propres comptes gratuits GitHub et Cloudflare</li><li>Modifications illimitées par e-mail</li><li>Deux inscriptions ; nous vous guidons</li><li>Résiliable à tout moment, le site reste à vous</li></ul>",
+      "source": "<ul><li>Your own free GitHub and Cloudflare accounts</li><li>Unlimited changes by email</li><li>Two sign-ups; we walk you through them</li><li>Cancel any time, the site stays yours</li></ul>"
+    },
+    "wpp2.button": {
+      "text": "Vérifier mon site",
+      "source": "Check my site"
+    },
+    "wpp3.name": {
+      "text": "La migration seule",
+      "source": "Just the move"
+    },
+    "wpp3.price": {
+      "text": "dès $300",
+      "source": "from $300"
+    },
+    "wpp3.yearlyPrice": {
+      "text": "dès $300",
+      "source": "from $300"
+    },
+    "wpp3.period": {
+      "text": "une seule fois",
+      "source": "once"
+    },
+    "wpp3.yearlyPeriod": {
+      "text": "une seule fois",
+      "source": "once"
+    },
+    "wpp3.text": {
+      "text": "<p>$300 jusqu’à 50 pages, $500 jusqu’à 500, $750 jusqu’à 1 000.</p>",
+      "source": "<p>$300 up to 50 pages, $500 up to 500, $750 up to 1,000.</p>"
+    },
+    "wpp3.features": {
+      "text": "<ul><li>Migration vers vos propres comptes gratuits</li><li>Vous modifiez le site vous-même dans l’éditeur visuel</li><li>Plus rien à nous payer</li><li>Modifications par e-mail à ajouter plus tard, si vous voulez</li></ul>",
+      "source": "<ul><li>Moved to your own free accounts</li><li>Edit it yourself in the visual editor</li><li>Nothing more to pay us</li><li>Add changes by email later if you like</li></ul>"
+    },
+    "wpp3.button": {
+      "text": "Vérifier mon site",
+      "source": "Check my site"
+    },
+    "wp-check.title": {
+      "text": "Votre site peut-il migrer ? Réponse tout de suite.",
+      "source": "Can we move your site? Find out now."
+    },
+    "wp-check.eyebrow": {
+      "text": "Gratuit, en quelques secondes",
+      "source": "Free, in a few seconds"
+    },
+    "wp-check.intro": {
+      "text": "<p>Nous regardons ce que votre site publie : le nombre de pages et d’articles, et s’il fait quelque chose qu’une migration ne conserverait pas, comme une boutique. Rien n’est modifié et nous n’avons besoin d’aucun identifiant.</p>",
+      "source": "<p>We look at what your site publishes: how many pages and posts, and whether it does anything a move wouldn't keep, like a shop. Nothing is changed and we don't need a login.</p>"
+    },
+    "wp-check.button": {
+      "text": "Vérifier mon site",
+      "source": "Check my site"
+    },
+    "wp-check.notice": {
+      "text": "<p>Nous vous enverrons les résultats par e-mail, en anglais. Pas de spam, et pas d’appel sauf si vous le demandez.</p>",
+      "source": "<p>We'll email you the results. No spam, and no calls unless you ask.</p>"
+    },
+    "wp-check.fitText": {
+      "text": "<p>Cela comprend toutes les pages et tous les articles, vos images, vos formulaires et des redirections depuis vos anciennes adresses : aucun lien partagé ne casse. Vous validez un aperçu avant tout changement.</p>",
+      "source": "<p>That includes every page and post, your images, your forms and redirects from your old addresses, so nothing you've shared breaks. You approve a preview before anything changes.</p>"
+    },
+    "wp-check.notFitText": {
+      "text": "<p>Il faut pour cela un développement sur mesure plutôt qu’une migration. PageStack est réalisé par Pirate &amp; Fox, une agence web qui crée des sites comme le vôtre avec Nestled.js, un framework conçu pour les sites qui font plus qu’afficher des pages. Nous leur avons transmis vos coordonnées : ils vous contacteront sous un jour ouvré avec un devis sur mesure.</p>",
+      "source": "<p>That needs a custom build rather than a move. PageStack is made by Pirate &amp; Fox, a web agency, and they build sites like yours on Nestled.js, a framework made for sites that do more than show pages. We've passed your details to them, and they'll be in touch within a working day with a custom quote.</p>"
+    },
+    "wp-check.quoteText": {
+      "text": "<p>Nous l’examinerons nous-mêmes et vous enverrons un prix fixe par e-mail sous un jour ouvré.</p>",
+      "source": "<p>We'll look at it ourselves and email you a fixed price within one working day.</p>"
+    },
+    "wp-check.notWordpressText": {
+      "text": "<p>Nous pouvons quand même le migrer. Répondez à l’e-mail que nous venons de vous envoyer en nous parlant un peu du site, et nous établirons un devis à la main.</p>",
+      "source": "<p>We can still move it. Reply to the email we've sent you with a little about the site, and we'll quote it by hand.</p>"
+    },
+    "wp-check.startLabel": {
+      "text": "Lancer ma migration",
+      "source": "Start my move"
+    },
+    "wp-compare.title": {
+      "text": "Ce qui change, et ce qui ne change pas.",
+      "source": "What changes, and what doesn't."
+    },
+    "wp-compare.col1": {
+      "text": "Après la migration",
+      "source": "After the move"
+    },
+    "wp-compare.col2": {
+      "text": "WordPress aujourd’hui",
+      "source": "WordPress today"
+    },
+    "wpc1.label": {
+      "text": "Vos pages, articles et images",
+      "source": "Your pages, posts and images"
+    },
+    "wpc1.c1": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "wpc1.c2": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "wpc2.label": {
+      "text": "Votre domaine et vos e-mails",
+      "source": "Your domain and your email"
+    },
+    "wpc2.c1": {
+      "text": "Inchangés",
+      "source": "Unchanged"
+    },
+    "wpc2.c2": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "wpc3.label": {
+      "text": "Formulaires de contact",
+      "source": "Contact forms"
+    },
+    "wpc3.c1": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "wpc3.c2": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "wpc4.label": {
+      "text": "Mises à jour de WordPress et des extensions",
+      "source": "Plugin and core updates"
+    },
+    "wpc4.c1": {
+      "text": "Aucune",
+      "source": "None needed"
+    },
+    "wpc4.c2": {
+      "text": "À quelques semaines d’intervalle",
+      "source": "Every few weeks"
+    },
+    "wpc5.label": {
+      "text": "À l’abri des attaques visant la connexion et les extensions",
+      "source": "Safe from login and plugin attacks"
+    },
+    "wpc5.c1": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "wpc5.c2": {
+      "text": "no",
+      "source": "no"
+    },
+    "wpc6.label": {
+      "text": "Facture d’hébergement",
+      "source": "Hosting bill"
+    },
+    "wpc6.c1": {
+      "text": "Hébergement compris dans les $39 par mois, ou gratuit sur vos propres comptes",
+      "source": "Included in $39 a month, or free on your own accounts"
+    },
+    "wpc6.c2": {
+      "text": "En général $10–$40 par mois",
+      "source": "Usually $10–$40 a month"
+    },
+    "wpc7.label": {
+      "text": "Quelqu’un pour faire vos modifications",
+      "source": "Someone to make changes for you"
+    },
+    "wpc7.c1": {
+      "text": "Compris dans les deux formules, en illimité",
+      "source": "Included in either plan, unlimited"
+    },
+    "wpc7.c2": {
+      "text": "À l’heure, si vous trouvez quelqu’un",
+      "source": "Hourly, if you can find someone"
+    },
+    "wp-faq.title": {
+      "text": "Les questions qu’on nous pose",
+      "source": "Questions people ask"
+    },
+    "wpf1.question": {
+      "text": "Mes e-mails continueront-ils de fonctionner ?",
+      "source": "Will my email keep working?"
+    },
+    "wpf1.answer": {
+      "text": "<p>Oui. Votre messagerie reste chez le prestataire qui la gère aujourd’hui. Avant que vous ne changiez quoi que ce soit, nous recopions vos réglages e-mail et nous les vérifions, pour que rien ne se perde quand votre domaine bascule.</p>",
+      "source": "<p>Yes. Your email stays with whoever runs it now. Before you change anything, we copy your email settings across and check them, so nothing is lost when your domain switches over.</p>"
+    },
+    "wpf2.question": {
+      "text": "Faut-il s’y connaître en technique ?",
+      "source": "Do I need to know anything technical?"
+    },
+    "wpf2.answer": {
+      "text": "<p>Non. Vous faites deux choses : valider l’aperçu, et changer un réglage chez le prestataire où votre domaine est enregistré. Nous vous envoyons des instructions avec captures d’écran pour ce prestataire, et si vous bloquez, il suffit de nous répondre.</p>",
+      "source": "<p>No. You do two things: approve the preview, and change one setting at the company your domain is registered with. We send instructions with screenshots for your company, and we're a reply away if you get stuck.</p>"
+    },
+    "wpf3.question": {
+      "text": "Combien de temps cela prend-il ?",
+      "source": "How long does it take?"
+    },
+    "wpf3.answer": {
+      "text": "<p>Pour la plupart des sites, l’aperçu est prêt en quelques jours ouvrés. La mise en ligne se fait dès que vous validez et basculez votre domaine.</p>",
+      "source": "<p>Most sites have a preview within a few working days. Going live is as soon as you approve and switch your domain.</p>"
+    },
+    "wpf4.question": {
+      "text": "Que ne pouvez-vous pas migrer ?",
+      "source": "What can't you move?"
+    },
+    "wpf4.answer": {
+      "text": "<p>Tout ce qui demande aux visiteurs de se connecter ou d’acheter : boutiques en ligne, espaces membres, formations, réservations et forums. Il faut alors un développement sur mesure. La vérification vous le dit tout de suite, et Pirate &amp; Fox, l’agence derrière PageStack, peut vous faire un devis.</p>",
+      "source": "<p>Anything that needs people to log in or buy: online shops, memberships, courses, bookings and forums. Those need a custom build. The check tells you straight away, and Pirate &amp; Fox, the agency behind PageStack, can quote a custom build.</p>"
+    },
+    "wpf5.question": {
+      "text": "Qu’est-ce qui compte comme une page ?",
+      "source": "What counts as a page?"
+    },
+    "wpf5.answer": {
+      "text": "<p>Les pages de votre site : accueil, à propos, services, contact, etc. Les articles de blog sont comptés à part. Avec l’une ou l’autre des formules mensuelles, la migration est gratuite quelle que soit la taille. Si vous ne voulez que la migration, le prix dépend de la taille : jusqu’à 50 pages pour $300, 500 pages pour $500 et 1 000 pages pour $750, avec dix articles de blog inclus par page (50 pages couvrent donc 500 articles).</p>",
+      "source": "<p>The pages of your site: home, about, services, contact and so on. Blog posts are counted separately. With either monthly plan, the move is free whatever the size. If you only want the move, the price depends on size: up to 50 pages for $300, 500 pages for $500 and 1,000 pages for $750, each with ten blog posts per page included (so 50 pages covers 500 posts).</p>"
+    },
+    "wpf6.question": {
+      "text": "Vais-je perdre mon classement sur Google ?",
+      "source": "Will I lose my Google ranking?"
+    },
+    "wpf6.answer": {
+      "text": "<p>Vos pages gardent leurs titres et leurs descriptions, et chaque ancienne adresse reste la même ou redirige vers la nouvelle. Des pages plus rapides ont tendance à aider, pas à nuire.</p>",
+      "source": "<p>Your pages keep their titles and descriptions, and every old address either stays the same or redirects to its new one. Faster pages tend to help, not hurt.</p>"
+    },
+    "wpf7.question": {
+      "text": "Que veut dire « modifications illimitées » ?",
+      "source": "What does unlimited changes mean?"
+    },
+    "wpf7.answer": {
+      "text": "<p>Le contenu et les petites modifications, autant que vous voulez : textes, photos, articles, événements, une nouvelle page à partir des sections que votre site possède déjà, changements de menu. Une refonte ou une nouvelle fonctionnalité fait l’objet d’un devis séparé.</p>",
+      "source": "<p>Content and small changes, as many as you like: text, photos, posts, events, a new page from the sections your site already has, menu changes. A redesign or a new feature is quoted separately.</p>"
+    },
+    "wpf8.question": {
+      "text": "Puis-je encore le modifier moi-même ?",
+      "source": "Can I still edit it myself?"
+    },
+    "wpf8.answer": {
+      "text": "<p>Oui. Votre site est livré avec un éditeur visuel : cliquez sur le texte de la page et écrivez. Utilisez-le, écrivez-nous, ou les deux.</p>",
+      "source": "<p>Yes. Your site comes with a visual editor: click the text on the page and type. Use it, email us, or both.</p>"
+    },
+    "wpf10.question": {
+      "text": "Quelle est la différence entre les formules ?",
+      "source": "What's the difference between the plans?"
+    },
+    "wpf10.answer": {
+      "text": "<p>Qui détient les accès. Un site PageStack vit dans deux comptes gratuits : GitHub, qui conserve le site et son historique, et Cloudflare, qui le met en ligne. <strong>On s’occupe de tout</strong> ($39 par mois ou $390 par an) : le site vit dans nos comptes, et vous n’avez jamais affaire ni à l’un ni à l’autre. <strong>Sur vos propres comptes</strong> ($29 par mois ou $290 par an) : il vit dans vos propres comptes gratuits GitHub et Cloudflare ; comptez une dizaine de minutes et deux inscriptions pour la mise en place, et vous pouvez partir à tout moment sans rien nous demander. Dans les deux cas, vous pouvez nous envoyer vos modifications par e-mail et modifier le site vous-même.</p>",
+      "source": "<p>Who holds the logins. A PageStack site lives in two free accounts: GitHub, which keeps the site and its history, and Cloudflare, which puts it online. <strong>We look after everything</strong> ($39 a month or $390 a year): the site lives in our accounts, and you never deal with either. <strong>On your own accounts</strong> ($29 a month or $290 a year): it lives in your own free GitHub and Cloudflare accounts, which takes about ten minutes and a couple of sign-ups to set up, and you can leave any time without asking us. Either way you can email us changes and edit the site yourself.</p>"
+    },
+    "wpf9.question": {
+      "text": "Et si je veux partir ?",
+      "source": "What if I want to leave?"
+    },
+    "wpf9.answer": {
+      "text": "<p>Votre domaine et tout ce qui se trouve sur le site vous appartiennent. Si nous nous occupons de tout, nous transférons le code et le contenu du site vers vos propres comptes GitHub et Cloudflare, et vous continuez de là, gratuitement. Sur vos propres comptes, il est déjà à vous : il suffit d’arrêter la formule.</p>",
+      "source": "<p>You own your domain and everything on the site. If we look after everything, we move the site's code and content to your own GitHub and Cloudflare accounts and you carry on there, free. On your own accounts it's already yours: just stop the plan.</p>"
+    },
+    "wp-cta.title": {
+      "text": "La réponse en dix secondes.",
+      "source": "Find out in ten seconds."
+    },
+    "wp-cta.text": {
+      "text": "<p>Gratuit, sans identifiant, et vous voyez toutes les options et tous les prix avant de vous engager.</p>",
+      "source": "<p>Free, no login needed, and you see every option and price before you commit to anything.</p>"
+    },
+    "wpk1.label": {
+      "text": "Vérifier mon site",
+      "source": "Check my site"
+    }
+  }
+}

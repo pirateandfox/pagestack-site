@@ -4,6 +4,7 @@
 // Works without JavaScript (a plain post that lands on the thank-you page); with it, site.ts
 // sends it in place and shows the thank-you message.
 import type { Node, EditCtx } from '@pirateandfox/pagestack/runtime';
+import { i18n, localeOf, translator } from '../i18n';
 import { child, fieldAttrs, nodeAttrs } from '@pirateandfox/pagestack/runtime';
 import Sec from './Sec.astro';
 import SecHead from './SecHead.astro';
@@ -14,7 +15,9 @@ import { liveGlobal } from '@pirateandfox/pagestack/live';
 const site = await liveGlobal('site', siteFile); // the saved file in the editor, the imported one in the build
 interface Props { node: Node; edit?: EditCtx }
 const { node, edit } = Astro.props;
+const w = translator(Astro.locals);
 const s = node.settings;
+const next = s.next || (await i18n.url('/thanks/', localeOf(Astro.locals)));
 const items = node.blocks ?? [];
 const names = fieldNames(items.map((f) => f.settings.label));
 const labels = Object.fromEntries(items.map((f, i) => [names[i], plainText(f.settings.label)]));
@@ -29,11 +32,11 @@ const turnstile = (site as any).turnstileSiteKey && !edit;
     <form class="form" action="/api/form" method="post" data-form novalidate={false}>
       <input type="hidden" name="_form" value={plainText(s.formName) || 'Contact form'} />
       <input type="hidden" name="_page" value={Astro.url.pathname} />
-      <input type="hidden" name="_next" value={s.next || '/thanks/'} />
+      <input type="hidden" name="_next" value={next} />
       <input type="hidden" name="_labels" value={JSON.stringify(labels)} />
       {emailField >= 0 && <input type="hidden" name="_email" value={names[emailField]} />}
       <input type="hidden" name="_t" value="" />
-      <div class="form__hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website_url" tabindex="-1" autocomplete="off" /></label></div>
+      <div class="form__hp" aria-hidden="true"><label>{w('Leave this empty')} <input type="text" name="website_url" tabindex="-1" autocomplete="off" /></label></div>
       <div class="form__fields">
         {items.map((f, i) => { const ie = child(edit, i); const v = f.settings; const name = names[i]; const fid = `${id}-${name}`; const req = !!v.required; const opts: string[] = (v.options ?? []).filter(Boolean); const help = v.help ? `${fid}-help` : undefined; return (
           <div class:list={['field', `field--${v.kind || 'text'}`, v.width === 'half' && 'field--half']} {...nodeAttrs(ie, f)}>
@@ -44,7 +47,7 @@ const turnstile = (site as any).turnstileSiteKey && !edit;
                 : <>
                     <label for={fid}><span {...fieldAttrs(ie, 'label', 'text')}>{v.label}</span>{req && <span class="req" aria-hidden="true">*</span>}</label>
                     {v.kind === 'textarea' ? <textarea id={fid} name={name} rows="5" required={req} maxlength="5000" aria-describedby={help} placeholder={v.placeholder || undefined} />
-                      : v.kind === 'select' ? <select id={fid} name={name} required={req} aria-describedby={help}><option value="">Choose…</option>{opts.map((o) => <option>{o}</option>)}</select>
+                      : v.kind === 'select' ? <select id={fid} name={name} required={req} aria-describedby={help}><option value="">{w('Choose…')}</option>{opts.map((o) => <option>{o}</option>)}</select>
                       : <input id={fid} name={name} required={req} aria-describedby={help} placeholder={v.placeholder || undefined} maxlength="500"
                           type={({ email: 'email', phone: 'tel', date: 'date', number: 'number' } as Record<string, string>)[v.kind] ?? 'text'}
                           autocomplete={({ email: 'email', phone: 'tel', name: 'name' } as Record<string, string>)[v.kind === 'text' && /name/i.test(v.label) ? 'name' : v.kind]} />}
@@ -56,7 +59,7 @@ const turnstile = (site as any).turnstileSiteKey && !edit;
       {turnstile && <div class="cf-turnstile" data-sitekey={(site as any).turnstileSiteKey}></div>}
       {s.notice && <div class="form__notice rich muted" {...fieldAttrs(edit, 'notice', 'richtext')} set:html={s.notice} />}
       <div class="form__foot">
-        <button class="btn" type="submit" {...fieldAttrs(edit, 'button', 'text')}>{s.button || 'Send'}</button>
+        <button class="btn" type="submit" {...fieldAttrs(edit, 'button', 'text')}>{s.button || w('Send')}</button>
         <p class="form__status" role="status" aria-live="polite"></p>
       </div>
     </form>

@@ -105,7 +105,7 @@
           "id": "privacy-p4-0",
           "type": "paragraph",
           "settings": {
-            "text": "<p>pagestack.dev sets no cookies for tracking or advertising. The spam check on our forms (Cloudflare Turnstile) may use what it needs to tell people from bots. The payment page is HighLevel and Stripe's, and uses their own cookies to take the payment safely.</p>",
+            "text": "<p>pagestack.dev sets no cookies for tracking or advertising. If you choose a language, we save that choice in a cookie (<code>ps_lang</code>) for a year, so you see the site in it next time. It holds only the language. The spam check on our forms (Cloudflare Turnstile) may use what it needs to tell people from bots. The payment page is HighLevel and Stripe's, and uses their own cookies to take the payment safely.</p>",
             "size": "normal"
           }
         },

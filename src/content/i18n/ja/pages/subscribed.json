@@ -1,0 +1,60 @@
+{
+  "strings": {
+    "@title": {
+      "text": "ウェブマスタープランのご登録完了",
+      "source": "You're on the webmaster plan"
+    },
+    "@description": {
+      "text": "ご登録ありがとうございます。サイトの変更を依頼する方法をご案内します。",
+      "source": "Thanks for subscribing. Here's how to ask for changes to your site."
+    },
+    "sub-head.title": {
+      "text": "ウェブマスタープランへようこそ。",
+      "source": "You're on the webmaster plan."
+    },
+    "sub-head.eyebrow": {
+      "text": "登録完了",
+      "source": "Subscribed"
+    },
+    "sub-head.intro": {
+      "text": "<p>ありがとうございます。これからは、サイトに変えたいところがあれば、メールを送るだけです。返信は英語でお送りします。</p>",
+      "source": "<p>Thank you! From now on, when you want something changed on your site, just email us.</p>"
+    },
+    "sub-steps.title": {
+      "text": "ご利用の流れ",
+      "source": "How it works"
+    },
+    "sub-s1.title": {
+      "text": "変更内容をメールで送る",
+      "source": "Email us the change"
+    },
+    "sub-s1.text": {
+      "text": "<p>ご登録のメールアドレスから<a href=\"mailto:support@pagestack.dev\">support@pagestack.dev</a>へお送りください。新しい写真、イベント、価格、新しいページなど、ご希望を普段の言葉で書いていただければ大丈夫です。画像や書類は添付してください。</p>",
+      "source": "<p>Write to <a href=\"mailto:support@pagestack.dev\">support@pagestack.dev</a> from the address you subscribed with. New photos, an event, a price, a new page: say what you'd like, in your own words. Attach any pictures or documents.</p>"
+    },
+    "sub-s2.title": {
+      "text": "私たちが対応",
+      "source": "We make it"
+    },
+    "sub-s2.text": {
+      "text": "<p>変更が済んだら、確認用のリンクを添えて返信します。デザインの刷新や新機能など大きなものは、作業の前にお見積もりします。</p>",
+      "source": "<p>We make the change and reply with a link so you can see it. Anything bigger, like a redesign or a new feature, we'll quote before doing it.</p>"
+    },
+    "sub-s3.title": {
+      "text": "いつでも解約可能",
+      "source": "Cancel any time"
+    },
+    "sub-s3.text": {
+      "text": "<p>プランは毎月更新されます。解約したいときは、私たちからのメールのどれかにご返信ください。お支払い済みの月の末日で解約します。解約後も、サイトはお客様のものです。</p>",
+      "source": "<p>The plan renews monthly. To stop it, reply to any of our emails and we'll cancel it at the end of the month you've paid for. Your site stays yours either way.</p>"
+    },
+    "sub-p.text": {
+      "text": "<p>詳しくは<a href=\"/terms/\">利用規約</a>をご覧ください。</p>",
+      "source": "<p>The details are in our <a href=\"/terms/\">terms</a>.</p>"
+    },
+    "sub-b.label": {
+      "text": "ホームに戻る",
+      "source": "Back to the home page"
+    }
+  }
+}

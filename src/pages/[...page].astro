@@ -1,9 +1,9 @@
 ---
-// Every page in src/content/pages, including ones added in the editor: a new JSON file is a new
+// Every page in src/content/pages, in every language it is in, including ones added in the editor: a new JSON file is a new
 // URL. Drafts are left out of the build.
-import { staticPages } from '@pirateandfox/pagestack/runtime';
+import { i18n } from '../i18n';
 import SectionPage from '../components/SectionPage.astro';
-export const getStaticPaths = () => staticPages(import.meta.glob('../content/pages/**/*.json', { eager: true }));
-const { page } = Astro.props;
+export const getStaticPaths = () => i18n.staticPages();
+const { page, locale, versions } = Astro.props;
 ---
-<SectionPage page={page} />
+<SectionPage page={page} locale={locale} versions={versions} />

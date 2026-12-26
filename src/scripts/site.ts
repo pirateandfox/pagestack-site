@@ -1,3 +1,4 @@
+import { tr } from '../lib/client-words.ts';
 // The little JavaScript the blocks need. Everything listens on the document, so it keeps working
 // when the editor re-renders the page, and every block still reads without it.
 
@@ -162,15 +163,15 @@ document.addEventListener('submit', async (e) => {
   const status = form.querySelector<HTMLElement>('.form__status');
   const say = (msg: string, error = false) => { if (status) { status.textContent = msg; status.classList.toggle('is-error', error); } };
   form.setAttribute('aria-busy', 'true');
-  say('Sending…');
+  say(tr('Sending…'));
   try {
     const res = await fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form) as any), headers: { Accept: 'application/json' } });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) throw new Error(data.error || 'The message was not sent. Please try again.');
+    if (!res.ok || !data.ok) throw new Error(tr(data.error || 'The message was not sent. Please try again.'));
     const done = form.parentElement?.querySelector<HTMLElement>('.form__done');
-    if (done) { form.hidden = true; done.hidden = false; done.focus(); } else say('Sent. Thank you.');
+    if (done) { form.hidden = true; done.hidden = false; done.focus(); } else say(tr('Sent. Thank you.'));
   } catch (err) {
-    say((err as Error).message || 'The message was not sent. Please try again.', true);
+    say((err as Error).message || tr('The message was not sent. Please try again.'), true);
     (window as any).turnstile?.reset?.();
   } finally {
     form.removeAttribute('aria-busy');

@@ -54,6 +54,8 @@ After adding `src/content.config.ts` or changing a date or schema in `src/lib/sc
 | `src/data/theme.json` | Theme settings: the chosen theme, plus accent, fonts, corners, buttons and spacing. Edited at `/edit/global/theme`. |
 | `src/data/site.json` | Name, tagline, announcement bar, menu, header button, address, phone, email, time zone, footer links, and the titles and intros of the Journal and Events pages. Edited at `/edit/global/site`. A blank address, phone or email leaves it out of the footer. |
 | `src/content/pages/*.json` | One page each. `index.json` is `/`, and `about.json` is `/about/`. |
+| `src/content/i18n/<language>/` | The translations of the pages and of `site.json`, each text with the English it was made from. Edited at `/edit/translations`, which shows what is missing or out of date after the English changes. |
+| `src/locales.mjs`, `src/i18n.ts`, `src/words/*.json` | The site's languages, and the words that are in the code (buttons, form messages), keyed by the English. A new word in a component goes through `translator()`; one in a script through `tr()` (`src/lib/client-words.ts`). Docs, privacy and terms are English only. |
 | `src/content/articles/*.md` | Journal articles, listed at `/journal/`. |
 | `src/content/events/*.md` | Events, listed at `/events/`. Each has an "Add to calendar" file, and `/events.ics` is all of them. One file is one event, or one series that repeats (`src/lib/recurrence.ts`). |
 | `src/sections/schema.ts` | Every block's fields. **Read this before writing page JSON.** |

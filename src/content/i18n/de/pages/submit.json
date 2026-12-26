@@ -1,0 +1,56 @@
+{
+  "strings": {
+    "@title": {
+      "text": "Website eintragen",
+      "source": "Add your site"
+    },
+    "@description": {
+      "text": "Du hast etwas mit PageStack gebaut? Trag es in die Liste der Websites ein, die damit entstanden sind.",
+      "source": "Built something with PageStack? Add it to the list of sites built with it."
+    },
+    "submit.title": {
+      "text": "Trag deine Website in die Liste ein",
+      "source": "Add your site to the list"
+    },
+    "submit.intro": {
+      "text": "<p>Du hast etwas mit PageStack gebaut? Erzähl uns davon. Wir sehen es uns an und nehmen es, wenn du einverstanden bist, in die Liste <a href=\"/#built-with\">Gebaut mit PageStack</a> auf.</p>",
+      "source": "<p>Built something with PageStack? Tell us about it. We'll take a look and, with your OK, add it to the <a href=\"/#built-with\">Built with PageStack</a> list.</p>"
+    },
+    "submit.button": {
+      "text": "Abschicken",
+      "source": "Send it"
+    },
+    "submit.success": {
+      "text": "<p>Danke! Wir sehen es uns an und melden uns bei dir, auf Englisch.</p>",
+      "source": "<p>Thank you! We'll take a look and get back to you.</p>"
+    },
+    "submit.notice": {
+      "text": "<p>Wir verwenden deine Angaben nur, um dir wegen deiner Website zu antworten.</p>",
+      "source": "<p>We only use your details to reply about your site.</p>"
+    },
+    "ff1.label": {
+      "text": "Adresse der Website",
+      "source": "Site address"
+    },
+    "ff1.placeholder": {
+      "text": "https://",
+      "source": "https://"
+    },
+    "ff2.label": {
+      "text": "Dein Name",
+      "source": "Your name"
+    },
+    "ff3.label": {
+      "text": "E-Mail",
+      "source": "Email"
+    },
+    "ff4.label": {
+      "text": "Worum geht es, und wer bearbeitet sie?",
+      "source": "What is it, and who edits it?"
+    },
+    "ff5.label": {
+      "text": "Ihr dürft einen Screenshot davon auf dieser Seite zeigen",
+      "source": "You can show a screenshot of it on this page"
+    }
+  }
+}

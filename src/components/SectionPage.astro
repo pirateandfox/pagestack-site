@@ -2,12 +2,14 @@
 // PageStack's `renderer`: one page (src/content/pages/<slug>.json) inside the site frame.
 // `editing` is true only in the editor's preview; it turns on the data-ps-* markers.
 import type { PageDoc } from '@pirateandfox/pagestack/runtime';
+import type { Version } from '@pirateandfox/pagestack/i18n';
 import Base from '../layouts/Base.astro';
 import Render from '../sections/Render.astro';
-interface Props { page: PageDoc; editing?: boolean }
-const { page, editing = false } = Astro.props;
+interface Props { page: PageDoc; editing?: boolean; locale?: string; versions?: Version[] }
+const { page, editing = false, locale = 'en', versions = [] } = Astro.props;
+(Astro.locals as { lang?: string }).lang = locale; // the blocks' own words read it (src/i18n.ts)
 const layout = page.layout ?? {};
 ---
-<Base title={page.title} description={page.description} announcement={layout.announcement !== false}>
+<Base title={page.title} description={page.description} announcement={layout.announcement !== false} locale={locale} versions={versions}>
   <Render nodes={page.sections} root editing={editing} />
 </Base>

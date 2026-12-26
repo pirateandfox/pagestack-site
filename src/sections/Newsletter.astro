@@ -3,6 +3,7 @@
 // NEWSLETTER_WEBHOOK_URL if set (Mailchimp, Kit, Buttondown via Zapier or Make), else by email.
 // Set to "The PageStack course" (list: course), sign-ups go to Stack instead (src/lib/course.ts).
 import type { Node, EditCtx } from '@pirateandfox/pagestack/runtime';
+import { i18n, localeOf, translator } from '../i18n';
 import { fieldAttrs } from '@pirateandfox/pagestack/runtime';
 import Sec from './Sec.astro';
 import siteFile from '../data/site.json';
@@ -10,6 +11,8 @@ import { liveGlobal } from '@pirateandfox/pagestack/live';
 const site = await liveGlobal('site', siteFile); // the saved file in the editor, the imported one in the build
 interface Props { node: Node; edit?: EditCtx }
 const { node, edit } = Astro.props;
+const w = translator(Astro.locals);
+const next = await i18n.url('/thanks/', localeOf(Astro.locals));
 const s = node.settings;
 const id = `nl-${node.id}`;
 const course = s.list === 'course';
@@ -26,15 +29,15 @@ const turnstile = (site as any).turnstileSiteKey && !edit;
         <input type="hidden" name="_kind" value={course ? 'course' : 'newsletter'} />
         <input type="hidden" name="_form" value={course ? 'PageStack course' : 'Newsletter'} />
         <input type="hidden" name="_page" value={Astro.url.pathname} />
-        <input type="hidden" name="_next" value="/thanks/" />
+        <input type="hidden" name="_next" value={next} />
         <input type="hidden" name="_email" value="email" />
         <input type="hidden" name="_labels" value={JSON.stringify({ first_name: 'First name', email: 'Email' })} />
         <input type="hidden" name="_t" value="" />
-        <div class="form__hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website_url" tabindex="-1" autocomplete="off" /></label></div>
-        {s.name && <><label class="sr-only" for={`${id}-n`}>First name</label><input id={`${id}-n`} name="first_name" autocomplete="given-name" placeholder="First name" maxlength="100" /></>}
-        <label class="sr-only" for={`${id}-e`}>Email address</label>
+        <div class="form__hp" aria-hidden="true"><label>{w('Leave this empty')} <input type="text" name="website_url" tabindex="-1" autocomplete="off" /></label></div>
+        {s.name && <><label class="sr-only" for={`${id}-n`}>{w('First name')}</label><input id={`${id}-n`} name="first_name" autocomplete="given-name" placeholder={w('First name')} maxlength="100" /></>}
+        <label class="sr-only" for={`${id}-e`}>{w('Email address')}</label>
         <input id={`${id}-e`} type="email" name="email" required autocomplete="email" placeholder={s.placeholder || 'you@example.com'} maxlength="254" />
-        <button class="btn" type="submit">{s.button || 'Subscribe'}</button>
+        <button class="btn" type="submit">{s.button || w('Subscribe')}</button>
         {turnstile && <div class="cf-turnstile" data-sitekey={(site as any).turnstileSiteKey} data-size="flexible"></div>}
         <p class="form__status" role="status" aria-live="polite"></p>
       </form>

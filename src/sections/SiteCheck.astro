@@ -4,6 +4,7 @@
 // a quote by hand. Everything the visitor reads around the result is editable here; the result
 // itself comes from the check.
 import type { Node, EditCtx } from '@pirateandfox/pagestack/runtime';
+import { translator } from '../i18n';
 import { fieldAttrs } from '@pirateandfox/pagestack/runtime';
 import Sec from './Sec.astro';
 import SecHead from './SecHead.astro';
@@ -12,6 +13,7 @@ import { liveGlobal } from '@pirateandfox/pagestack/live';
 const site = await liveGlobal('site', siteFile);
 interface Props { node: Node; edit?: EditCtx }
 const { node, edit } = Astro.props;
+const w = translator(Astro.locals);
 const s = node.settings;
 const id = `check-${node.id}`;
 const turnstile = (site as any).turnstileSiteKey && !edit;
@@ -20,7 +22,7 @@ const texts = {
   notFit: s.notFitText || '',
   quote: s.quoteText || '',
   notWp: s.notWordpressText || '',
-  start: s.startLabel || 'Start my move',
+  start: s.startLabel || w('Start my move'),
   startHref: s.startHref || '',
   monthly: s.webmasterText || '',
 };
@@ -28,19 +30,19 @@ const texts = {
 <Sec node={node} edit={edit} class="sitecheck" width="narrow">
   <SecHead s={s} edit={edit} center />
   <form class="form check__form" id={id} data-site-check novalidate>
-    <div class="form__hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website_url" tabindex="-1" autocomplete="off" /></label></div>
+    <div class="form__hp" aria-hidden="true"><label>{w('Leave this empty')} <input type="text" name="website_url" tabindex="-1" autocomplete="off" /></label></div>
     <div class="field">
-      <label for={`${id}-url`}>Your WordPress site</label>
+      <label for={`${id}-url`}>{w('Your WordPress site')}</label>
       <input id={`${id}-url`} name="url" required inputmode="url" autocomplete="url" placeholder="yoursite.com" maxlength="300" />
     </div>
     <div class="check__row">
-      <div class="field"><label for={`${id}-name`}>Your name</label><input id={`${id}-name`} name="name" autocomplete="name" maxlength="120" /></div>
-      <div class="field"><label for={`${id}-email`}>Email, for your results</label><input id={`${id}-email`} name="email" type="email" required autocomplete="email" maxlength="200" /></div>
+      <div class="field"><label for={`${id}-name`}>{w('Your name')}</label><input id={`${id}-name`} name="name" autocomplete="name" maxlength="120" /></div>
+      <div class="field"><label for={`${id}-email`}>{w('Email, for your results')}</label><input id={`${id}-email`} name="email" type="email" required autocomplete="email" maxlength="200" /></div>
     </div>
     {turnstile && <div class="cf-turnstile" data-sitekey={(site as any).turnstileSiteKey}></div>}
     {(s.notice || edit) && <div class="form__notice rich muted" {...fieldAttrs(edit, 'notice', 'richtext')} set:html={s.notice ?? ''} />}
     <div class="form__foot">
-      <button class="btn" type="submit" {...fieldAttrs(edit, 'button', 'text')}>{s.button || 'Check my site'}</button>
+      <button class="btn" type="submit" {...fieldAttrs(edit, 'button', 'text')}>{s.button || w('Check my site')}</button>
       <p class="form__status" role="status" aria-live="polite"></p>
     </div>
   </form>

@@ -1,0 +1,480 @@
+{
+  "strings": {
+    "@title": {
+      "text": "Startseite",
+      "source": "Home"
+    },
+    "@description": {
+      "text": "PageStack gibt deiner Astro-Website einen visuellen Block-Editor. Jedes Speichern ist ein Git-Commit, die öffentliche Website bleibt statisch, und du musst kein CMS betreiben. Kostenlos und Open Source.",
+      "source": "PageStack adds a visual block editor to your Astro site. Saves are git commits, the public site stays static, and there's no CMS to run. Free and open source."
+    },
+    "hero.title": {
+      "text": "Lass andere an die Website.<br><em>Sie bleibt in deinem Repo.</em>",
+      "source": "Let them edit the site.<br><em>Keep it in your repo.</em>"
+    },
+    "hero.eyebrow": {
+      "text": "Kostenlos und Open Source · MIT · für Astro",
+      "source": "Free and open source · MIT · for Astro"
+    },
+    "hero.text": {
+      "text": "<p>PageStack gibt deiner Astro-Website einen visuellen Editor. Man klickt auf die echte Seite und tippt. Jedes Speichern ist ein Git-Commit, die öffentliche Website bleibt komplett statisch, und es gibt kein CMS, das Geld oder Pflege kostet.</p>",
+      "source": "<p>PageStack adds a visual editor to your Astro site. People click the real page and type. Every save is a git commit, the public site stays fully static, and there's no CMS to pay for or babysit.</p>"
+    },
+    "hb1.label": {
+      "text": "Zum Gratis-Kurs",
+      "source": "Take the free course"
+    },
+    "hb2.label": {
+      "text": "WordPress-Website umziehen lassen",
+      "source": "Move my WordPress site for me"
+    },
+    "st1.title": {
+      "text": "Klicken. Tippen. Mehr musst du nicht lernen.",
+      "source": "Click it. Type. That's the whole lesson."
+    },
+    "st1.eyebrow": {
+      "text": "Direkt auf der Seite",
+      "source": "Edit on the page"
+    },
+    "st1.text": {
+      "text": "<p>Die Vorschau im Editor <em>ist</em> deine Website, gerendert von deinen eigenen Astro-Komponenten. Klick auf eine Überschrift und schreib sie um. Klick auf ein Bild und tausch es aus. Keine Formulare, die mit der Seite nichts zu tun haben, und kein Rätselraten, wie es live aussieht.</p>",
+      "source": "<p>The editor's preview <em>is</em> your site, drawn by your own Astro components. Click a heading and type over it. Click a picture to swap it. No forms that look nothing like the page, and no guessing what it will look like when it's live.</p>"
+    },
+    "st2.title": {
+      "text": "Abschnitt einfügen. Hinziehen, wo er hingehört.",
+      "source": "Add a section. Drag it where it belongs."
+    },
+    "st2.eyebrow": {
+      "text": "Mit Blöcken bauen",
+      "source": "Build with blocks"
+    },
+    "st2.text": {
+      "text": "<p>Drück <kbd>+</kbd> oder tippe <kbd>/</kbd> und wähle aus deiner eigenen Block-Bibliothek: die Abschnitte, die du gestaltet hast, mit genau den Optionen, die du freigibst. Umsortiert wird in der List View. Wer den Block-Editor von WordPress kennt, kann das schon.</p>",
+      "source": "<p>Press <kbd>+</kbd> or type <kbd>/</kbd> and choose from your own block library: the sections you designed, with only the options you chose to offer. Rearrange in List View. If you've used the WordPress block editor, you already know how.</p>"
+    },
+    "st3.title": {
+      "text": "Jede Seite ist eine Datei in deinem Repo.",
+      "source": "Every page is a file in your repo."
+    },
+    "st3.eyebrow": {
+      "text": "Inhalte sind nur Dateien",
+      "source": "Content is just files"
+    },
+    "st3.text": {
+      "text": "<p>Seiten sind JSON, Beiträge sind Markdown, Bilder sind Bilder. Nichts liegt in einer Datenbank, die du hosten, sichern, migrieren oder bezahlen musst. Der Editor und dein Code-Review lesen dieselben Dateien.</p>",
+      "source": "<p>Pages are JSON, posts are Markdown, images are images. Nothing lives in a database you have to host, back up, migrate or pay for. The editor and your code review read the same files.</p>"
+    },
+    "st4.title": {
+      "text": "Save drücken. Commit bekommen.",
+      "source": "Press Save. Get a commit."
+    },
+    "st4.eyebrow": {
+      "text": "Speichern heißt committen",
+      "source": "Save is a commit"
+    },
+    "st4.text": {
+      "text": "<p>Jedes Speichern ist ein Git-Commit mit dem Namen der Person, die es war, direkt neben der Arbeit deiner Entwickler. <code>git log</code> ist dein Versionsverlauf, <code>git revert</code> dein Rückgängig, und nichts ändert sich hinter deinem Rücken.</p>",
+      "source": "<p>Every save is one git commit with the editor's name on it, right alongside your developers' work. <code>git log</code> is your revision history, <code>git revert</code> is your undo, and nothing changes behind your back.</p>"
+    },
+    "st5.title": {
+      "text": "Ein Dutzend Änderungen. Ein Build. Ein Button.",
+      "source": "A dozen edits. One build. One button."
+    },
+    "st5.eyebrow": {
+      "text": "Erst Staging, dann live",
+      "source": "Stage, then publish"
+    },
+    "st5.text": {
+      "text": "<p>Gespeichertes kann auf einem Staging-Branch landen, wo es alle prüfen können, bevor es live geht. Wenn alles passt, bringt <b>Publish changes</b> das Ganze in einem Schritt auf die öffentliche Website: ein Deploy, nicht einer pro Tippfehler.</p>",
+      "source": "<p>Saves can land on a staging branch, so anyone can check them before they go live. When it's right, <b>Publish changes</b> sends the lot to the public site in one step: one deploy, not one per typo.</p>"
+    },
+    "st6.title": {
+      "text": "Deine Besucher laden null Editor-Code.",
+      "source": "Your visitors download zero editor code."
+    },
+    "st6.eyebrow": {
+      "text": "Statisch bleibt statisch",
+      "source": "Static stays static"
+    },
+    "st6.text": {
+      "text": "<p>Die öffentliche Website ist ein ganz normaler <code>astro build</code>. Der Editor ist ein eigenes kleines Deployment, das nur existiert, wenn du mit <code>EDITOR=1</code> baust. Gleiches Tempo, gleiches Hosting, gleiche Rechnung wie vorher.</p>",
+      "source": "<p>The public site is a plain <code>astro build</code>. The editor is a separate small deployment that only exists when you build it with <code>EDITOR=1</code>. Same speed, same hosting, same bill as before you added it.</p>"
+    },
+    "st7.title": {
+      "text": "Keine Passwörter. Keine Nutzerdatenbank.",
+      "source": "No passwords. No user database."
+    },
+    "st7.eyebrow": {
+      "text": "Anmeldung per Passkey",
+      "source": "Passkey sign-in"
+    },
+    "st7.text": {
+      "text": "<p>Man meldet sich mit Touch ID, Face ID, Windows Hello oder einem Sicherheitsschlüssel an. Neue Leute lädst du per Einmal-Link ein. Es gibt keine Passwörter, die durchsickern könnten, und keine Nutzertabelle, die du schützen musst.</p>",
+      "source": "<p>Editors sign in with Touch ID, Face ID, Windows Hello or a security key. You invite someone with a single-use link. There are no passwords to leak and no accounts table to protect.</p>"
+    },
+    "course.title": {
+      "text": "Lern PageStack in fünf kurzen Lektionen.",
+      "source": "Learn PageStack in five short lessons."
+    },
+    "course.text": {
+      "text": "<p>Ein kostenloser E-Mail-Kurs für Entwickler, auf Englisch. Alle paar Tage eine Lektion: wie PageStack funktioniert, eine Website aufsetzen, Inhalte übernehmen, deployen und an Kunden übergeben.</p>",
+      "source": "<p>A free email course for developers. One lesson every couple of days: how PageStack works, setting up a site, moving content in, deploying, and handing it to a client.</p>"
+    },
+    "course.button": {
+      "text": "Lektion 1 schicken",
+      "source": "Send me lesson 1"
+    },
+    "course.success": {
+      "text": "<p><strong>Du bist dabei.</strong> Lektion 1 ist unterwegs. Wenn sie in ein paar Minuten nicht im Posteingang liegt, schau im Spam-Ordner nach.</p>",
+      "source": "<p><strong>You're in.</strong> Lesson 1 is on its way. If it isn't in your inbox in a few minutes, check your spam folder.</p>"
+    },
+    "course.notice": {
+      "text": "<p>Fünf E-Mails, dann ist Schluss. Abmelden geht jederzeit.</p>",
+      "source": "<p>Five emails, then it stops. Unsubscribe any time.</p>"
+    },
+    "compare.title": {
+      "text": "Alles, was ein CMS deiner Redaktion gibt. Nichts von dem, was es dich kostet.",
+      "source": "Everything a CMS gives your editors. None of what it costs you."
+    },
+    "compare.eyebrow": {
+      "text": "Warum PageStack",
+      "source": "Why PageStack"
+    },
+    "compare.intro": {
+      "text": "<p>Gehostete CMS unterscheiden sich. Das hier ist der typische Fall, kein bestimmtes Produkt.</p>",
+      "source": "<p>Hosted CMSs vary, so this is the typical case, not any one product.</p>"
+    },
+    "compare.col1": {
+      "text": "PageStack",
+      "source": "PageStack"
+    },
+    "compare.col2": {
+      "text": "Ein typisches gehostetes CMS",
+      "source": "A typical hosted CMS"
+    },
+    "compare.col3": {
+      "text": "Dateien von Hand bearbeiten",
+      "source": "Editing files by hand"
+    },
+    "cr1.label": {
+      "text": "Auf der echten Seite bearbeiten, mit deinen eigenen Komponenten",
+      "source": "Edit on the real page, with your own components"
+    },
+    "cr1.c1": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "cr1.c2": {
+      "text": "Manchmal, oft gegen Aufpreis",
+      "source": "Sometimes, often a paid extra"
+    },
+    "cr1.c3": {
+      "text": "no",
+      "source": "no"
+    },
+    "cr2.label": {
+      "text": "Inhalte liegen in deinem Repo",
+      "source": "Content lives in your repo"
+    },
+    "cr2.c1": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "cr2.c2": {
+      "text": "no",
+      "source": "no"
+    },
+    "cr2.c3": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "cr3.label": {
+      "text": "Jede Änderung ist ein Git-Commit, den du prüfen oder zurücknehmen kannst",
+      "source": "Every change is a git commit you can review or revert"
+    },
+    "cr3.c1": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "cr3.c2": {
+      "text": "no",
+      "source": "no"
+    },
+    "cr3.c3": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "cr4.label": {
+      "text": "Kein zusätzlicher Dienst, keine Datenbank, keine Monatsgebühr",
+      "source": "No extra service, database or monthly fee"
+    },
+    "cr4.c1": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "cr4.c2": {
+      "text": "no",
+      "source": "no"
+    },
+    "cr4.c3": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "cr5.label": {
+      "text": "Öffentliche Website bleibt komplett statisch",
+      "source": "Public site stays fully static"
+    },
+    "cr5.c1": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "cr5.c2": {
+      "text": "Kommt aufs Setup an",
+      "source": "Depends on the setup"
+    },
+    "cr5.c3": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "cr6.label": {
+      "text": "Auch ohne Programmierkenntnisse sicher zu bedienen",
+      "source": "Non-developers can do it safely"
+    },
+    "cr6.c1": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "cr6.c2": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "cr6.c3": {
+      "text": "no",
+      "source": "no"
+    },
+    "cr7.label": {
+      "text": "Anmeldung ohne Passwort",
+      "source": "Sign-in without passwords"
+    },
+    "cr7.c1": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "cr7.c2": {
+      "text": "Meist mit Passwort",
+      "source": "Usually passwords"
+    },
+    "cr7.c3": {
+      "text": "no",
+      "source": "no"
+    },
+    "start.title": {
+      "text": "In zwei Minuten startklar.",
+      "source": "Up and running in two minutes."
+    },
+    "start.eyebrow": {
+      "text": "Loslegen",
+      "source": "Get started"
+    },
+    "start.note": {
+      "text": "<p>Du hast schon eine Astro-Website? Führ <code>npm install @pirateandfox/pagestack@beta --save-exact</code> aus und folge der <a href=\"/docs/start/install/\">Installationsanleitung</a>. PageStack ist in der Beta, also leg dich auf die exakte Version fest.</p>",
+      "source": "<p>Already have an Astro site? Run <code>npm install @pirateandfox/pagestack@beta --save-exact</code> and follow the <a href=\"/docs/start/install/\">install guide</a>. PageStack is in beta, so pin the exact version.</p>"
+    },
+    "qs1.title": {
+      "text": "Mit dem Starter beginnen",
+      "source": "Start from the starter"
+    },
+    "qs1.text": {
+      "text": "<p>Eine kleine Astro-Website mit mehr als dreißig Blöcken, drei Themes, Formularen, Journal und Veranstaltungen, alles sofort bearbeitbar.</p>",
+      "source": "<p>A small Astro site with more than thirty blocks, three themes, forms, a journal and events, all ready to edit.</p>"
+    },
+    "qs1.code": {
+      "text": "git clone https://github.com/pirateandfox/pagestack-starter my-site\ncd my-site && npm install",
+      "source": "git clone https://github.com/pirateandfox/pagestack-starter my-site\ncd my-site && npm install"
+    },
+    "qs2.title": {
+      "text": "Editor öffnen",
+      "source": "Open the editor"
+    },
+    "qs2.text": {
+      "text": "<p>Dann geh auf <b>localhost:4321/edit</b>. In der Entwicklung wird direkt in deine Dateien gespeichert, <code>git diff</code> zeigt also genau, was sich geändert hat.</p>",
+      "source": "<p>Then go to <b>localhost:4321/edit</b>. In development, saves go straight into your files, so <code>git diff</code> shows exactly what changed.</p>"
+    },
+    "qs2.code": {
+      "text": "npm run dev:editor",
+      "source": "npm run dev:editor"
+    },
+    "qs3.title": {
+      "text": "Kostenlos online stellen",
+      "source": "Put it online, free"
+    },
+    "qs3.text": {
+      "text": "<p>Oder du überspringst die ersten zwei Schritte: <a href=\"https://deploy.workers.cloudflare.com/?url=https://github.com/pirateandfox/pagestack-starter\"><b>Deploy to Cloudflare</b></a> legt den Starter kostenlos in deinen eigenen GitHub- und Cloudflare-Konten an. Öffne <b>/edit</b> unter der Adresse, die du bekommst, und klick auf <b>Connect GitHub</b>. <a href=\"/docs/live/overview/\">Die Go-live-Anleitung</a> führt dich durch alles.</p>",
+      "source": "<p>Or skip the first two steps: <a href=\"https://deploy.workers.cloudflare.com/?url=https://github.com/pirateandfox/pagestack-starter\"><b>Deploy to Cloudflare</b></a> puts the starter in your own GitHub and Cloudflare accounts, free. Open <b>/edit</b> on the address it gives you and press <b>Connect GitHub</b>. <a href=\"/docs/live/overview/\">The go-live guide</a> walks you through it.</p>"
+    },
+    "wp-band.title": {
+      "text": "Fang neu an oder zieh mit deiner Website um.",
+      "source": "Start a new site, or move the one you have."
+    },
+    "wp-band.eyebrow": {
+      "text": "Zwei Wege",
+      "source": "Two ways in"
+    },
+    "wb1.title": {
+      "text": "Neue Website: kostenlos",
+      "source": "Start a new site: free"
+    },
+    "wb1.text": {
+      "text": "<p>Deploy to Cloudflare legt den Starter in wenigen Minuten in deinen eigenen kostenlosen GitHub- und Cloudflare-Konten an. Öffne <b>/edit</b> unter der Adresse, die du bekommst, verbinde GitHub und leg los. Dauerhaft kostenlos.</p>",
+      "source": "<p>Deploy to Cloudflare puts the starter in your own free GitHub and Cloudflare accounts in a few minutes. Open <b>/edit</b> on the address it gives you, connect GitHub and start editing. Free for good.</p>"
+    },
+    "wb2.title": {
+      "text": "WordPress-Website umziehen",
+      "source": "Move your WordPress site"
+    },
+    "wb2.text": {
+      "text": "<p>Wir übernehmen den Umzug, und du gibst vorher eine Vorschau frei. Dann hast du die Wahl: Wir kümmern uns für $39 im Monat um alles, die Website läuft für $29 im Monat in deinen eigenen kostenlosen Konten, oder du nimmst nur den Umzug ab $300. Bei beiden Tarifen ist der Umzug gratis. Lass deine Website vorher kostenlos prüfen.</p>",
+      "source": "<p>We move it for you and you approve a preview first. Then choose: we look after everything for $39 a month, it runs on your own free accounts for $29 a month, or just the move from $300. The move is free with either plan. Check your site free first.</p>"
+    },
+    "built-with.title": {
+      "text": "Ganz neu und schon auf echten Websites im Einsatz.",
+      "source": "Brand new, and already running real sites."
+    },
+    "built-with.eyebrow": {
+      "text": "Gebaut mit PageStack",
+      "source": "Built with PageStack"
+    },
+    "built-with.intro": {
+      "text": "<p>PageStack ist neu, deshalb ist die Liste noch kurz. Du hast etwas damit gebaut? <a href=\"/submit/\">Trag deine Website ein</a> und sei unter den Ersten.</p>",
+      "source": "<p>PageStack is new, so this list is short for now. Built something with it? <a href=\"/submit/\">Add your site</a> and be one of the first.</p>"
+    },
+    "sw1.name": {
+      "text": "Sentiosonics",
+      "source": "Sentiosonics"
+    },
+    "sw1.image.alt": {
+      "text": "Die Startseite von Sentiosonics",
+      "source": "The Sentiosonics home page"
+    },
+    "sw1.text": {
+      "text": "<p>Forschung zu Klang und Bewusstsein: Artikel, bewertete Studien und Presse-Checks, geschrieben und gepflegt vom eigenen Team.</p>",
+      "source": "<p>Research on sound and consciousness: articles, graded studies and press checks, written and edited by its team.</p>"
+    },
+    "sw2.name": {
+      "text": "Indivisible Falmouth",
+      "source": "Indivisible Falmouth"
+    },
+    "sw2.image.alt": {
+      "text": "Die Startseite von Indivisible Falmouth",
+      "source": "The Indivisible Falmouth home page"
+    },
+    "sw2.text": {
+      "text": "<p>Die Website einer Bürgergruppe, umgezogen von WordPress: Veranstaltungen, Kundgebungen und Anmeldungen, von Freiwilligen aktuell gehalten.</p>",
+      "source": "<p>A community group's site, moved off WordPress: events, rallies and sign-ups, kept up to date by volunteers.</p>"
+    },
+    "sw3.name": {
+      "text": "PageStack",
+      "source": "PageStack"
+    },
+    "sw3.image.alt": {
+      "text": "Die Startseite dieser Website",
+      "source": "This site's home page"
+    },
+    "sw3.text": {
+      "text": "<p>Diese Website. Jeder Abschnitt auf dieser Seite ist ein PageStack-Block, den du im Editor bearbeiten kannst, die Scroll-Story eingeschlossen.</p>",
+      "source": "<p>This site. Every section on this page is a PageStack block you can edit in the editor, scroll story included.</p>"
+    },
+    "sw4.name": {
+      "text": "Meridian",
+      "source": "Meridian"
+    },
+    "sw4.image.alt": {
+      "text": "Die Demo-Website Meridian",
+      "source": "The Meridian demo site"
+    },
+    "sw4.text": {
+      "text": "<p>Die Demo des Starters: ein erfundenes Architekturbüro, das jeden Block und jedes Theme zeigt.</p>",
+      "source": "<p>The starter's demo: an invented architecture studio that shows off every block and theme.</p>"
+    },
+    "faq.title": {
+      "text": "Häufige Fragen",
+      "source": "Questions people ask"
+    },
+    "fq1.question": {
+      "text": "Ist das wirklich kostenlos?",
+      "source": "Is it really free?"
+    },
+    "fq1.answer": {
+      "text": "<p>Ja. PageStack ist Open Source unter der MIT-Lizenz. Es gibt keine Bezahlversion und keinen gehosteten Dienst: Es läuft auf deinem eigenen Hosting, mit deinem eigenen Repo.</p>",
+      "source": "<p>Yes. PageStack is open source under the MIT licence. There's no paid tier and no hosted service: it runs on your own hosting, against your own repo.</p>"
+    },
+    "fq2.question": {
+      "text": "Für wen ist es gedacht?",
+      "source": "Who is it for?"
+    },
+    "fq2.answer": {
+      "text": "<p>Für Entwickler, die Astro-Websites für Kunden, Teams oder sich selbst bauen und möchten, dass die Leute, die die Texte schreiben, sie auch ändern können, ohne ein Ticket aufzumachen.</p>",
+      "source": "<p>Developers who build Astro sites for clients, teams or themselves, and want the people who write the words to be able to change them without filing a ticket.</p>"
+    },
+    "fq3.question": {
+      "text": "Funktioniert es mit meiner bestehenden Astro-Website?",
+      "source": "Does it work with my existing Astro site?"
+    },
+    "fq3.answer": {
+      "text": "<p>Ja, wenn sich deine Seiten aus Daten rendern lassen. Du beschreibst deine Abschnitte mit einem Schema und sagst PageStack, welche Komponente eine Seite rendert. Der Editor nutzt dann deine eigenen Komponenten für die Vorschau. Markdown-Collections, etwa ein Blog, werden an Ort und Stelle bearbeitet.</p>",
+      "source": "<p>Yes, if your pages can be drawn from data. You describe your sections with a schema and point PageStack at the component that renders a page, and the editor uses your own components for its preview. Markdown collections, like a blog, are edited in place.</p>"
+    },
+    "fq4.question": {
+      "text": "Wo liegen meine Inhalte?",
+      "source": "Where is my content stored?"
+    },
+    "fq4.answer": {
+      "text": "<p>In deinem Git-Repo, als Dateien: Seiten sind JSON, Beiträge sind Markdown, Bilder kommen nach <code>public/</code>. Eine Datenbank gibt es nicht. Wenn du PageStack nicht mehr nutzt, sind deine Inhalte schon da, wo sie hingehören.</p>",
+      "source": "<p>In your Git repo, as files: pages are JSON, posts are Markdown, images go in <code>public/</code>. There's no database. If you stop using PageStack, your content is already where it needs to be.</p>"
+    },
+    "fq5.question": {
+      "text": "Was braucht der Editor zum Laufen?",
+      "source": "What does the editor need to run?"
+    },
+    "fq5.answer": {
+      "text": "<p>Einen Cloudflare Worker oder einen beliebigen Node-Host, dazu ein GitHub-Token mit <i>Contents: read and write</i> für genau dieses Repo. Das Token verlässt nie den Server.</p>",
+      "source": "<p>A Cloudflare Worker or any Node host, plus a GitHub token with <i>Contents: read and write</i> on the one repo. The token never leaves the server.</p>"
+    },
+    "fq6.question": {
+      "text": "Kann beim Bearbeiten etwas kaputtgehen?",
+      "source": "Can the people editing break the site?"
+    },
+    "fq6.answer": {
+      "text": "<p>Es stehen nur die Blöcke und Optionen zur Verfügung, die du freigibst, also hält das Design. Und jedes Speichern ist ein Commit, jede Änderung lässt sich also prüfen und zurücknehmen.</p>",
+      "source": "<p>They can only use the blocks and options you give them, so the design holds. And every save is a commit, so any change can be reviewed and undone.</p>"
+    },
+    "fq7.question": {
+      "text": "Ist es reif für die Produktion?",
+      "source": "Is it ready for production?"
+    },
+    "fq7.answer": {
+      "text": "<p>Es ist in der Beta (<code>0.1.0-beta</code>). Es läuft heute schon auf echten Websites, aber die API kann sich zwischen Betas noch ändern. Leg dich also auf eine exakte Version fest und lies vor dem Upgrade das Changelog.</p>",
+      "source": "<p>It's in beta (<code>0.1.0-beta</code>). It runs real sites today, but the API can still change between betas, so pin an exact version and read the changelog when you upgrade.</p>"
+    },
+    "close.title": {
+      "text": "In zwei Minuten zur Website, die andere bearbeiten können.",
+      "source": "Two minutes to a site people can edit."
+    },
+    "close.text": {
+      "text": "<p>Lern es im kostenlosen Kurs mit fünf Lektionen oder fang mit dem Starter an: mehr als dreißig Blöcke und drei Themes.</p>",
+      "source": "<p>Learn it with the free five-lesson course, or start from the starter: more than thirty blocks and three themes.</p>"
+    },
+    "cb1.label": {
+      "text": "Zum Gratis-Kurs",
+      "source": "Take the free course"
+    },
+    "cb2.label": {
+      "text": "Doku lesen",
+      "source": "Read the docs"
+    },
+    "cb3.label": {
+      "text": "Du kommst von WordPress? Wir machen den Umzug",
+      "source": "Moving from WordPress? We'll do it for you"
+    }
+  }
+}

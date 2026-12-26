@@ -1,0 +1,56 @@
+{
+  "strings": {
+    "@title": {
+      "text": "サイトを登録",
+      "source": "Add your site"
+    },
+    "@description": {
+      "text": "PageStackで何か作りましたか？PageStackで作られたサイトのリストに登録しましょう。",
+      "source": "Built something with PageStack? Add it to the list of sites built with it."
+    },
+    "submit.title": {
+      "text": "サイトをリストに登録",
+      "source": "Add your site to the list"
+    },
+    "submit.intro": {
+      "text": "<p>PageStackで何か作りましたか？ぜひ教えてください。拝見したうえで、ご了承をいただければ<a href=\"/#built-with\">PageStackで作られたサイト</a>のリストに掲載します。</p>",
+      "source": "<p>Built something with PageStack? Tell us about it. We'll take a look and, with your OK, add it to the <a href=\"/#built-with\">Built with PageStack</a> list.</p>"
+    },
+    "submit.button": {
+      "text": "送信",
+      "source": "Send it"
+    },
+    "submit.success": {
+      "text": "<p>ありがとうございます。サイトを拝見し、折り返し英語でご連絡します。</p>",
+      "source": "<p>Thank you! We'll take a look and get back to you.</p>"
+    },
+    "submit.notice": {
+      "text": "<p>ご記入の情報は、サイトに関するご返信にのみ使用します。</p>",
+      "source": "<p>We only use your details to reply about your site.</p>"
+    },
+    "ff1.label": {
+      "text": "サイトのアドレス",
+      "source": "Site address"
+    },
+    "ff1.placeholder": {
+      "text": "https://",
+      "source": "https://"
+    },
+    "ff2.label": {
+      "text": "お名前",
+      "source": "Your name"
+    },
+    "ff3.label": {
+      "text": "メールアドレス",
+      "source": "Email"
+    },
+    "ff4.label": {
+      "text": "どんなサイトで、誰が編集していますか？",
+      "source": "What is it, and who edits it?"
+    },
+    "ff5.label": {
+      "text": "このページにスクリーンショットを掲載してもかまいません",
+      "source": "You can show a screenshot of it on this page"
+    }
+  }
+}

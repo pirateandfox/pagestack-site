@@ -1,12 +1,14 @@
 ---
 // Numbered steps, each with a command in a terminal box and a Copy button (src/scripts/site-extra.ts).
 import type { Node, EditCtx } from '@pirateandfox/pagestack/runtime';
+import { translator } from '../i18n';
 import { child, fieldAttrs, nodeAttrs } from '@pirateandfox/pagestack/runtime';
 import Sec from './Sec.astro';
 import SecHead from './SecHead.astro';
 import '../styles/site.css';
 interface Props { node: Node; edit?: EditCtx }
 const { node, edit } = Astro.props;
+const w = translator(Astro.locals);
 const s = node.settings;
 const has = (v: unknown) => typeof v === 'string' && v.replace(/<[^>]*>/g, '').trim() !== '';
 ---
@@ -21,7 +23,7 @@ const has = (v: unknown) => typeof v === 'string' && v.replace(/<[^>]*>/g, '').t
         {t.code && (
           <div class="term">
             <pre><code>{t.code}</code></pre>
-            <button type="button" class="term__copy" data-copy>Copy</button>
+            <button type="button" class="term__copy" data-copy>{w('Copy')}</button>
           </div>
         )}
       </li>

@@ -1,0 +1,72 @@
+{
+  "strings": {
+    "@title": {
+      "text": "C’est réservé",
+      "source": "You're booked in"
+    },
+    "@description": {
+      "text": "Merci d’avoir réservé votre migration vers PageStack. Voici la suite.",
+      "source": "Thanks for booking your move to PageStack. Here's what happens next."
+    },
+    "booked-head.title": {
+      "text": "C’est réservé.",
+      "source": "You're booked in."
+    },
+    "booked-head.eyebrow": {
+      "text": "Paiement reçu",
+      "source": "Payment received"
+    },
+    "booked-head.intro": {
+      "text": "<p>Merci ! Nous avons commencé à travailler sur votre site, et nous vous avons envoyé la suite par e-mail. Vous n’avez rien à faire avant de recevoir votre aperçu.</p>",
+      "source": "<p>Thank you! We've started on your site, and we've emailed you what happens next. You don't need to do anything until your preview arrives.</p>"
+    },
+    "booked-steps.title": {
+      "text": "La suite",
+      "source": "What happens next"
+    },
+    "booked-s1.title": {
+      "text": "Nous construisons votre nouveau site",
+      "source": "We build your new site"
+    },
+    "booked-s1.text": {
+      "text": "<p>Toutes les pages et tous les articles, vos images, vos formulaires et vos commentaires, aux mêmes adresses. Sous une semaine, vous recevez par e-mail un lien d’aperçu privé.</p>",
+      "source": "<p>Every page and post, your images, your forms and your comments, at the same addresses. Within a week we email you a private preview link.</p>"
+    },
+    "booked-s2.title": {
+      "text": "Vous examinez l’aperçu",
+      "source": "You review the preview"
+    },
+    "booked-s2.text": {
+      "text": "<p>Parcourez-le et comparez-le à votre site actuel. Répondez en indiquant ce que vous voulez changer, ou simplement « approuvé ». Rien ne change sur votre site en ligne tant que vous n’avez pas validé.</p>",
+      "source": "<p>Click around and compare it with your current site. Reply with anything you'd like changed, or just \"approved\". Nothing changes on your live site until you approve.</p>"
+    },
+    "booked-s3.title": {
+      "text": "Nous envoyons les instructions pour votre domaine",
+      "source": "We send instructions for your domain"
+    },
+    "booked-s3.text": {
+      "text": "<p>Elles sont rédigées pour le prestataire où votre domaine est enregistré. Avant que vous ne changiez quoi que ce soit, nous recopions vos réglages e-mail et nous les vérifions, pour que votre messagerie continue de fonctionner.</p>",
+      "source": "<p>Written for the company your domain is registered with. Before you change anything, we copy your email settings across and check them, so your email keeps working.</p>"
+    },
+    "booked-s4.title": {
+      "text": "Vous êtes en ligne",
+      "source": "You're live"
+    },
+    "booked-s4.text": {
+      "text": "<p>Votre site bascule sur PageStack. Dès lors, vous le modifiez vous-même sur la page ou, avec une formule, vous nous écrivez ce que vous voulez changer.</p>",
+      "source": "<p>Your site switches over to PageStack. From then on it's yours to edit on the page, or, on a plan, you email us what you'd like changed.</p>"
+    },
+    "booked-h.text": {
+      "text": "Quelque chose à nous signaler ?",
+      "source": "Anything we should know?"
+    },
+    "booked-p.text": {
+      "text": "<p>Si quelque chose va bientôt changer sur votre site, comme de nouveaux tarifs, une nouvelle équipe ou une page à supprimer, répondez simplement à l’e-mail que nous vous avons envoyé et nous l’intégrerons. Les questions sont aussi les bienvenues.</p>",
+      "source": "<p>If something on your site is about to change, like new prices, new staff or a page you'd like gone, just reply to the email we've sent you and we'll build it in. Questions are welcome too.</p>"
+    },
+    "booked-b.label": {
+      "text": "Retour à l’accueil",
+      "source": "Back to the home page"
+    }
+  }
+}

@@ -10,10 +10,18 @@ import { bestOn, parseColor } from '../lib/contrast';
 import '../styles/base.css';
 import '../styles/blocks.css';
 import { liveGlobal } from '@pirateandfox/pagestack/live';
-const site = await liveGlobal('site', siteFile); // the saved file in the editor, the imported one in the build
+import LanguageHead from '@pirateandfox/pagestack/LanguageHead.astro';
+import LanguageSwitcher from '@pirateandfox/pagestack/LanguageSwitcher.astro';
+import type { Version } from '@pirateandfox/pagestack/i18n';
+import { clientWords, i18n, translator } from '../i18n';
+const { title, description, announcement = true, theme, locale = 'en', versions = [] } = Astro.props;
+const site = await i18n.global('site', siteFile, locale); // the saved file in the editor, the imported one in the build
 const settings = await liveGlobal('theme', settingsFile);
-interface Props { title: string; description?: string; announcement?: boolean; theme?: string }
-const { title, description, announcement = true, theme } = Astro.props;
+interface Props { title: string; description?: string; announcement?: boolean; theme?: string; locale?: string; versions?: Version[] }
+const t = translator({ lang: locale });
+const homeUrl = await i18n.url('/', locale);
+const isHome = title === 'Home' || versions.some((v) => v.current && v.url === homeUrl);
+const forScripts = clientWords(locale);
 const here = Astro.url.pathname.replace(/\/?$/, '/');
 const year = siteNow().getUTCFullYear();
 const themeName = theme || settings.theme || 'plain';
@@ -26,15 +34,16 @@ const vars = [
   safeColor(settings.accent) && !settings.accentInk && parseColor(settings.accent) && `--color-accent-ink: ${bestOn(settings.accent)};`,
   fonts && `--font-display: ${fonts.display}; --font-body: ${fonts.body}; --weight-display: ${fonts.weight};`,
 ].filter(Boolean).join(' ');
-const pageTitle = title === 'Home' ? `${site.name} — ${site.tagline}` : `${plainText(title)} — ${site.name}`;
+const pageTitle = isHome ? `${site.name} — ${site.tagline}` : `${plainText(title)} — ${site.name}`;
 ---
 <!doctype html>
-<html lang="en" data-tz={siteZone} data-corners={settings.corners || undefined} data-buttons={settings.buttons || undefined} data-spacing={settings.spacing || undefined}>
+<html lang={locale} dir={i18n.dir(locale)} data-tz={siteZone} data-corners={settings.corners || undefined} data-buttons={settings.buttons || undefined} data-spacing={settings.spacing || undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     {description && <meta name="description" content={description} />}
+    <LanguageHead versions={versions} main={i18n.locales.default} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -44,18 +53,24 @@ const pageTitle = title === 'Home' ? `${site.name} — ${site.tagline}` : `${pla
     <slot name="head" />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{t('Skip to content')}</a>
     {announcement && site.announcement && <p class="announce" set:html={site.announcement} />}
     <header class="header">
       <div class="wrap header__inner">
-        <a class="brand" href="/"><img src="/images/logo.svg" width="32" height="32" alt="" />{site.name}</a>
-        <nav class="nav" aria-label="Main">
+        <a class="brand" href={homeUrl}><img src="/images/logo.svg" width="32" height="32" alt="" />{site.name}</a>
+        <nav class="nav" aria-label={t('Main')}>
           {site.nav.map((l) => <a href={l.href} aria-current={here === l.href ? 'page' : undefined}>{l.label}</a>)}
         </nav>
         <a class="btn" href={site.ctaHref}>{site.ctaLabel}</a>
+        {versions.length > 1 && (
+          <details class="lang">
+            <summary aria-label={t('Language')}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg>{locale.split('-')[0].toUpperCase()}</summary>
+            <LanguageSwitcher versions={versions} label={t('Language')} class="lang__panel" />
+          </details>
+        )}
         <details class="menu">
-          <summary aria-label="Menu"><span></span><span></span><span></span></summary>
-          <nav class="menu__panel" aria-label="Main">
+          <summary aria-label={t('Menu')}><span></span><span></span><span></span></summary>
+          <nav class="menu__panel" aria-label={t('Main')}>
             {site.nav.map((l) => <a href={l.href}>{l.label}</a>)}
             <a class="btn" href={site.ctaHref}>{site.ctaLabel}</a>
           </nav>
@@ -66,14 +81,15 @@ const pageTitle = title === 'Home' ? `${site.name} — ${site.tagline}` : `${pla
     <footer class="footer">
       <div class="wrap">
         <div class="footer__grid">
-          <div class="footer__about"><a class="brand" href="/">{site.name}</a><p>{site.tagline}</p></div>
-          {site.address && <div><h2>Visit</h2><p>{site.address}</p></div>}
-          {(site.phone || site.email) && <div><h2>Contact</h2><ul>{site.phone && <li><a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a></li>}{site.email && <li><a href={`mailto:${site.email}`}>{site.email}</a></li>}</ul></div>}
-          {site.footerLinks.length > 0 && <div><h2>Elsewhere</h2><ul>{site.footerLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></div>}
+          <div class="footer__about"><a class="brand" href={homeUrl}>{site.name}</a><p>{site.tagline}</p></div>
+          {site.address && <div><h2>{t('Visit')}</h2><p>{site.address}</p></div>}
+          {(site.phone || site.email) && <div><h2>{t('Contact')}</h2><ul>{site.phone && <li><a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a></li>}{site.email && <li><a href={`mailto:${site.email}`}>{site.email}</a></li>}</ul></div>}
+          {site.footerLinks.length > 0 && <div><h2>{t('Elsewhere')}</h2><ul>{site.footerLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></div>}
         </div>
-        <div class="footer__base"><span>© {year} {site.name}</span><span>Built with PageStack</span></div>
+        <div class="footer__base"><span>© {year} {site.name}</span><span>{t('Built with PageStack')}</span></div>
       </div>
     </footer>
+    {forScripts && <script type="application/json" id="client-words" is:inline set:html={JSON.stringify(forScripts).replace(/</g, '\\u003c')} />}
     <script>import '../scripts/site.ts';</script>
   </body>
 </html>

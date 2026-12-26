@@ -151,7 +151,15 @@ html[data-buttons="square"] .btn { border-radius: 0; }
 .nav a { text-decoration: none; color: var(--color-muted); font-weight: 500; font-size: 0.95rem; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--color-ink); }
 .header .btn { min-height: 2.5rem; padding: 0.5em 1.1em; font-size: 0.9rem; }
-.menu { display: none; margin-left: auto; }
+.lang { position: relative; font-size: 0.9rem; font-weight: 500; }
+.lang > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.35rem; padding: 0.5rem 0; color: var(--color-muted); }
+.lang > summary::-webkit-details-marker { display: none; }
+.lang > summary:hover, .lang[open] > summary { color: var(--color-ink); }
+.lang__panel { position: absolute; right: 0; top: 100%; z-index: 20; min-width: 12rem; padding: 0.5rem; background: var(--color-bg); border: 1px solid var(--color-line); border-radius: var(--radius); box-shadow: 0 18px 40px -20px rgb(0 0 0 / 0.35); }
+.lang__panel ul { display: grid; gap: 0; }
+.lang__panel a { display: block; padding: 0.45rem 0.7rem; text-decoration: none; color: inherit; border-radius: 6px; }
+.lang__panel a:hover { background: var(--color-surface); }
+.menu { display: none; }
 .menu > summary { list-style: none; cursor: pointer; padding: 0.5rem; display: grid; gap: 5px; }
 .menu > summary::-webkit-details-marker { display: none; }
 .menu > summary span { display: block; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
@@ -160,7 +168,9 @@ html[data-buttons="square"] .btn { border-radius: 0; }
 .menu__panel .btn { margin-top: 0.75rem; }
 @media (max-width: 860px) {
   .nav, .header__inner > .btn { display: none; }
+  .lang { margin-left: auto; }
   .menu { display: block; }
+  .header__inner:not(:has(.lang)) .menu { margin-left: auto; }
 }
 
 .footer { background: var(--color-inverse-bg); color: var(--color-inverse-ink); padding-block: clamp(3.5rem, 8vw, 5.5rem) 2rem; font-size: 0.95rem; }
@@ -190,3 +200,7 @@ html[data-buttons="square"] .btn { border-radius: 0; }
 .facts dd { margin: 0.15rem 0 0; font-weight: 600; }
 .facts--stacked { grid-template-columns: 1fr; border: 0; padding: 0; }
 .facts--stacked > div { border-top: 1px solid var(--color-line); padding-top: 0.75rem; }
+
+/* Japanese: no slanted letters, no tight spacing, and lines broken between phrases. */
+:lang(ja) :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.25; word-break: auto-phrase; }
+:lang(ja) em { font-style: normal; }

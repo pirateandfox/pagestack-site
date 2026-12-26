@@ -1,0 +1,472 @@
+{
+  "strings": {
+    "@title": {
+      "text": "WordPressサイトの移行",
+      "source": "Move your WordPress site"
+    },
+    "@description": {
+      "text": "小規模なWordPressサイトをPageStackへ移行します。表示は速く、プラグインの更新は不要、ハッキングの標的になるものもありません。月額 $29 からのプランなら移行は無料。10秒でできる無料サイト診断をどうぞ。",
+      "source": "We move small WordPress sites to PageStack: faster, no plugin updates, nothing to hack. Free with a plan from $29 a month. Check your site free in ten seconds."
+    },
+    "wp-hero.title": {
+      "text": "今のWordPressサイトを、<em>速くて安全な</em>サイトへ。",
+      "source": "Your WordPress site, moved to something <em>fast and safe.</em>"
+    },
+    "wp-hero.eyebrow": {
+      "text": "WordPressサイトをお持ちの方へ",
+      "source": "For WordPress site owners"
+    },
+    "wp-hero.text": {
+      "text": "<p>プラグインの更新も、セキュリティの不安も、表示の遅さも、もう終わり。プランをご契約なら移行は無料です。ご承認いただくまで今のサイトは何も変わりません。移行後の変更も、メール1通で済みます。</p>",
+      "source": "<p>No more plugin updates, no more security scares, no more slow pages. We move your site free with a plan, you approve it before anything changes, and changes after that are an email away.</p>"
+    },
+    "wph1.label": {
+      "text": "無料でサイトを診断",
+      "source": "Check my site, free"
+    },
+    "wph2.label": {
+      "text": "移行の流れ",
+      "source": "How it works"
+    },
+    "wp-why.title": {
+      "text": "今のサイトでできることを、そのまま。手間だけ、なくします。",
+      "source": "Everything your site does now, without the upkeep."
+    },
+    "wp-why.eyebrow": {
+      "text": "移行する理由",
+      "source": "Why move"
+    },
+    "wpw1.title": {
+      "text": "更新作業なし",
+      "source": "No more updates"
+    },
+    "wpw1.text": {
+      "text": "<p>更新し続けなければならないWordPress本体も、プラグインも、テーマもありません。サーバーで動いているものがないので、更新するものもありません。</p>",
+      "source": "<p>No WordPress core, no plugins, no themes to keep patched. There's nothing to update because there's nothing running on a server.</p>"
+    },
+    "wpw2.title": {
+      "text": "ハッキングの標的なし",
+      "source": "Nothing to hack"
+    },
+    "wpw2.text": {
+      "text": "<p>公開サイトは、Cloudflareから配信されるシンプルなページです。侵入口になるログイン画面も、データベースも、プラグインもありません。</p>",
+      "source": "<p>The public site is plain pages served from Cloudflare. No login page, no database and no plugins for anyone to break into.</p>"
+    },
+    "wpw3.title": {
+      "text": "どこからでも速い",
+      "source": "Fast, everywhere"
+    },
+    "wpw3.text": {
+      "text": "<p>ページは訪問者に近いサーバーから届き、一般的なWordPressのページの何分の一かの時間で表示されます。その速さはGoogleも見ています。</p>",
+      "source": "<p>Pages load from servers close to your visitors, in a fraction of the time a typical WordPress page takes. Google notices too.</p>"
+    },
+    "wpw4.title": {
+      "text": "ページ上で編集",
+      "source": "Edit on the page"
+    },
+    "wpw4.text": {
+      "text": "<p>自分のページの文章をクリックして、入力するだけ。写真の差し替えも、セクションの追加も、公開もできます。管理画面の使い方を覚える必要はありません。</p>",
+      "source": "<p>Click the text on your own page and type. Swap a photo, add a section, publish. No dashboard to learn.</p>"
+    },
+    "wpw5.title": {
+      "text": "メールで頼むだけでもOK",
+      "source": "Or just email us"
+    },
+    "wpw5.text": {
+      "text": "<p>どちらのプランでも、変えたい内容をメールで送れば対応します。回数に制限はありません。</p>",
+      "source": "<p>On either plan, email what you want changed and it's done, as often as you like.</p>"
+    },
+    "wpw6.title": {
+      "text": "サイトはお客様のもの",
+      "source": "Still yours"
+    },
+    "wpw6.text": {
+      "text": "<p>ドメインもコンテンツも、これまでどおりお客様のものです。解約されるときは、サイトを丸ごとお渡しします。</p>",
+      "source": "<p>You keep your domain and your content. If you ever leave, we hand you the whole site.</p>"
+    },
+    "wp-how.title": {
+      "text": "全5ステップ。お願いするのは2つだけ。",
+      "source": "Five steps, two of them yours."
+    },
+    "wp-how.eyebrow": {
+      "text": "移行の流れ",
+      "source": "How it works"
+    },
+    "wpx1.title": {
+      "text": "サイトを診断",
+      "source": "Check your site"
+    },
+    "wpx1.text": {
+      "text": "<p>下の欄にサイトのアドレスを入力してください。移行できるかどうかと選べるプランが、数秒でわかります。</p>",
+      "source": "<p>Enter your address below. In a few seconds you'll know whether we can move it, and your options.</p>"
+    },
+    "wpx2.title": {
+      "text": "私たちが制作",
+      "source": "We build it"
+    },
+    "wpx2.text": {
+      "text": "<p>すべてのページと記事、画像、フォームを移します。以前のアドレスからの転送も設定するので、共有済みのリンクもそのまま使えます。</p>",
+      "source": "<p>Every page and post, your images, your forms, and redirects from your old addresses so shared links keep working.</p>"
+    },
+    "wpx3.title": {
+      "text": "プレビューを承認",
+      "source": "You approve a preview"
+    },
+    "wpx3.text": {
+      "text": "<p>非公開のリンクで新しいサイトをご覧いただき、直したいところをお知らせください。ご承認いただくまで、公開中のサイトには一切手を加えません。</p>",
+      "source": "<p>Click around the new site at a private link. Ask for changes. Nothing happens to your live site until you say yes.</p>"
+    },
+    "wpx4.title": {
+      "text": "ドメインを切り替え",
+      "source": "You point your domain"
+    },
+    "wpx4.text": {
+      "text": "<p>ドメイン管理会社での設定変更は5分ほど。お使いの会社に合わせた手順書をお送りし、メールが引き続き使えることも私たちが確認します。</p>",
+      "source": "<p>A five-minute change at your domain company. We send step-by-step instructions for yours, and we check your email keeps working.</p>"
+    },
+    "wpx5.title": {
+      "text": "公開",
+      "source": "It's live"
+    },
+    "wpx5.text": {
+      "text": "<p>新しいサイトが、今までと同じご自身のアドレスで公開されます。以前のWordPressのサーバーは、お好きなタイミングで解約してください。</p>",
+      "source": "<p>Your new site is up at your own address. Cancel your old WordPress hosting whenever you're ready.</p>"
+    },
+    "wp-pricing.title": {
+      "text": "どこまで任せるかで選ぶ。",
+      "source": "Pick how much you want to think about it."
+    },
+    "wp-pricing.eyebrow": {
+      "text": "料金",
+      "source": "Pricing"
+    },
+    "wp-pricing.intro": {
+      "text": "<p>どのプランにも、移行作業がすべて含まれます。ページ、記事、画像、フォーム、転送設定、そして何かが変わる前にご承認いただくプレビューまで。違いは、移行後に誰が運用するかだけです。</p>",
+      "source": "<p>Every option includes the whole move: pages, posts, images, forms and redirects, and a preview you approve before anything changes. The only difference is who runs it afterwards.</p>"
+    },
+    "wp-pricing.monthlyLabel": {
+      "text": "月払い",
+      "source": "Monthly"
+    },
+    "wp-pricing.yearlyLabel": {
+      "text": "年払い（2か月分無料）",
+      "source": "Yearly (2 months free)"
+    },
+    "wpp1.name": {
+      "text": "すべておまかせ",
+      "source": "We look after everything"
+    },
+    "wpp1.period": {
+      "text": "/月",
+      "source": "/month"
+    },
+    "wpp1.yearlyPeriod": {
+      "text": "/年",
+      "source": "/year"
+    },
+    "wpp1.text": {
+      "text": "<p>移行は無料です。</p>",
+      "source": "<p>The move is free.</p>"
+    },
+    "wpp1.features": {
+      "text": "<ul><li>ホスティング込み</li><li>メールでの変更依頼は無制限</li><li>設定もログインも不要</li><li>いつでも解約可能</li></ul>",
+      "source": "<ul><li>Hosted for you</li><li>Unlimited changes by email</li><li>Nothing to set up or log in to</li><li>Cancel any time</li></ul>"
+    },
+    "wpp1.button": {
+      "text": "サイトを診断",
+      "source": "Check my site"
+    },
+    "wpp1.badge": {
+      "text": "多くの方がこちら",
+      "source": "Most people"
+    },
+    "wpp2.name": {
+      "text": "自分のアカウントで運用",
+      "source": "On your own accounts"
+    },
+    "wpp2.period": {
+      "text": "/月",
+      "source": "/month"
+    },
+    "wpp2.yearlyPeriod": {
+      "text": "/年",
+      "source": "/year"
+    },
+    "wpp2.text": {
+      "text": "<p>移行は無料です。</p>",
+      "source": "<p>The move is free.</p>"
+    },
+    "wpp2.features": {
+      "text": "<ul><li>ご自身の無料のGitHubとCloudflareのアカウントを使用</li><li>メールでの変更依頼は無制限</li><li>必要な登録は2つ。手順は丁寧にご案内</li><li>いつでも解約可能。サイトはお手元に</li></ul>",
+      "source": "<ul><li>Your own free GitHub and Cloudflare accounts</li><li>Unlimited changes by email</li><li>Two sign-ups; we walk you through them</li><li>Cancel any time, the site stays yours</li></ul>"
+    },
+    "wpp2.button": {
+      "text": "サイトを診断",
+      "source": "Check my site"
+    },
+    "wpp3.name": {
+      "text": "移行のみ",
+      "source": "Just the move"
+    },
+    "wpp3.price": {
+      "text": "$300 から",
+      "source": "from $300"
+    },
+    "wpp3.yearlyPrice": {
+      "text": "$300 から",
+      "source": "from $300"
+    },
+    "wpp3.period": {
+      "text": "1回のみ",
+      "source": "once"
+    },
+    "wpp3.yearlyPeriod": {
+      "text": "1回のみ",
+      "source": "once"
+    },
+    "wpp3.text": {
+      "text": "<p>50ページまで $300、500ページまで $500、1,000ページまで $750。</p>",
+      "source": "<p>$300 up to 50 pages, $500 up to 500, $750 up to 1,000.</p>"
+    },
+    "wpp3.features": {
+      "text": "<ul><li>ご自身の無料アカウントへ移行</li><li>ビジュアルエディターで自分で編集</li><li>以降のお支払いは不要</li><li>メールでの変更依頼は後から追加可能</li></ul>",
+      "source": "<ul><li>Moved to your own free accounts</li><li>Edit it yourself in the visual editor</li><li>Nothing more to pay us</li><li>Add changes by email later if you like</li></ul>"
+    },
+    "wpp3.button": {
+      "text": "サイトを診断",
+      "source": "Check my site"
+    },
+    "wp-check.title": {
+      "text": "移行できるかどうか、今すぐわかります。",
+      "source": "Can we move your site? Find out now."
+    },
+    "wp-check.eyebrow": {
+      "text": "無料、数秒で完了",
+      "source": "Free, in a few seconds"
+    },
+    "wp-check.intro": {
+      "text": "<p>サイトが公開している情報から、ページと記事の数、そしてショップのように移行では引き継げない機能の有無を調べます。サイトには何も変更を加えません。ログイン情報も不要です。</p>",
+      "source": "<p>We look at what your site publishes: how many pages and posts, and whether it does anything a move wouldn't keep, like a shop. Nothing is changed and we don't need a login.</p>"
+    },
+    "wp-check.button": {
+      "text": "サイトを診断",
+      "source": "Check my site"
+    },
+    "wp-check.notice": {
+      "text": "<p>結果はメール（英語）でもお送りします。迷惑メールは送りません。ご希望がない限り、お電話もしません。</p>",
+      "source": "<p>We'll email you the results. No spam, and no calls unless you ask.</p>"
+    },
+    "wp-check.fitText": {
+      "text": "<p>すべてのページと記事、画像、フォームに加え、以前のアドレスからの転送も含まれるので、共有済みのリンクが切れることはありません。何かが変わる前に、プレビューをご承認いただきます。</p>",
+      "source": "<p>That includes every page and post, your images, your forms and redirects from your old addresses, so nothing you've shared breaks. You approve a preview before anything changes.</p>"
+    },
+    "wp-check.notFitText": {
+      "text": "<p>この場合は、移行ではなく個別の開発が必要です。PageStackを作っているウェブ制作会社Pirate &amp; Foxは、ページを見せるだけではないサイトのためのフレームワークNestled.jsを使い、このようなサイトを開発しています。いただいた情報はすでに同社へ伝えました。1営業日以内に、個別のお見積もりをご連絡します。</p>",
+      "source": "<p>That needs a custom build rather than a move. PageStack is made by Pirate &amp; Fox, a web agency, and they build sites like yours on Nestled.js, a framework made for sites that do more than show pages. We've passed your details to them, and they'll be in touch within a working day with a custom quote.</p>"
+    },
+    "wp-check.quoteText": {
+      "text": "<p>私たちが直接サイトを確認し、1営業日以内に確定価格をメールでお送りします。</p>",
+      "source": "<p>We'll look at it ourselves and email you a fixed price within one working day.</p>"
+    },
+    "wp-check.notWordpressText": {
+      "text": "<p>それでも移行は可能です。お送りしたメールに、サイトについて簡単にご返信ください。個別にお見積もりします。</p>",
+      "source": "<p>We can still move it. Reply to the email we've sent you with a little about the site, and we'll quote it by hand.</p>"
+    },
+    "wp-check.startLabel": {
+      "text": "移行を始める",
+      "source": "Start my move"
+    },
+    "wp-compare.title": {
+      "text": "変わること、変わらないこと。",
+      "source": "What changes, and what doesn't."
+    },
+    "wp-compare.col1": {
+      "text": "移行後",
+      "source": "After the move"
+    },
+    "wp-compare.col2": {
+      "text": "今のWordPress",
+      "source": "WordPress today"
+    },
+    "wpc1.label": {
+      "text": "ページ、記事、画像",
+      "source": "Your pages, posts and images"
+    },
+    "wpc1.c1": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "wpc1.c2": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "wpc2.label": {
+      "text": "ドメインとメール",
+      "source": "Your domain and your email"
+    },
+    "wpc2.c1": {
+      "text": "そのまま",
+      "source": "Unchanged"
+    },
+    "wpc2.c2": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "wpc3.label": {
+      "text": "お問い合わせフォーム",
+      "source": "Contact forms"
+    },
+    "wpc3.c1": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "wpc3.c2": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "wpc4.label": {
+      "text": "プラグインと本体の更新",
+      "source": "Plugin and core updates"
+    },
+    "wpc4.c1": {
+      "text": "不要",
+      "source": "None needed"
+    },
+    "wpc4.c2": {
+      "text": "数週間ごと",
+      "source": "Every few weeks"
+    },
+    "wpc5.label": {
+      "text": "ログイン画面やプラグインを狙った攻撃の心配がない",
+      "source": "Safe from login and plugin attacks"
+    },
+    "wpc5.c1": {
+      "text": "yes",
+      "source": "yes"
+    },
+    "wpc5.c2": {
+      "text": "no",
+      "source": "no"
+    },
+    "wpc6.label": {
+      "text": "ホスティング費用",
+      "source": "Hosting bill"
+    },
+    "wpc6.c1": {
+      "text": "月額 $39 に込み、またはご自身のアカウントで無料",
+      "source": "Included in $39 a month, or free on your own accounts"
+    },
+    "wpc6.c2": {
+      "text": "通常は月額 $10〜$40",
+      "source": "Usually $10–$40 a month"
+    },
+    "wpc7.label": {
+      "text": "変更作業を頼める相手",
+      "source": "Someone to make changes for you"
+    },
+    "wpc7.c1": {
+      "text": "どちらのプランにも込み、回数無制限",
+      "source": "Included in either plan, unlimited"
+    },
+    "wpc7.c2": {
+      "text": "見つかれば、時間単価で",
+      "source": "Hourly, if you can find someone"
+    },
+    "wp-faq.title": {
+      "text": "よくある質問",
+      "source": "Questions people ask"
+    },
+    "wpf1.question": {
+      "text": "メールは今までどおり使えますか？",
+      "source": "Will my email keep working?"
+    },
+    "wpf1.answer": {
+      "text": "<p>はい。メールは、今ご利用のサービスのままです。設定を変更していただく前に、私たちがメールの設定を写して確認するので、ドメインを切り替えても何も失われません。</p>",
+      "source": "<p>Yes. Your email stays with whoever runs it now. Before you change anything, we copy your email settings across and check them, so nothing is lost when your domain switches over.</p>"
+    },
+    "wpf2.question": {
+      "text": "専門知識は必要ですか？",
+      "source": "Do I need to know anything technical?"
+    },
+    "wpf2.answer": {
+      "text": "<p>いいえ。お願いするのは2つだけです。プレビューの承認と、ドメイン管理会社での設定変更1か所。お使いの会社に合わせた画面写真付きの手順書をお送りします。途中で困ったら、メールにご返信ください。</p>",
+      "source": "<p>No. You do two things: approve the preview, and change one setting at the company your domain is registered with. We send instructions with screenshots for your company, and we're a reply away if you get stuck.</p>"
+    },
+    "wpf3.question": {
+      "text": "どのくらいかかりますか？",
+      "source": "How long does it take?"
+    },
+    "wpf3.answer": {
+      "text": "<p>ほとんどのサイトは、数営業日以内にプレビューをご用意できます。ご承認後、ドメインを切り替えればすぐに公開されます。</p>",
+      "source": "<p>Most sites have a preview within a few working days. Going live is as soon as you approve and switch your domain.</p>"
+    },
+    "wpf4.question": {
+      "text": "移行できないものはありますか？",
+      "source": "What can't you move?"
+    },
+    "wpf4.answer": {
+      "text": "<p>訪問者のログインや購入が必要なものは移行できません。オンラインショップ、会員制サイト、講座、予約、掲示板などです。これらは個別の開発が必要です。該当するかどうかは診断ですぐにわかります。個別の開発は、PageStackを手がける制作会社Pirate &amp; Foxがお見積もりします。</p>",
+      "source": "<p>Anything that needs people to log in or buy: online shops, memberships, courses, bookings and forums. Those need a custom build. The check tells you straight away, and Pirate &amp; Fox, the agency behind PageStack, can quote a custom build.</p>"
+    },
+    "wpf5.question": {
+      "text": "「ページ」とは何を指しますか？",
+      "source": "What counts as a page?"
+    },
+    "wpf5.answer": {
+      "text": "<p>ホーム、会社概要、サービス、お問い合わせなど、サイト内の各ページのことです。ブログ記事は別に数えます。どちらの月額プランでも、サイトの規模にかかわらず移行は無料です。移行のみの場合は規模によって料金が変わり、50ページまで $300、500ページまで $500、1,000ページまで $750 です。いずれも1ページにつきブログ記事10件分が含まれます（50ページなら500件まで）。</p>",
+      "source": "<p>The pages of your site: home, about, services, contact and so on. Blog posts are counted separately. With either monthly plan, the move is free whatever the size. If you only want the move, the price depends on size: up to 50 pages for $300, 500 pages for $500 and 1,000 pages for $750, each with ten blog posts per page included (so 50 pages covers 500 posts).</p>"
+    },
+    "wpf6.question": {
+      "text": "Googleの検索順位は下がりませんか？",
+      "source": "Will I lose my Google ranking?"
+    },
+    "wpf6.answer": {
+      "text": "<p>各ページのタイトルと説明文は引き継がれ、以前のアドレスはすべて、そのまま残るか新しいアドレスへ転送されます。表示が速くなることは、順位にマイナスどころかプラスに働くことが多いです。</p>",
+      "source": "<p>Your pages keep their titles and descriptions, and every old address either stays the same or redirects to its new one. Faster pages tend to help, not hurt.</p>"
+    },
+    "wpf7.question": {
+      "text": "「変更無制限」とはどこまでですか？",
+      "source": "What does unlimited changes mean?"
+    },
+    "wpf7.answer": {
+      "text": "<p>コンテンツの更新と小さな変更なら、何度でも承ります。文章、写真、記事、イベント、サイトにすでにあるセクションを使った新しいページ、メニューの変更などです。デザインの刷新や新機能の追加は、別途お見積もりします。</p>",
+      "source": "<p>Content and small changes, as many as you like: text, photos, posts, events, a new page from the sections your site already has, menu changes. A redesign or a new feature is quoted separately.</p>"
+    },
+    "wpf8.question": {
+      "text": "自分で編集することもできますか？",
+      "source": "Can I still edit it myself?"
+    },
+    "wpf8.answer": {
+      "text": "<p>はい。サイトにはビジュアルエディターが付いています。ページ上の文章をクリックして入力するだけです。ご自身で編集しても、メールで依頼しても、両方使ってもかまいません。</p>",
+      "source": "<p>Yes. Your site comes with a visual editor: click the text on the page and type. Use it, email us, or both.</p>"
+    },
+    "wpf10.question": {
+      "text": "プランの違いは何ですか？",
+      "source": "What's the difference between the plans?"
+    },
+    "wpf10.answer": {
+      "text": "<p>アカウントを誰が管理するかです。PageStackのサイトは2つの無料アカウントで動きます。サイトとその履歴を保管するGitHubと、サイトをインターネットに公開するCloudflareです。<strong>すべておまかせ</strong>（月額 $39 または年額 $390）では、サイトを私たちのアカウントに置くので、どちらにも触れる必要はありません。<strong>自分のアカウントで運用</strong>（月額 $29 または年額 $290）では、ご自身の無料のGitHubとCloudflareのアカウントに置きます。準備は登録を2つほど、時間にして約10分。私たちに断ることなく、いつでも離れられます。どちらのプランでも、メールでの変更依頼とご自身での編集の両方ができます。</p>",
+      "source": "<p>Who holds the logins. A PageStack site lives in two free accounts: GitHub, which keeps the site and its history, and Cloudflare, which puts it online. <strong>We look after everything</strong> ($39 a month or $390 a year): the site lives in our accounts, and you never deal with either. <strong>On your own accounts</strong> ($29 a month or $290 a year): it lives in your own free GitHub and Cloudflare accounts, which takes about ten minutes and a couple of sign-ups to set up, and you can leave any time without asking us. Either way you can email us changes and edit the site yourself.</p>"
+    },
+    "wpf9.question": {
+      "text": "やめたくなったら？",
+      "source": "What if I want to leave?"
+    },
+    "wpf9.answer": {
+      "text": "<p>ドメインも、サイト上のすべての内容も、お客様のものです。「すべておまかせ」の場合は、サイトのコードとコンテンツをご自身のGitHubとCloudflareのアカウントへ移すので、その後も無料で続けられます。「自分のアカウントで運用」の場合は、すでにお手元にあります。プランを解約するだけです。</p>",
+      "source": "<p>You own your domain and everything on the site. If we look after everything, we move the site's code and content to your own GitHub and Cloudflare accounts and you carry on there, free. On your own accounts it's already yours: just stop the plan.</p>"
+    },
+    "wp-cta.title": {
+      "text": "10秒でわかります。",
+      "source": "Find out in ten seconds."
+    },
+    "wp-cta.text": {
+      "text": "<p>無料、ログイン不要。お申し込みの前に、すべてのプランと料金を確認できます。</p>",
+      "source": "<p>Free, no login needed, and you see every option and price before you commit to anything.</p>"
+    },
+    "wpk1.label": {
+      "text": "サイトを診断",
+      "source": "Check my site"
+    }
+  }
+}

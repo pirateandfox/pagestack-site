@@ -1,0 +1,68 @@
+{
+  "strings": {
+    "name": {
+      "text": "PageStack",
+      "source": "PageStack"
+    },
+    "tagline": {
+      "text": "Un editor de bloques para Astro. Tu contenido se queda en tu repo.",
+      "source": "A block editor for Astro. Your content stays in your repo."
+    },
+    "nav.0.label": {
+      "text": "Cómo funciona",
+      "source": "How it works"
+    },
+    "nav.1.label": {
+      "text": "Ejemplos",
+      "source": "Built with"
+    },
+    "nav.2.label": {
+      "text": "Docs",
+      "source": "Docs"
+    },
+    "nav.3.label": {
+      "text": "GitHub",
+      "source": "GitHub"
+    },
+    "ctaLabel": {
+      "text": "Curso gratis",
+      "source": "Free course"
+    },
+    "footerLinks.0.label": {
+      "text": "GitHub",
+      "source": "GitHub"
+    },
+    "footerLinks.1.label": {
+      "text": "npm",
+      "source": "npm"
+    },
+    "footerLinks.2.label": {
+      "text": "Hecho por Pirate and Fox",
+      "source": "Made by Pirate and Fox"
+    },
+    "footerLinks.3.label": {
+      "text": "Privacidad",
+      "source": "Privacy"
+    },
+    "footerLinks.4.label": {
+      "text": "Términos",
+      "source": "Terms"
+    },
+    "journalTitle": {
+      "text": "Blog",
+      "source": "Journal"
+    },
+    "journalIntro": {
+      "text": "Proyectos, notas y noticias del estudio.",
+      "source": "Projects, notes and news from the studio."
+    },
+    "eventsTitle": {
+      "text": "Eventos",
+      "source": "Events"
+    },
+    "eventsIntro": {
+      "text": "Charlas, veladas abiertas y talleres. Todo el mundo es bienvenido.",
+      "source": "Talks, open evenings and workshops. Everyone welcome."
+    }
+  }
+}

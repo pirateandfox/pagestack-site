@@ -1,0 +1,72 @@
+{
+  "strings": {
+    "@title": {
+      "text": "お申し込み完了",
+      "source": "You're booked in"
+    },
+    "@description": {
+      "text": "PageStackへの移行をお申し込みいただき、ありがとうございます。今後の流れをご案内します。",
+      "source": "Thanks for booking your move to PageStack. Here's what happens next."
+    },
+    "booked-head.title": {
+      "text": "お申し込みが完了しました。",
+      "source": "You're booked in."
+    },
+    "booked-head.eyebrow": {
+      "text": "お支払い確認済み",
+      "source": "Payment received"
+    },
+    "booked-head.intro": {
+      "text": "<p>ありがとうございます。さっそくサイトの作業を始めました。今後の流れはメールでもお送りしています。プレビューが届くまで、していただくことは何もありません。</p>",
+      "source": "<p>Thank you! We've started on your site, and we've emailed you what happens next. You don't need to do anything until your preview arrives.</p>"
+    },
+    "booked-steps.title": {
+      "text": "今後の流れ",
+      "source": "What happens next"
+    },
+    "booked-s1.title": {
+      "text": "新しいサイトを制作",
+      "source": "We build your new site"
+    },
+    "booked-s1.text": {
+      "text": "<p>すべてのページと記事、画像、フォーム、コメントを、同じアドレスのまま移します。1週間以内に、非公開のプレビューリンクをメールでお送りします。</p>",
+      "source": "<p>Every page and post, your images, your forms and your comments, at the same addresses. Within a week we email you a private preview link.</p>"
+    },
+    "booked-s2.title": {
+      "text": "プレビューを確認",
+      "source": "You review the preview"
+    },
+    "booked-s2.text": {
+      "text": "<p>実際に操作して、今のサイトと見比べてください。直したいところがあればメールでご返信を。問題がなければ「承認」の一言で十分です。ご承認いただくまで、公開中のサイトは何も変わりません。</p>",
+      "source": "<p>Click around and compare it with your current site. Reply with anything you'd like changed, or just \"approved\". Nothing changes on your live site until you approve.</p>"
+    },
+    "booked-s3.title": {
+      "text": "ドメインの設定手順をお送りします",
+      "source": "We send instructions for your domain"
+    },
+    "booked-s3.text": {
+      "text": "<p>お使いのドメイン管理会社に合わせた手順書です。設定を変更していただく前に、私たちがメールの設定を写して確認するので、メールは今までどおり使えます。</p>",
+      "source": "<p>Written for the company your domain is registered with. Before you change anything, we copy your email settings across and check them, so your email keeps working.</p>"
+    },
+    "booked-s4.title": {
+      "text": "公開",
+      "source": "You're live"
+    },
+    "booked-s4.text": {
+      "text": "<p>サイトがPageStackに切り替わります。その後はページ上でご自由に編集できます。プランをご契約の場合は、変えたい内容をメールで送るだけでもかまいません。</p>",
+      "source": "<p>Your site switches over to PageStack. From then on it's yours to edit on the page, or, on a plan, you email us what you'd like changed.</p>"
+    },
+    "booked-h.text": {
+      "text": "事前に伝えておきたいことはありますか？",
+      "source": "Anything we should know?"
+    },
+    "booked-p.text": {
+      "text": "<p>新しい価格、新しいスタッフ、なくしたいページなど、サイトに変更の予定があれば、お送りしたメールにご返信ください。制作時に反映します。ご質問もお気軽にどうぞ。</p>",
+      "source": "<p>If something on your site is about to change, like new prices, new staff or a page you'd like gone, just reply to the email we've sent you and we'll build it in. Questions are welcome too.</p>"
+    },
+    "booked-b.label": {
+      "text": "ホームに戻る",
+      "source": "Back to the home page"
+    }
+  }
+}

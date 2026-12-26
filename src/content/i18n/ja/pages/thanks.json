@@ -1,0 +1,32 @@
+{
+  "strings": {
+    "@title": {
+      "text": "ありがとうございます",
+      "source": "Thank you"
+    },
+    "@description": {
+      "text": "送信内容を受け取りました。",
+      "source": "We've got it."
+    },
+    "thanks-head.title": {
+      "text": "ありがとうございます。確かに受け取りました。",
+      "source": "Thanks. We've got it."
+    },
+    "thanks-head.eyebrow": {
+      "text": "送信完了",
+      "source": "Sent"
+    },
+    "thanks-head.intro": {
+      "text": "<p>講座にお申し込みの方には、まもなくレッスン1が届きます。数分後に受信トレイを確認し、見当たらない場合は迷惑メールフォルダーもご覧ください。サイトの登録やご質問には、2営業日以内にメールでお返事します。</p>",
+      "source": "<p>If you signed up for the course, lesson 1 is on its way: check your inbox in a few minutes, and your spam folder if it isn't there. If you sent us a site or a question, we'll reply by email within two working days.</p>"
+    },
+    "thanks-p.text": {
+      "text": "<p>お待ちの間に、<a href=\"/docs/\">ドキュメント</a>（英語）をどうぞ。<a href=\"/docs/start/quick-start/\">2分でできるクイックスタート</a>からエディターのデプロイまで、すべて載っています。WordPressからの移行をお考えなら、<a href=\"/wordpress/\">私たちにおまかせください</a>。</p>",
+      "source": "<p>Meanwhile, <a href=\"/docs/\">the docs</a> cover everything from the <a href=\"/docs/start/quick-start/\">two-minute quick start</a> to deploying the editor. Moving off WordPress? <a href=\"/wordpress/\">We can do it for you</a>.</p>"
+    },
+    "thanks-b.label": {
+      "text": "ホームに戻る",
+      "source": "Back to the home page"
+    }
+  }
+}

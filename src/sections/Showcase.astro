@@ -1,14 +1,16 @@
 ---
 // Sites built with PageStack: screenshot, name, a line, and a label (Live site / Example / This site).
 import type { Node, EditCtx } from '@pirateandfox/pagestack/runtime';
+import { translator } from '../i18n';
 import { child, fieldAttrs, nodeAttrs } from '@pirateandfox/pagestack/runtime';
 import Sec from './Sec.astro';
 import SecHead from './SecHead.astro';
 import '../styles/site.css';
 interface Props { node: Node; edit?: EditCtx }
 const { node, edit } = Astro.props;
+const w = translator(Astro.locals);
 const s = node.settings;
-const tags: Record<string, string> = { live: 'Live site', example: 'Example', meta: 'This site' };
+const tags: Record<string, string> = { live: w('Live site'), example: w('Example'), meta: w('This site') };
 const host = (u: string) => { try { return new URL(u).host.replace(/^www\./, ''); } catch { return u; } };
 ---
 <Sec node={node} edit={edit} class="showcase">

@@ -23,7 +23,7 @@ const bool = (label: string, def = false, extra: Partial<Field> = {}): Field => 
 const section = (bg = 'default'): Record<string, Field> => ({
   background: select('Background', bg, [['default', 'Default'], ['muted', 'Muted'], ['accent', 'Accent'], ['inverse', 'Inverse']]),
   padding: select('Spacing', 'normal', [['normal', 'Normal'], ['compact', 'Compact'], ['roomy', 'Roomy'], ['none', 'None']]),
-  anchor: { type: 'text', label: 'Anchor', default: '', group: 'advanced', help: 'Lets a link jump here, e.g. /#contact' },
+  anchor: { type: 'text', label: 'Anchor', default: '', translate: false, group: 'advanced', help: 'Lets a link jump here, e.g. /#contact' },
 });
 const head = (title = '', eyebrow = ''): Record<string, Field> => ({
   title: heading('Title', title),
@@ -428,7 +428,7 @@ export const schemas: SchemaRegistry = {
     blocks: ['form-field'],
     fields: {
       ...head('Get in touch', ''),
-      formName: { type: 'text', label: 'Form name', default: 'Contact form', help: 'Names the email subject and the webhook’s form_name.' },
+      formName: { type: 'text', label: 'Form name', default: 'Contact form', translate: false, help: 'Names the email subject and the webhook’s form_name.' },
       button: text('Button label', 'Send'),
       success: rich('Thank-you message', '<p>Thank you. We will be in touch within two working days.</p>'),
       notice: rich('Small print', '', { help: 'e.g. how you use their details, with a link to your privacy policy.' }),

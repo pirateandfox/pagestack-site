@@ -1,0 +1,56 @@
+{
+  "strings": {
+    "@title": {
+      "text": "Ajoutez votre site",
+      "source": "Add your site"
+    },
+    "@description": {
+      "text": "Vous avez créé quelque chose avec PageStack ? Ajoutez-le à la liste des sites qui l’utilisent.",
+      "source": "Built something with PageStack? Add it to the list of sites built with it."
+    },
+    "submit.title": {
+      "text": "Ajoutez votre site à la liste",
+      "source": "Add your site to the list"
+    },
+    "submit.intro": {
+      "text": "<p>Vous avez créé quelque chose avec PageStack ? Parlez-nous-en. Nous irons voir et, avec votre accord, nous l’ajouterons à la liste <a href=\"/#built-with\">Créés avec PageStack</a>.</p>",
+      "source": "<p>Built something with PageStack? Tell us about it. We'll take a look and, with your OK, add it to the <a href=\"/#built-with\">Built with PageStack</a> list.</p>"
+    },
+    "submit.button": {
+      "text": "Envoyer",
+      "source": "Send it"
+    },
+    "submit.success": {
+      "text": "<p>Merci ! Nous allons regarder et nous vous répondrons, en anglais.</p>",
+      "source": "<p>Thank you! We'll take a look and get back to you.</p>"
+    },
+    "submit.notice": {
+      "text": "<p>Vos coordonnées ne servent qu’à vous répondre au sujet de votre site.</p>",
+      "source": "<p>We only use your details to reply about your site.</p>"
+    },
+    "ff1.label": {
+      "text": "Adresse du site",
+      "source": "Site address"
+    },
+    "ff1.placeholder": {
+      "text": "https://",
+      "source": "https://"
+    },
+    "ff2.label": {
+      "text": "Votre nom",
+      "source": "Your name"
+    },
+    "ff3.label": {
+      "text": "E-mail",
+      "source": "Email"
+    },
+    "ff4.label": {
+      "text": "De quoi s’agit-il, et qui le modifie ?",
+      "source": "What is it, and who edits it?"
+    },
+    "ff5.label": {
+      "text": "Vous pouvez en afficher une capture d’écran sur cette page",
+      "source": "You can show a screenshot of it on this page"
+    }
+  }
+}

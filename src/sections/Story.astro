@@ -3,6 +3,7 @@
 // the screen, the replica acts out that step's scene (src/scripts/story.ts). Without JavaScript,
 // or with reduced motion, it still reads top to bottom and the replica shows each scene's result.
 import type { Node, EditCtx } from '@pirateandfox/pagestack/runtime';
+import { translator } from '../i18n';
 import { child, fieldAttrs, nodeAttrs } from '@pirateandfox/pagestack/runtime';
 import Sec from './Sec.astro';
 import SecHead from './SecHead.astro';
@@ -10,6 +11,7 @@ import Replica from '../components/Replica.astro';
 import '../styles/story.css';
 interface Props { node: Node; edit?: EditCtx }
 const { node, edit } = Astro.props;
+const w = translator(Astro.locals);
 const s = node.settings;
 const steps = node.blocks ?? [];
 ---
@@ -32,7 +34,7 @@ const steps = node.blocks ?? [];
       <div class="story__pin">
         <Replica />
         <div class="story__dots" aria-hidden="true">{steps.map((_, i) => <i data-dot={i} />)}</div>
-        <button class="story__replay" type="button" data-replay hidden>↺ Replay</button>
+        <button class="story__replay" type="button" data-replay hidden>↺ {w('Replay')}</button>
       </div>
     </div>
   </div>

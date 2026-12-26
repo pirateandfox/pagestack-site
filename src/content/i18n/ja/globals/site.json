@@ -1,0 +1,68 @@
+{
+  "strings": {
+    "name": {
+      "text": "PageStack",
+      "source": "PageStack"
+    },
+    "tagline": {
+      "text": "Astroのためのブロックエディター。コンテンツは自分のリポジトリに。",
+      "source": "A block editor for Astro. Your content stays in your repo."
+    },
+    "nav.0.label": {
+      "text": "仕組み",
+      "source": "How it works"
+    },
+    "nav.1.label": {
+      "text": "導入事例",
+      "source": "Built with"
+    },
+    "nav.2.label": {
+      "text": "ドキュメント",
+      "source": "Docs"
+    },
+    "nav.3.label": {
+      "text": "GitHub",
+      "source": "GitHub"
+    },
+    "ctaLabel": {
+      "text": "無料講座",
+      "source": "Free course"
+    },
+    "footerLinks.0.label": {
+      "text": "GitHub",
+      "source": "GitHub"
+    },
+    "footerLinks.1.label": {
+      "text": "npm",
+      "source": "npm"
+    },
+    "footerLinks.2.label": {
+      "text": "制作：Pirate and Fox",
+      "source": "Made by Pirate and Fox"
+    },
+    "footerLinks.3.label": {
+      "text": "プライバシー",
+      "source": "Privacy"
+    },
+    "footerLinks.4.label": {
+      "text": "利用規約",
+      "source": "Terms"
+    },
+    "journalTitle": {
+      "text": "ジャーナル",
+      "source": "Journal"
+    },
+    "journalIntro": {
+      "text": "スタジオのプロジェクト、ノート、お知らせ。",
+      "source": "Projects, notes and news from the studio."
+    },
+    "eventsTitle": {
+      "text": "イベント",
+      "source": "Events"
+    },
+    "eventsIntro": {
+      "text": "トーク、夜の一般公開、ワークショップ。どなたでも歓迎です。",
+      "source": "Talks, open evenings and workshops. Everyone welcome."
+    }
+  }
+}

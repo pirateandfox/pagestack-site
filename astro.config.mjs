@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import site from "./src/data/site.json" with { type: "json" };
+import { locales } from "./src/locales.mjs";
 
 // The editor (PageStack) loads only when asked for: `EDITOR=dev astro dev` (npm run dev:editor)
 // locally, and `EDITOR=1 astro build` (npm run build) for the site on Cloudflare: one Worker that
@@ -75,6 +76,8 @@ export default defineConfig({
             renderer: "./src/components/SectionPage.astro",
             sections: "./src/sections/index.ts",
             siteName: site.name,
+            // Translated under Translations in the editor; the site reads the same list (src/i18n.ts).
+            locales,
             // Locally: no sign-in, saves write straight to the working tree. On the site: sign in
             // with GitHub or a passkey; saves are commits to `develop`, and Publish puts them on
             // `main`, which the site is built from.

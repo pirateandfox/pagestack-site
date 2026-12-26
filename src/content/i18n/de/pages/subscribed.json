@@ -1,0 +1,60 @@
+{
+  "strings": {
+    "@title": {
+      "text": "Du hast jetzt den Webmaster-Tarif",
+      "source": "You're on the webmaster plan"
+    },
+    "@description": {
+      "text": "Danke für dein Abo. So gibst du Änderungen an deiner Website in Auftrag.",
+      "source": "Thanks for subscribing. Here's how to ask for changes to your site."
+    },
+    "sub-head.title": {
+      "text": "Du hast jetzt den Webmaster-Tarif.",
+      "source": "You're on the webmaster plan."
+    },
+    "sub-head.eyebrow": {
+      "text": "Abo aktiv",
+      "source": "Subscribed"
+    },
+    "sub-head.intro": {
+      "text": "<p>Danke! Wenn du ab jetzt etwas an deiner Website geändert haben möchtest, schreib uns einfach eine E-Mail. Wir antworten auf Englisch.</p>",
+      "source": "<p>Thank you! From now on, when you want something changed on your site, just email us.</p>"
+    },
+    "sub-steps.title": {
+      "text": "So funktioniert’s",
+      "source": "How it works"
+    },
+    "sub-s1.title": {
+      "text": "Du mailst uns die Änderung",
+      "source": "Email us the change"
+    },
+    "sub-s1.text": {
+      "text": "<p>Schreib an <a href=\"mailto:support@pagestack.dev\">support@pagestack.dev</a>, und zwar von der Adresse, mit der du das Abo abgeschlossen hast. Neue Fotos, eine Veranstaltung, ein Preis, eine neue Seite: Sag in deinen eigenen Worten, was du möchtest. Bilder und Dokumente hängst du einfach an.</p>",
+      "source": "<p>Write to <a href=\"mailto:support@pagestack.dev\">support@pagestack.dev</a> from the address you subscribed with. New photos, an event, a price, a new page: say what you'd like, in your own words. Attach any pictures or documents.</p>"
+    },
+    "sub-s2.title": {
+      "text": "Wir setzen sie um",
+      "source": "We make it"
+    },
+    "sub-s2.text": {
+      "text": "<p>Wir machen die Änderung und antworten mit einem Link, damit du sie dir ansehen kannst. Für alles Größere, etwa ein Redesign oder eine neue Funktion, bekommst du vorher ein Angebot.</p>",
+      "source": "<p>We make the change and reply with a link so you can see it. Anything bigger, like a redesign or a new feature, we'll quote before doing it.</p>"
+    },
+    "sub-s3.title": {
+      "text": "Jederzeit kündbar",
+      "source": "Cancel any time"
+    },
+    "sub-s3.text": {
+      "text": "<p>Der Tarif verlängert sich monatlich. Zum Kündigen antwortest du auf eine beliebige E-Mail von uns, und wir beenden ihn zum Ende des bezahlten Monats. Deine Website bleibt in jedem Fall deine.</p>",
+      "source": "<p>The plan renews monthly. To stop it, reply to any of our emails and we'll cancel it at the end of the month you've paid for. Your site stays yours either way.</p>"
+    },
+    "sub-p.text": {
+      "text": "<p>Die Einzelheiten stehen in unseren <a href=\"/terms/\">AGB</a>.</p>",
+      "source": "<p>The details are in our <a href=\"/terms/\">terms</a>.</p>"
+    },
+    "sub-b.label": {
+      "text": "Zur Startseite",
+      "source": "Back to the home page"
+    }
+  }
+}

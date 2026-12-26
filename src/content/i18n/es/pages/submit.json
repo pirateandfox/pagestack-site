@@ -1,0 +1,56 @@
+{
+  "strings": {
+    "@title": {
+      "text": "Añade tu sitio",
+      "source": "Add your site"
+    },
+    "@description": {
+      "text": "¿Has creado algo con PageStack? Añádelo a la lista de sitios hechos con él.",
+      "source": "Built something with PageStack? Add it to the list of sites built with it."
+    },
+    "submit.title": {
+      "text": "Añade tu sitio a la lista",
+      "source": "Add your site to the list"
+    },
+    "submit.intro": {
+      "text": "<p>¿Has creado algo con PageStack? Cuéntanos. Le echaremos un vistazo y, si nos das el visto bueno, lo añadiremos a la lista <a href=\"/#built-with\">Hecho con PageStack</a>.</p>",
+      "source": "<p>Built something with PageStack? Tell us about it. We'll take a look and, with your OK, add it to the <a href=\"/#built-with\">Built with PageStack</a> list.</p>"
+    },
+    "submit.button": {
+      "text": "Enviar",
+      "source": "Send it"
+    },
+    "submit.success": {
+      "text": "<p>¡Gracias! Le echaremos un vistazo y te responderemos, en inglés.</p>",
+      "source": "<p>Thank you! We'll take a look and get back to you.</p>"
+    },
+    "submit.notice": {
+      "text": "<p>Solo usamos tus datos para responderte sobre tu sitio.</p>",
+      "source": "<p>We only use your details to reply about your site.</p>"
+    },
+    "ff1.label": {
+      "text": "Dirección del sitio",
+      "source": "Site address"
+    },
+    "ff1.placeholder": {
+      "text": "https://",
+      "source": "https://"
+    },
+    "ff2.label": {
+      "text": "Tu nombre",
+      "source": "Your name"
+    },
+    "ff3.label": {
+      "text": "Correo electrónico",
+      "source": "Email"
+    },
+    "ff4.label": {
+      "text": "¿Qué es y quién lo edita?",
+      "source": "What is it, and who edits it?"
+    },
+    "ff5.label": {
+      "text": "Doy permiso para mostrar una captura de pantalla del sitio en esta página",
+      "source": "You can show a screenshot of it on this page"
+    }
+  }
+}

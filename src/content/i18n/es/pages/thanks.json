@@ -1,0 +1,32 @@
+{
+  "strings": {
+    "@title": {
+      "text": "Gracias",
+      "source": "Thank you"
+    },
+    "@description": {
+      "text": "Lo hemos recibido.",
+      "source": "We've got it."
+    },
+    "thanks-head.title": {
+      "text": "Gracias. Lo hemos recibido.",
+      "source": "Thanks. We've got it."
+    },
+    "thanks-head.eyebrow": {
+      "text": "Enviado",
+      "source": "Sent"
+    },
+    "thanks-head.intro": {
+      "text": "<p>Si te apuntaste al curso, la lección 1 va en camino: revisa tu correo en unos minutos, y la carpeta de spam si no aparece. Si nos enviaste un sitio o una pregunta, te responderemos por correo en un plazo de dos días hábiles.</p>",
+      "source": "<p>If you signed up for the course, lesson 1 is on its way: check your inbox in a few minutes, and your spam folder if it isn't there. If you sent us a site or a question, we'll reply by email within two working days.</p>"
+    },
+    "thanks-p.text": {
+      "text": "<p>Mientras tanto, <a href=\"/docs/\">la documentación</a> (en inglés) lo cubre todo, desde el <a href=\"/docs/start/quick-start/\">inicio rápido de dos minutos</a> hasta el deploy del editor. ¿Dejas WordPress? <a href=\"/wordpress/\">Podemos migrarlo por ti</a>.</p>",
+      "source": "<p>Meanwhile, <a href=\"/docs/\">the docs</a> cover everything from the <a href=\"/docs/start/quick-start/\">two-minute quick start</a> to deploying the editor. Moving off WordPress? <a href=\"/wordpress/\">We can do it for you</a>.</p>"
+    },
+    "thanks-b.label": {
+      "text": "Volver al inicio",
+      "source": "Back to the home page"
+    }
+  }
+}
