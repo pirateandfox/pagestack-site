@@ -7,6 +7,8 @@
 .quick__n { width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: var(--color-accent); color: var(--color-accent-ink); font-weight: 700; font-size: var(--step--1); }
 .quick__note { margin: 2rem auto 0; max-width: 44rem; text-align: center; }
 .quick__note code { white-space: nowrap; }
+/* The install command is longer than a phone is wide. */
+@media (max-width: 600px) { .quick__note code { white-space: normal; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; } }
 .quick__note code, .showcase code { font-family: var(--font-mono, monospace); font-size: 0.88em; padding: 0.12em 0.4em; border-radius: 6px; background: var(--color-surface); color: var(--color-ink); }
 .term { min-width: 0; position: relative; margin-top: auto; border-radius: 10px; background: #16161a; color: #e6e6ea; }
 .term pre { margin: 0; padding: 2.6rem 1.1rem 1rem; white-space: pre-wrap; overflow-wrap: anywhere; font: 0.8rem/1.65 var(--font-mono, monospace); }

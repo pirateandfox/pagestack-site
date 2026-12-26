@@ -204,3 +204,6 @@ html[data-buttons="square"] .btn { border-radius: 0; }
 /* Japanese: no slanted letters, no tight spacing, and lines broken between phrases. */
 :lang(ja) :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.25; word-break: auto-phrase; }
 :lang(ja) em { font-style: normal; }
+/* A word or phrase wider than a phone breaks instead of pushing the page sideways. */
+@media (max-width: 600px) { h1, h2, h3 { overflow-wrap: anywhere; } :lang(de) :is(h1, h2, h3) { hyphens: auto; } }
+@media (max-width: 360px) { .pricing .pricing__switch button { padding-inline: 0.7em; } }
